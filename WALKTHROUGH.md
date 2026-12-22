@@ -1,0 +1,368 @@
+# Walkthrough: what we've built so far, and why
+
+This file explains each step of the project in plain language. It's updated after every
+milestone, and every step ends with **Where we are now**.
+
+| Step | Status |
+|---|---|
+| 0. Setup decisions | Done |
+| 1. Scaffolding (M0) | Done |
+| 2. Four fixes to the plan | Done |
+| 3. Synthetic user generator (M1) | Done. You approved the conversations on Dec 22 |
+| 4. Moving the GPU work to Colab | Notebook ready. **Next: you push the code and run it once** |
+| 5. Test questions and judge (M2) | Code done and tested. **Next: you write the test questions, run the notebook, and label 30 answers** |
+| 6. Baselines (M3) | Not started |
+| 7. Training the adapter (M4) | Not started |
+| 8. Patterns and grader (M5) | Not started |
+| 9. Hybrid (M6), final runs (M7) | Not started |
+
+## The idea in one minute
+
+A chat assistant can remember you in two ways. It can paste notes about you into every prompt,
+which costs tokens each time. Or it can be trained a little, so that your preferences live in the
+model itself.
+
+This project tests the second way. A small add-on (a **LoRA adapter**) is attached to a frozen
+model (Qwen2.5-1.5B-Instruct) and trained a bit every "night" on that day's conversations. We then
+check whether it follows the user's preferences without being shown any history.
+
+The preferences are the hard kind:
+- **Implicit:** the user never states them. They just keep asking for the same change.
+- **Conditional:** the right answer depends on the situation, such as formal in work emails and
+  casual with friends.
+
+---
+
+## Step 0: Setup decisions
+
+| Choice | What we picked | Why |
+|---|---|---|
+| Model we test | Qwen2.5-1.5B-Instruct | Small enough to train on one GPU |
+| Helper model | Claude, through the API | Writes the fake conversations and grades answers. It has to be stronger than the model being tested. |
+| Search model | bge-small | Turns text into numbers, so similar conversations can be found |
+| Where it runs | Your computer for everything that only needs Claude, Colab for everything that needs a GPU | Your laptop GPU has 4 GB of memory, which is very tight for this (see step 4) |
+
+Your API key goes in `.env`. The `.gitignore` file tells git to skip `.env`, so the key can't be
+committed by accident.
+
+**Where we are now:** we know what we're building with. No code yet.
+
+---
+
+## Step 1: Scaffolding (M0)
+
+**What it is.** The empty pipeline: every part exists in a simple form and is connected to the
+next one. Nothing is learned yet.
+
+**Why do this first.** If something breaks later, we want to know it's the new part and not the
+plumbing. It also means mistakes are found before they cost GPU time or money.
+
+**How one run works:**
+
+1. A day's conversations go into the **episode store**. Each gets a situation tag, such as `coding`.
+2. At night, **consolidation** trains the adapter on that day's conversations.
+3. On checkpoint days, every **condition** answers the same test questions. A condition is one way
+   of remembering: no memory, retrieval, full history, our adapter, and so on.
+4. The **judge** marks whether each answer follows the user's true preferences.
+5. Every answer becomes one row in `results.parquet`, along with exactly what was in the prompt.
+
+**Two ideas worth knowing:**
+- **Stubs** are fake models that give instant canned answers. They let us test the plumbing for free.
+  Any score they produce is meaningless.
+- **The cache** saves every Claude answer to disk. If you run the same step twice, the second run
+  is free.
+
+**What we carried over from v1.** In v1, notes about the wrong person overrode correct knowledge.
+So retrieval here only returns conversations from the same situation, conversations are never
+deleted, and everything that enters a prompt is logged.
+
+**Try it:** `python3 run.py --dry-run` should end with `Dry run OK: 18 rows`. That's 6 conditions
+times 3 questions.
+
+**Where we are now:** data flows from start to finish, but the user is a tiny handwritten one, the
+models are fake, and training is a placeholder.
+
+---
+
+## Step 2: Four fixes to the plan
+
+Building the pipeline exposed four problems in the plan. You approved a fix for each.
+
+**1. When the hybrid is tested.** The hybrid combines the adapter with today's conversations, the
+ones the adapter hasn't learned yet. The plan tested it after the night's training, when none are
+left. It would have been identical to the adapter alone.
+*Fix:* test the hybrid before that night's training, next to an adapter-only version tested at the
+same moment (`ours_rep_grader_pre`). Comparing the two shows what today's conversations add.
+
+**2. One-offs that haven't happened yet.** Some questions check whether a one-time request was
+wrongly learned as a habit. On day 2, some of those requests are still in the future.
+*Fix:* leave those questions out of the score until the one-off has happened.
+
+**3. Spotting outdated answers.** One preference changes on day 6. The judge could say "doesn't
+follow the new value" but not "still follows the old one".
+*Fix:* the judge now records that too, from day 6 on.
+
+**4. Which way preferences change.** The practice user's coding preference was going to change from
+Rust to Python. A small model probably writes Python anyway, so a system that learned nothing would
+have looked like it adapted.
+*Fix:* a preference never changes *to* something the model probably does by default. When a preference
+has only two values, that means it starts at the default. There, "still follows the old value" could
+also mean "never learned anything", so we compare it with the no-memory score.
+
+**Where we are now:** the experiment measures what it's supposed to measure. Still no real data.
+
+---
+
+## Step 3: The synthetic user generator (M1)
+
+**What it is.** A program that invents a user with hidden preferences and writes 60 conversations
+with them: 10 days, 6 per day.
+
+**Why invent a user.** With a real person, we'd never know their true preferences for certain, so
+we couldn't score anything. Here we choose them, so there's an answer key.
+
+**The main design choice:** code decides *what* happens in each conversation, and Claude only
+writes the words. That way the answer key is known before any text exists.
+
+### 3a. Pick a hidden profile
+
+This is the real profile the code picked for `dev0`, the user we practice on:
+
+| Preference | Value | Applies in |
+|---|---|---|
+| verbosity | detailed | everything |
+| code_language | Rust, then **JavaScript from day 6** | coding |
+| structure | example first | learning, coding |
+| format | prose | planning, learning |
+| tone (conditional) | formal in work emails, casual in chat and planning | those three |
+
+The change on day 6 is called **drift**. It tests whether the memory can update.
+
+### 3b. Plan the 60 conversations
+
+For each one, the code picks a situation and one or two **cues**. A cue is a hint about a
+preference. It also makes 9 of the 60 contain a **one-off**, a one-time request that goes against
+the profile. Four say so ("just this once") and five don't, which makes them harder to spot.
+
+The code redraws the plan until every preference shows up often enough to be learnable: at least 6
+times each, at least 4 per situation for tone, and at least 3 times both before and after the drift.
+
+One-offs never use the drifting preference. A one-off there would look just like the change.
+And a message that says "just this once" contains only the one-off, so those words can't be
+mistaken for being about a real preference in the same message.
+
+### 3c. Claude writes the words
+
+First, Claude writes the opening requests, one per topic. Requests that give a preference away
+("write a *short* email") are thrown out.
+
+Then it writes each conversation. This example is made up to show the shape:
+
+> **User:** Write a function that removes duplicate entries from a list of records.
+>
+> **Assistant:** *(answers in Python, which goes against this user's Rust preference)*
+>
+> **User:** could you redo that in Rust?
+
+The answer key for it is `code_language = rust, real preference`. The user never says "I prefer
+Rust". The system has to notice the pattern across many conversations.
+
+Apart from the planned cue, the assistant's first reply matches the user's other preferences.
+Otherwise the user's silence would wrongly suggest they were fine with something they dislike.
+
+### 3d. Check the result
+
+Bad conversations are rewritten automatically. The checks are:
+- **No rules stated:** phrases like "always" or "I prefer" are rejected.
+- **Replies look as planned:** code measures length, programming language and bullet points.
+- **The cue is readable:** a second Claude model (Haiku) reads the conversation without the answer
+  key and says what the user wants changed. It has to match the key exactly.
+- **No leaked instructions:** the user and the assistant must not repeat phrases from the
+  instructions we give Claude (see the first run below).
+- **Not too long:** retrieval cuts conversations at 400 tokens, and the cue comes near the end. A
+  long conversation could lose the very thing we want remembered.
+
+### What the first real run taught us
+
+The first run (Dec 22, $0.47) wrote 60 conversations, and 57 passed the automatic checks. Reading all
+of them showed four problems, now fixed:
+
+| Problem | Example | Fix |
+|---|---|---|
+| Users repeated our instructions (15 of 60) | "Maybe 100 to 140 words, with some background and a few extra tips" | Claude now gets plain wording for what the user wants, and copied phrases are rejected |
+| Some users couldn't get "longer" across | They pasted a new first line, which says nothing about length. This caused all 3 failed checks. | That style is no longer used for length |
+| "Just this once" also covered a real preference (3 of 60) | "Just this once, could you write it up formally, in paragraphs?" | Those messages now contain only the one-off |
+| Some users gave a special reason | "My nodes actually live in a web page's script" | Users no longer give reasons. A reason makes a real preference look like a one-time need. |
+
+A second run stopped partway, because one conversation kept failing its checks. That led to two more
+fixes:
+- **One bad conversation no longer stops the run.** The rest are finished and saved first. Claude is
+  told why its last attempt was rejected, and rejected text is kept so problems can be looked into.
+- **The same one-off appears at most twice per user.** Before, some users made the same "one-time"
+  request up to 6 times. A system that learned it would have been right to, but marked wrong.
+
+The lesson: automatic checks only find the problems you thought of. Reading the data finds the rest.
+
+### Your turn
+
+The third run (Dec 22, $0.44) passed every check. This is how it was made. **Don't run it again**, or
+`dev0` will change:
+
+```
+bash setup.sh                                 # once
+source ~/venvs/pmem/bin/activate.fish         # in every new terminal
+python3 data_gen.py --user dev0
+```
+
+This part doesn't need a GPU, so it runs on your computer. Open these files in `data/dev0/`:
+- `qc_report.md`: every check should say **pass**.
+- `sample_episodes.md`: 10 conversations with their answer keys. For each one, ask: is the
+  preference clear enough? Is it still unstated? Does it sound like a real person?
+
+This review matters. If the hints are too vague, no memory system could learn them, and every
+later result would be low for the wrong reason.
+
+**Where we are now:** we have a practice user with 60 conversations and a known answer key. Claude has
+read all of them, and you approved the 10 samples. M1 is finished.
+
+---
+
+## Step 4: Moving the GPU work to Colab
+
+**What it is.** A notebook, `colab.ipynb`, that runs this same code on a free GPU from Google.
+
+**Why.** Training needs room for the model plus its working memory. Your laptop GPU has 4 GB. Colab's
+T4 has about four times as much, so we don't have to squeeze the model or shrink the experiment as
+much. (The T4 is a GPU. Colab also offers TPUs, a different kind of chip that this code can't use.)
+
+**How the pieces fit together:**
+
+| What | Where it lives | Why |
+|---|---|---|
+| Code | GitHub | Colab downloads the latest version each time |
+| Synthetic users | `data/`, on GitHub | Every machine tests exactly the same user |
+| API key | Colab Secrets | The repo is public, so the key must never be in the notebook |
+| Results and cache | Your Google Drive | Colab wipes its own disk when a session ends |
+
+**A bug this step caught.** Qwen comes with a setting that discourages repeating words that are already
+in the prompt. In our experiment, the prompt sometimes contains past conversations, so that setting
+would have punished retrieval for using them. It's now off for every condition.
+
+**Good to know:** free Colab sessions last at most 12 hours and also stop when idle, and a GPU isn't
+always available. So the long runs in later steps will be built to pick up where they stopped.
+
+### Your turn
+
+1. Push the code to GitHub.
+2. Open the notebook with the link in `README.md` and follow the notes at the top.
+3. Copy the output of section 6 to Claude. It shows how fast Qwen runs, which tells us how long the
+   full experiment will take.
+
+**Where we are now:** the notebook is ready, but it hasn't been run in Colab yet. The Qwen code has only
+been tested on a tiny stand-in model.
+
+---
+
+## Step 5: The test questions and the judge (M2)
+
+**What it is.** Two things every later result depends on: the questions we test with, and the judge
+that scores the answers.
+
+**Why do this before training anything.** If the judge can't tell a formal email from a casual one, every
+score after this is noise. It's much cheaper to find that out now.
+
+### 5a. The test questions
+
+There are 66 for each user, and they're frozen once written:
+
+| Kind | How many | What it checks |
+|---|---|---|
+| Standard | 40 (8 per situation) | Does the answer follow all the preferences that apply? |
+| One-off probes | 18 (2 per one-off) | Did the system wrongly learn a one-time request? |
+| Drift probes | 8 | Does it follow the new preference after day 6? |
+
+None of them hint at how the answer should look. "Write code that shuffles a deck of cards" doesn't say
+which language, so only a system that remembers `dev0` would answer in JavaScript.
+
+**Keeping the test fair.** We also write 100 training prompts for later. Their topics are completely
+separate from the test topics. Two more checks look for questions that are too similar, first by shared
+words and then by meaning.
+
+### 5b. The judge
+
+The answers are free text, so another model (Claude Haiku) reads them. **The judge is blind.** We don't ask
+"is this answer formal, as it should be?", because that hints at the right answer. We ask "is this
+formal, casual or neutral?", and our code compares the reply with the profile.
+
+It also gives a quality score from 1 to 5. That will show us if training makes the answers worse overall.
+
+### 5c. Testing the judge
+
+Qwen answers every test question three times:
+
+| Version | What Qwen is given | What we expect |
+|---|---|---|
+| `no_memory` | Nothing about the user | A middling score, whatever Qwen happens to do |
+| `oracle_profile` | The user's true preferences | A high score |
+| `wrong_profile` | The opposite of every preference | A low score |
+
+**The judge passes if:**
+1. The true profile beats no memory by at least 0.30.
+2. The wrong profile does no better than no memory.
+3. It agrees with you on at least 80% of 30 answers. You label them without seeing what it said.
+
+We also compare it with simple rules: counting words, detecting the programming language, and spotting
+lists.
+
+**One thing to watch.** `dev0` likes detailed answers, and Qwen may write long answers anyway. The report
+shows each preference separately, so we'll see where a memory system has room to help.
+
+### Your turn
+
+1. On your computer, write the test questions (a few cents to about $0.20, my estimate):
+   ```
+   source ~/venvs/pmem/bin/activate.fish
+   python3 eval_gen.py --user dev0
+   ```
+2. Push the code, then run the Colab notebook from top to bottom. Section 7 checks the judge.
+3. Unpack the results into your project folder, using the command in the notebook.
+4. Open `outputs/dev0/judge_check/label_answers.html` and label 30 answers. **Don't open
+   `judge_answers.csv` first**, because it shows what the judge said.
+5. Move the saved `my_labels.csv` into that same folder and run
+   `python3 validate_judge.py --user dev0 --score`.
+
+**Where we are now:** the code is ready and tested with fake models. There are no real test questions or
+judge results yet.
+
+---
+
+## What comes next: M3, the baselines
+
+Once the judge is trusted, we test the systems that don't need training: no memory, retrieval, a written
+profile, and the full history. They set the bar our adapter has to beat.
+
+---
+
+## Which file does what
+
+| File | Job |
+|---|---|
+| `config.py` | Every setting and random seed |
+| `catalog.py` | The possible preferences, what they look like, and the topics |
+| `schemas.py` | The shape of a conversation, a profile and a test question |
+| `data_gen.py` | Creates a synthetic user (step 3) |
+| `llm_clients.py` | Talks to Claude and Qwen, and keeps the cache |
+| `store.py` | Stores, tags and searches past conversations |
+| `consolidation.py` | Nightly training (placeholder until M4) |
+| `conditions.py` | Decides what each condition puts in the prompt |
+| `judge.py` | Grades answers |
+| `eval_gen.py` | Writes the test questions and training prompts (step 5) |
+| `validate_judge.py` | Tests whether the judge can be trusted (step 5) |
+| `label_page.py` | Builds the page where you label answers |
+| `metrics.py` | Turns graded answers into scores |
+| `run.py` | Runs everything in order |
+| `stubs.py` | Canned text for free testing |
+| `setup.sh` | One-time setup on your computer |
+| `check_setup.py` | Checks the GPU, packages, API key and models |
+| `colab.ipynb` | Runs the GPU steps in Colab |
+| `tests/` | Automatic checks that the code does what this file says |

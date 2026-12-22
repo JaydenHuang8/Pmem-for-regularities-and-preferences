@@ -1,0 +1,6 @@
+# For Qwen and bge-small, from M2 on. colab.ipynb installs these; Colab already has torch.
+# On another machine, install the CUDA build of torch first (https://pytorch.org).
+transformers>=4.56
+peft
+accelerate
+sentence-transformers

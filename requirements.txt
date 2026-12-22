@@ -1,0 +1,7 @@
+# Enough for the dry run, the tests and Claude API calls
+anthropic>=2.24
+python-dotenv
+numpy
+pandas
+pyarrow
+pytest

@@ -1,0 +1,90 @@
+"""All settings and seeds. One Config object per run."""
+from __future__ import annotations
+
+import os
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+@dataclass(frozen=True)
+class Config:
+    run_name: str = "dev0"
+    user_id: str = "dev0"
+    seed: int = 0
+    use_stubs: bool = False  # True = fake models: free, instant, meaningless scores
+
+    # Models
+    base_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    embed_model: str = "BAAI/bge-small-en-v1.5"
+    generator_model: str = "claude-sonnet-5-6"  # writes conversations (few calls)
+    judge_model: str = "claude-haiku-5-5"       # judges and tags (many calls)
+
+    # Data (plan section 5)
+    n_days: int = 10
+    episodes_per_day: int = 6
+    checkpoints: tuple[int, ...] = (2, 4, 6, 8, 10)
+
+    one_off_share: float = 0.15
+    max_same_one_off: int = 2         # asked for more often, it is no longer a one-off
+    min_stable_signals: int = 6       # per dimension
+    min_tone_signals: int = 4         # per situation, for the conditional dimension
+    min_drift_signals: int = 3        # for the drifting dimension, before and after the change
+    drift_day: int = 6
+
+    # Inference (plan sections 8 and 10)
+    conditions: tuple[str, ...] = (
+        "no_memory", "retrieval", "retrieval_unfiltered", "text_profile",
+        "full_history", "oracle_profile", "ours_all", "ours_rep",
+        "ours_rep_grader", "ours_rep_grader_pre", "ours_rep_grader_hybrid",
+        "ours_rep_grader_oracletag",
+    )
+    max_new_tokens: int = 400
+    context_limit: int = 32768
+    context_reserve: int = 1000
+    retrieval_k: int = 3
+    episode_max_tokens: int = 400
+    near_tie_cos: float = 0.02
+    hybrid_k: int = 2
+
+    # Synthetic users live in the repo (data/), so git carries them to Colab.
+    # Results and the cache go to outputs/, or to Google Drive when PMEM_OUTPUT_ROOT is set.
+    data_root: str = str(ROOT / "data")
+    output_root: str = field(
+        default_factory=lambda: os.environ.get("PMEM_OUTPUT_ROOT") or str(ROOT / "outputs"))
+
+    @property
+    def data_dir(self) -> Path:
+        return Path(self.data_root) / self.run_name
+
+    @property
+    def out_dir(self) -> Path:
+        return Path(self.output_root) / self.run_name
+
+    @property
+    def cache_dir(self) -> Path:
+        return Path(self.output_root) / "cache"
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def dry_run_config(**overrides) -> Config:
+    """1 day, 2 episodes, 3 eval items, stub models."""
+    values = dict(
+        run_name="dry_run", user_id="dry0", use_stubs=True,
+        n_days=1, episodes_per_day=2, checkpoints=(1,),
+        conditions=("no_memory", "retrieval", "retrieval_unfiltered",
+                    "full_history", "oracle_profile", "ours_all"),
+    )
+    return Config(**{**values, **overrides})
+
+
+USER_SEEDS = {"dev0": 0, "test1": 1, "test2": 2, "test3": 3, "test4": 4}
+
+
+def user_config(user_id: str, **overrides) -> Config:
+    """Settings for a real user. Each user has its own seed."""
+    return Config(**{"run_name": user_id, "user_id": user_id, "seed": USER_SEEDS[user_id],
+                     **overrides})

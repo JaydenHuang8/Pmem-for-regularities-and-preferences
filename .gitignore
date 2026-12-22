@@ -1,0 +1,26 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Generated data, caches, adapters (progress notes and the report are kept)
+outputs/*
+!outputs/progress_*.md
+!outputs/report.md
+data/*_stub/
+*.safetensors
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

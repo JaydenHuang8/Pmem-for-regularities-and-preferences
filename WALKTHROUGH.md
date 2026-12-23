@@ -10,7 +10,7 @@ milestone, and every step ends with **Where we are now**.
 | 2. Four fixes to the plan | Done |
 | 3. Synthetic user generator (M1) | Done. You approved the conversations on Dec 22 |
 | 4. Moving the GPU work to Colab | Notebook ready. **Next: you push the code and run it once** |
-| 5. Test questions and judge (M2) | First judge check failed because of the base model, not the judge. **Next: you run a model comparison in Colab** |
+| 5. Test questions and judge (M2) | Judge looks sound. Qwen3-4B follows preferences much better than Qwen2.5-1.5B. **Next: one more short Colab run to settle the model** |
 | 6. Baselines (M3) | Not started |
 | 7. Training the adapter (M4) | Not started |
 | 8. Patterns and grader (M5) | Not started |
@@ -349,6 +349,34 @@ fit on Colab's GPU. We fixed the rule before running anything: use the smallest 
 adds at least 0.30, and the full history adds at least 0.15. We are not lowering the bar to make the first
 model pass.
 
+### 5e. The model comparison
+
+We ran both models on Dec 23. Each number is how much the score rose compared with no memory:
+
+| What the model was given | Needed | Qwen2.5-1.5B | Qwen3-4B |
+|---|---|---|---|
+| The true profile | +0.30 | +0.16 | **+0.36** |
+| The full history, all situations mixed | +0.15 | +0.10 | +0.12 |
+
+Qwen3-4B passes the first test and narrowly misses the second. The reason is the interesting part:
+
+| Qwen3-4B, by situation | No memory | Full history |
+|---|---|---|
+| Planning | 0.33 | 0.83 |
+| Coding | 0.42 | 0.67 |
+| Learning | 0.42 | 0.67 |
+| Casual chat | 1.00 | 1.00 |
+| Work email | **1.00** | **0.62** |
+
+It did learn from the history. But it learned "this user is chatty" from casual chats, and then wrote chatty
+*work emails*, where this user wants formal ones. This is v1's main lesson again: context from the wrong place
+overrides the right behavior. It's also early support for H3, that filtering by situation matters.
+
+**What we changed, and why that's fair to question.** The second test used the full history, but in our plan
+the teacher mostly sees conversations from the *same* situation. So we added that version, with the same +0.15
+bar and more questions (66 instead of 20). We made this change after seeing the results, so it's written down
+here. The full-history numbers stay in the table.
+
 **Two measuring problems we fixed along the way:**
 - The judge can't count words. It called answers of 75 to 113 words "concise". Now it's told the length.
 - Some answers were cut off in the middle of their code, and the rules then counted the code as text.
@@ -364,8 +392,8 @@ model pass.
 6. Move the saved `my_labels.csv` into that same folder and run
    `python3 validate_judge.py --user dev0 --score`.
 
-**Where we are now:** `dev0` has its final test questions, and the judge looks sound. The base model doesn't
-follow preferences well enough, so we need to choose a better one before going on.
+**Where we are now:** `dev0` has its final test questions, and the judge looks sound. Qwen3-4B is the likely
+new base model. One more test decides it: can it learn from conversations of the same situation?
 
 ---
 

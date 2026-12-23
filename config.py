@@ -47,6 +47,7 @@ class Config:
     episode_max_tokens: int = 400
     near_tie_cos: float = 0.02
     hybrid_k: int = 2
+    teacher_budget: int = 6000        # tokens of history the teacher sees (plan section 9.4)
 
     # Synthetic users live in the repo (data/), so git carries them to Colab.
     # Results and the cache go to outputs/, or to Google Drive when PMEM_OUTPUT_ROOT is set.

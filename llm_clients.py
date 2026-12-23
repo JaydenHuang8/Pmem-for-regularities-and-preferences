@@ -6,6 +6,7 @@ import json
 import os
 import re
 import threading
+import time
 from pathlib import Path
 from typing import Callable
 
@@ -290,7 +291,8 @@ class CachedBase:
     """Saves answers from the plain base model, so an interrupted Colab run can continue.
     Adapter answers are not saved here, because the adapter changes every night."""
 
-    CHUNK = 64
+    CHUNK = 64                # save and report progress after this many answers...
+    CHUNK_TOKENS = 40_000     # ...or this many prompt tokens, so slow long prompts report often too
 
     def __init__(self, base, cache_dir: Path):
         self.base, self.path = base, Path(cache_dir) / "generations.jsonl"
@@ -315,15 +317,26 @@ class CachedBase:
         keys = [hashlib.sha256(json.dumps([self.base.name, m, max_new_tokens]).encode("utf-8")).hexdigest()
                 for m in batch]
         todo = [i for i, k in enumerate(keys) if k not in self.saved]
-        for start in range(0, len(todo), self.CHUNK):
-            part = todo[start:start + self.CHUNK]
+        parts, size = [], 0
+        for i in todo:
+            n = self.base.count_prompt_tokens(batch[i])
+            if not parts or len(parts[-1]) == self.CHUNK or size + n > self.CHUNK_TOKENS:
+                parts.append([])
+                size = 0
+            parts[-1].append(i)
+            size += n
+        done, start = 0, time.time()
+        for part in parts:
             answers = self.base.generate_many([batch[i] for i in part], max_new_tokens)
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with open(self.path, "a", encoding="utf-8") as f:
                 for i, a in zip(part, answers):
                     self.saved[keys[i]] = a
                     f.write("\n" + json.dumps({"key": keys[i], "answer": a}, ensure_ascii=False))
-            print(f"  {start + len(part)} of {len(todo)} answers generated", flush=True)
+            done += len(part)
+            minutes = (time.time() - start) / 60
+            print(f"  {done} of {len(todo)} answers generated in {minutes:.1f} min, about "
+                  f"{minutes / done * (len(todo) - done):.0f} min left", flush=True)
         return [self.saved[k] for k in keys]
 
 

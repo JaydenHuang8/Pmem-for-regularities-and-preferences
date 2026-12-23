@@ -84,6 +84,12 @@ def build_context(condition: str, item: EvalItem, day: int, store, profile: User
         budget = cfg.context_limit - cfg.context_reserve
         eps, dropped = fit_history(store.episodes, model, budget)
         return Context(history_text(eps, model), eps, n_dropped=dropped)
+    if condition == "same_situation_history":   # only for choosing the base model (M2)
+        # Close to what the teacher sees in M4: up to 6,000 tokens of conversations from this
+        # situation. Uses the true situation, so tagging mistakes don't blur the comparison.
+        same = [e for e in store.episodes if e.situation_true == item.situation]
+        eps, dropped = fit_history(same, model, cfg.teacher_budget)
+        return Context(history_text(eps, model), eps, n_dropped=dropped)
     if condition == "oracle_profile":
         return Context(profile_text(profile, day))
     if condition == "wrong_profile":    # only for checking the judge (M2)

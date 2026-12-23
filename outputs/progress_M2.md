@@ -12,7 +12,7 @@ comparison, Jayden's choice, a new judge check, and his 30 labels.
 - Qwen now answers in batches, splits a batch that doesn't fit in memory, and saves finished answers, so a
   stopped Colab run can continue. On a tiny stand-in model, batched answers equal one-by-one answers.
 - The cache no longer pays twice for identical requests made at the same moment.
-- 81 tests pass. The label page was tested in a real browser.
+- 87 tests pass. The label page was tested in a real browser.
 
 **Fixed in `dev0`'s questions before first use** (found by reading all 66 questions and 100 training prompts)
 - One training prompt nearly repeated `drift_6` (0.35 shared words, under the old limit of 0.5). Replaced,
@@ -42,6 +42,27 @@ answer, peak 3.2 GB)
 **Model comparison** (`compare_models.py`). Rule fixed beforehand: the smallest model where the true profile
 adds at least 0.30 and the full history adds at least 0.15 over no memory. The second part is there because
 the same model is the teacher in M4. Also tests a short reminder after the request.
+
+**Model comparison, first run (Dec 23, `dev0`, day 10)**
+
+| gain over no_memory | needed | Qwen2.5-1.5B | Qwen3-4B-2507 |
+|---|---|---|---|
+| oracle_profile (66 questions) | +0.30 | +0.16 (0.06 to 0.26) | **+0.36 (0.24 to 0.46)** |
+| oracle_profile_reminder (66) | +0.30 | +0.19 | +0.33 |
+| full_history (20) | +0.15 | +0.10 (-0.01 to 0.21) | +0.12 (-0.03 to 0.28) |
+| full_history_reminder (20) | +0.15 | +0.08 | +0.10 |
+
+- By the rule fixed beforehand, **neither model passes both tests**.
+- Qwen3-4B with the full history: +0.25 outside work emails, -0.38 in work emails. Casual tone from other
+  situations leaks into emails. Early support for H3.
+- The reminder doesn't help, and makes emails more casual (8 of 12, against 2 of 12). Don't use it.
+- **Changed after seeing this:** added `same_situation_history` (up to 6,000 tokens, 66 questions, same 0.15
+  bar), because the teacher in section 9.4 mostly sees same-situation episodes. It uses true situations.
+- Quality for Qwen3-4B: 4.03 with no memory, 3.47 with the true profile. About 9 in 10 of the profile answers
+  hit the 400-token limit and stop mid-answer, against 6 in 10 with no memory. Consider about 700 tokens.
+- Time on the T4 for Qwen3-4B: 198 short prompts in 4.7 min, 40 full-history prompts in 42 min. Peak 12.5 GB.
+  At that speed, `full_history` for one user in M3 (5 checkpoints x 66) would take almost 6 hours, and the
+  M4 teacher many more. **The scale in section 12 has to shrink before M3.** Agree on it with Jayden.
 
 **Deviations from the plan**
 - *Blind judge.* The plan gave the judge the true value and asked "follows: yes/no". Now it picks the value

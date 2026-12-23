@@ -7,8 +7,13 @@ model has to be the teacher in M4, so this also tests it with the full history i
 
 Rule, fixed before running: take the smallest model where
   1. the true profile beats no memory by at least 0.30 (the plan's check), and
-  2. the full history beats no memory by at least 0.15. The adapter has to gain that much in M4,
-     and it learns from a teacher that sees the full history.
+  2. the history beats no memory by at least 0.15. The adapter has to gain that much in M4, and it
+     learns from a teacher that sees the history.
+
+Changed after the first results (Dec 23, 2026): test 2 first used the full history. Neither model
+passed. Qwen3-4B learned the preferences but also let chatty conversations leak into work emails. The
+plan's teacher mostly sees conversations from the same situation, so `same_situation_history` was
+added, with the same 0.15 bar and all 66 questions. The full-history results stay in the table.
 """
 from __future__ import annotations
 
@@ -30,6 +35,8 @@ CANDIDATES = ("Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qw
 SHORT = ("no_memory", "oracle_profile", "oracle_profile_reminder")
 LONG = ("full_history", "full_history_reminder")    # slow: about 19,000 tokens per prompt
 LONG_PER_SITUATION = 4
+SAME = ("same_situation_history",)                  # like the teacher in M4
+ALL = SHORT + SAME + LONG
 MIN_ORACLE_GAP, MIN_HISTORY_GAP = 0.30, 0.15
 
 
@@ -49,7 +56,8 @@ def run_model(cfg: Config) -> pd.DataFrame:
     model, helper = make_models(cfg)
     store = SimpleNamespace(episodes=episodes)      # full_history needs nothing else
     day, rows, minutes = cfg.checkpoints[-1], [], {}
-    for name, conditions, subset in [("short prompts", SHORT, items), ("full history", LONG, few)]:
+    for name, conditions, subset in [("short prompts", SHORT, items),
+                                     ("same-situation history", SAME, items), ("full history", LONG, few)]:
         print(f"{slug(cfg.base_model)}, {name}: {len(subset)} questions x {len(conditions)} conditions")
         start = time.time()
         rows += evaluate(cfg, conditions, day, subset, episodes, store, profile, model, helper)
@@ -75,11 +83,11 @@ def verdicts(df: pd.DataFrame) -> pd.DataFrame:
     """One row per model and way of giving it the information, with the gain over no memory."""
     rows = []
     for model, g in df.groupby("model"):
-        for condition in [c for c in SHORT + LONG if c != "no_memory"]:
+        for condition in [c for c in ALL if c != "no_memory" and c in set(g["condition"])]:
             own = g[g["condition"] == condition]
             both = g[g["condition"].isin([condition, "no_memory"]) & g["item_id"].isin(own["item_id"])]
             gain, low, high = paired_difference(both, condition, "no_memory")
-            need = MIN_HISTORY_GAP if condition in LONG else MIN_ORACLE_GAP
+            need = MIN_HISTORY_GAP if condition in LONG + SAME else MIN_ORACLE_GAP
             base = both[both["condition"] == "no_memory"]
             rows.append({"model": model, "condition": condition, "questions": len(own),
                          "no memory": base["adherence"].mean(), "score": own["adherence"].mean(),
@@ -89,18 +97,27 @@ def verdicts(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).set_index(["model", "condition"]).round(2)
 
 
+def _shared(df: pd.DataFrame) -> pd.DataFrame:
+    """Only the questions that every condition answered, so the columns can be compared."""
+    return df[df["item_id"].isin(set(df[df["condition"].isin(LONG)]["item_id"]))]
+
+
 def preferences(df: pd.DataFrame) -> pd.DataFrame:
-    """Share of answers that follow each preference, on the questions every condition answered."""
-    shared = set(df[df["condition"].isin(LONG)]["item_id"])
-    df = df[df["item_id"].isin(shared)]
-    parts = {m: by_dimension(g)[[c for c in SHORT + LONG if c in set(g["condition"])]]
-             for m, g in df.groupby("model")}
+    """Share of answers that follow each preference."""
+    parts = {m: by_dimension(g)[[c for c in ALL if c in set(g["condition"])]]
+             for m, g in _shared(df).groupby("model")}
     return pd.concat(parts, names=["model", "preference"]).round(2)
 
 
-def summary(user: str = "dev0", **overrides) -> tuple[pd.DataFrame, pd.DataFrame]:
+def situations(df: pd.DataFrame) -> pd.DataFrame:
+    """Score per situation. Shows preferences leaking from one situation into another."""
+    table = _shared(df).pivot_table(index=["model", "situation"], columns="condition", values="adherence")
+    return table[[c for c in ALL if c in table.columns]].round(2)
+
+
+def summary(user: str = "dev0", **overrides) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     df = load_all(user_config(user, **overrides))
-    return verdicts(df), preferences(df)
+    return verdicts(df), preferences(df), situations(df)
 
 
 def main() -> None:

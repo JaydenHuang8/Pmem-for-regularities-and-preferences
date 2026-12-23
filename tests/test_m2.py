@@ -196,6 +196,21 @@ def test_identical_requests_at_the_same_time_are_paid_once(tmp_path):
     assert len(calls) == 1
 
 
+def test_long_prompts_are_saved_a_few_at_a_time(tmp_path, capsys):
+    class Base(StubBaseModel):
+        name, sizes = "m", []
+
+        def generate_many(self, batch, n, adapter=None):
+            self.sizes.append(len(batch))
+            return super().generate_many(batch, n, adapter)
+    long = [[{"role": "user", "content": f"{i} " + "word " * 19_000}] for i in range(5)]
+    short = [[{"role": "user", "content": str(i)}] for i in range(70)]
+    model = CachedBase(Base(), tmp_path)
+    assert len(model.generate_many(long + short, 10)) == 75
+    assert Base.sizes == [2, 2, 64, 7]
+    assert "75 of 75 answers generated" in capsys.readouterr().out
+
+
 def test_answers_survive_an_interrupted_run(tmp_path):
     class Counting(StubBaseModel):
         name, asked = "m", 0
@@ -255,3 +270,14 @@ def test_model_comparison_scores_each_way_against_no_memory():
                                          "full_history": True, "full_history_reminder": False}
     assert table["questions"].to_dict()["full_history"] == 5
     assert cm.preferences(df).loc[("m", "tone"), "oracle_profile"] == 1
+
+
+def test_same_situation_history_has_nothing_from_other_situations(user):
+    cfg, profile, episodes, items, _ = user
+    from types import SimpleNamespace
+    store = SimpleNamespace(episodes=episodes)
+    for item in items[::8]:
+        ctx = build_context("same_situation_history", item, 10, store, profile, StubBaseModel(), cfg)
+        assert ctx.episodes and {e.situation_true for e in ctx.episodes} == {item.situation}
+        assert [e.day for e in ctx.episodes] == sorted(e.day for e in ctx.episodes)
+        assert StubBaseModel().count_tokens(ctx.memory) <= cfg.teacher_budget

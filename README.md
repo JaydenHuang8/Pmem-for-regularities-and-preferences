@@ -20,6 +20,8 @@ source ~/venvs/pmem/bin/activate.fish         # in every new fish terminal
 **GPU steps (from M2 on) run in Google Colab.** Push your changes, then open
 [colab.ipynb in Colab](https://colab.research.google.com/github/JaydenHuang8/Pmem-for-regularities-and-preferences/blob/main/colab.ipynb)
 and follow the notes at the top.
+[benchmark.ipynb](https://colab.research.google.com/github/JaydenHuang8/Pmem-for-regularities-and-preferences/blob/main/benchmark.ipynb)
+times each GPU type and estimates how long the whole experiment would take.
 
 ## Run
 

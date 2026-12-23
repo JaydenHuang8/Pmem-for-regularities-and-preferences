@@ -12,7 +12,7 @@ comparison, Jayden's choice, a new judge check, and his 30 labels.
 - Qwen now answers in batches, splits a batch that doesn't fit in memory, and saves finished answers, so a
   stopped Colab run can continue. On a tiny stand-in model, batched answers equal one-by-one answers.
 - The cache no longer pays twice for identical requests made at the same moment.
-- 87 tests pass. The label page was tested in a real browser.
+- 90 tests pass. The label page was tested in a real browser.
 
 **Fixed in `dev0`'s questions before first use** (found by reading all 66 questions and 100 training prompts)
 - One training prompt nearly repeated `drift_6` (0.35 shared words, under the old limit of 0.5). Replaced,
@@ -63,6 +63,11 @@ the same model is the teacher in M4. Also tests a short reminder after the reque
 - Time on the T4 for Qwen3-4B: 198 short prompts in 4.7 min, 40 full-history prompts in 42 min. Peak 12.5 GB.
   At that speed, `full_history` for one user in M3 (5 checkpoints x 66) would take almost 6 hours, and the
   M4 teacher many more. **The scale in section 12 has to shrink before M3.** Agree on it with Jayden.
+
+**Speed test** (`benchmark.py`, not run yet). Jayden has Colab Pro. The benchmark times short, same-situation
+and full-history answers and a LoRA training step, then estimates the hours and compute units for the original
+plan and for a smaller one. Agree on the final scale after seeing it. Bigger GPUs now get bigger batches, and
+GPUs that support bf16 use it. Saved answers from bf16 and fp16 are kept apart.
 
 **Deviations from the plan**
 - *Blind judge.* The plan gave the judge the true value and asked "follows: yes/no". Now it picks the value

@@ -427,4 +427,5 @@ profile, and the full history. They set the bar our adapter has to beat.
 | `setup.sh` | One-time setup on your computer |
 | `check_setup.py` | Checks the GPU, packages, API key and models |
 | `colab.ipynb` | Runs the GPU steps in Colab |
+| `benchmark.py`, `benchmark.ipynb` | Times each GPU type, so we can size the experiment |
 | `tests/` | Automatic checks that the code does what this file says |

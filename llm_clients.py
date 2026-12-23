@@ -205,21 +205,26 @@ class HFBaseModel:
         from transformers import AutoModelForCausalLM, AutoTokenizer
         if device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("PyTorch can't see a GPU. In Colab: Runtime > Change runtime type "
-                               "> T4 GPU")
+                               "> a GPU")
         self.device = device
-        self.name = name
+        # Newer GPUs (L4, A100, G4) support bf16, the format Qwen was trained in. The T4 doesn't.
+        bf16 = device == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False)
+        self.dtype = torch.float32 if device != "cuda" else torch.bfloat16 if bf16 else torch.float16
+        self.name = name + ("|bf16" if bf16 else "")   # keeps saved answers from the two formats apart
         self.tok = AutoTokenizer.from_pretrained(name, padding_side="left")
         self.model = AutoModelForCausalLM.from_pretrained(
-            name, dtype=torch.float16 if device == "cuda" else torch.float32).to(device).eval()
+            name, dtype=self.dtype).to(device).eval()
         if device == "cuda":    # bigger models leave less room for long prompts
             c = self.model.config
             head = getattr(c, "head_dim", None) or c.hidden_size // c.num_attention_heads
             per_token = c.num_hidden_layers * c.num_key_value_heads * head * 2 * 2   # keys + values, 2 bytes
-            free = torch.cuda.mem_get_info()[0]
-            self.MAX_BATCH_TOKENS = min(self.MAX_BATCH_TOKENS, int(0.6 * free / per_token))
+            free, total = torch.cuda.mem_get_info()
+            bigger = max(1.0, total / 16e9)     # than a T4
+            self.MAX_BATCH = int(self.MAX_BATCH * bigger)
+            self.MAX_BATCH_TOKENS = min(int(self.MAX_BATCH_TOKENS * bigger), int(0.6 * free / per_token))
 
-    MAX_BATCH = 32
-    MAX_BATCH_TOKENS = 40_000    # prompt + answer tokens across the batch, to fit a T4
+    MAX_BATCH = 32               # for a T4; larger GPUs get proportionally more
+    MAX_BATCH_TOKENS = 40_000    # prompt + answer tokens across the batch
 
     def generate(self, messages: list[dict], max_new_tokens: int,
                  adapter: str | None = None) -> str:

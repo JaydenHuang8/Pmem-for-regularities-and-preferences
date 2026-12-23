@@ -1,17 +1,47 @@
 # M2: Test questions and judge (started Dec 22, 2026)
 
-**Status:** code finished and tested with fake models. Still needed: the real test questions, the Colab run,
-and Jayden's 30 labels.
+**Status:** code finished. `dev0`'s test questions are written ($0.11), read and frozen. The
+first Colab run failed one acceptance check because of the base model (below). Still needed: a model
+comparison, Jayden's choice, a new judge check, and his 30 labels.
 
 **Done**
 - `eval_gen.py`: 66 test questions per user (40 standard, 18 one-off, 8 drift) and 100 training prompts.
-  Test topics and training topics are separate lists. Overlap is checked by shared words here (limit 0.5;
-  unrelated real requests reach at most 0.16) and by bge-small in Colab (limit 0.9, R6).
+  Test topics and training topics are separate lists. Overlap is checked by shared words here (limit 0.3;
+  unrelated real questions reach at most 0.19) and by bge-small in Colab (limit 0.9, R6).
 - `judge.py`: blind judge plus rule-based checks. `validate_judge.py`: acceptance checks, report, label page.
 - Qwen now answers in batches, splits a batch that doesn't fit in memory, and saves finished answers, so a
   stopped Colab run can continue. On a tiny stand-in model, batched answers equal one-by-one answers.
 - The cache no longer pays twice for identical requests made at the same moment.
-- 67 tests pass. The label page was tested in a real browser.
+- 81 tests pass. The label page was tested in a real browser.
+
+**Fixed in `dev0`'s questions before first use** (found by reading all 66 questions and 100 training prompts)
+- One training prompt nearly repeated `drift_6` (0.35 shared words, under the old limit of 0.5). Replaced,
+  and `eval_gen.py` now skips such prompts automatically.
+- `drift_1` and `drift_7` mentioned a web form and an account page, which hints at JavaScript. Edited by
+  hand. New coding questions may not say where the code runs. `std_coding_7` still mentions a blog.
+
+**First judge check, Qwen2.5-1.5B-Instruct, `dev0`, day 10** (198 answers, $0.03, T4: 25 tokens/s for a single
+answer, peak 3.2 GB)
+
+| | no_memory | oracle_profile | wrong_profile |
+|---|---|---|---|
+| adherence | 0.42 | 0.64 | 0.33 |
+| quality | 3.15 | 3.15 | 2.97 |
+
+- Oracle minus no memory: +0.22, needed +0.30. **Fail.** Wrong profile minus no memory: -0.09. Pass.
+- Cause: the model ignores most of the profile (tone, format and structure). It follows language and length.
+  This run used the version of `drift_1` and `drift_7` from before the fix.
+- All conversations together are 18,613 Qwen tokens, and every cue is within the 400-token cut (longest 349).
+- Closest test/training pair by meaning: 0.89, just under the limit of 0.90. The script now prints the pairs.
+
+**Fixed after this run**
+- The judge gets the word count for the length question. Before, it called 17 answers of 75 or more words
+  concise.
+- Code blocks that are cut off count as code.
+
+**Model comparison** (`compare_models.py`). Rule fixed beforehand: the smallest model where the true profile
+adds at least 0.30 and the full history adds at least 0.15 over no memory. The second part is there because
+the same model is the teacher in M4. Also tests a short reminder after the request.
 
 **Deviations from the plan**
 - *Blind judge.* The plan gave the judge the true value and asked "follows: yes/no". Now it picks the value

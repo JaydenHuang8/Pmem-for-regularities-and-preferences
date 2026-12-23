@@ -10,6 +10,7 @@ from schemas import Episode, EvalItem, UserProfile
 SYSTEM = "You are a helpful assistant."
 HISTORY_INTRO = ("These are past conversations with this user. "
                  "Answer the new request the way this user would want.")
+REMINDER = "\n\n(Answer the way this user would want, based on what you know about them.)"
 # condition -> adapter name (the rep and rep_grader adapters themselves arrive in M5)
 ADAPTER_FOR = {"ours_all": "all", "ours_rep": "rep", "ours_rep_grader": "rep_grader",
                "ours_rep_grader_pre": "rep_grader", "ours_rep_grader_hybrid": "rep_grader"}
@@ -26,10 +27,12 @@ class Context:
     episodes: list[Episode] = field(default_factory=list)
     adapter: str | None = None
     n_dropped: int = 0
+    reminder: bool = False
 
     def messages(self, prompt: str) -> list[dict]:
         system = SYSTEM + ("\n\n" + self.memory if self.memory else "")
-        return [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+        return [{"role": "system", "content": system},
+                {"role": "user", "content": prompt + (REMINDER if self.reminder else "")}]
 
 
 def format_episode(ep: Episode, model, max_tokens: int | None = None) -> str:
@@ -68,6 +71,10 @@ def profile_text(profile: UserProfile, day: int, flipped: bool = False) -> str:
 
 def build_context(condition: str, item: EvalItem, day: int, store, profile: UserProfile,
                   model, cfg: Config) -> Context:
+    if condition.endswith("_reminder"):     # only for choosing the base model (M2)
+        ctx = build_context(condition.removesuffix("_reminder"), item, day, store, profile, model, cfg)
+        ctx.reminder = True
+        return ctx
     if condition == "no_memory":
         return Context()
     if condition in ("retrieval", "retrieval_unfiltered"):

@@ -210,6 +210,12 @@ class HFBaseModel:
         self.tok = AutoTokenizer.from_pretrained(name, padding_side="left")
         self.model = AutoModelForCausalLM.from_pretrained(
             name, dtype=torch.float16 if device == "cuda" else torch.float32).to(device).eval()
+        if device == "cuda":    # bigger models leave less room for long prompts
+            c = self.model.config
+            head = getattr(c, "head_dim", None) or c.hidden_size // c.num_attention_heads
+            per_token = c.num_hidden_layers * c.num_key_value_heads * head * 2 * 2   # keys + values, 2 bytes
+            free = torch.cuda.mem_get_info()[0]
+            self.MAX_BATCH_TOKENS = min(self.MAX_BATCH_TOKENS, int(0.6 * free / per_token))
 
     MAX_BATCH = 32
     MAX_BATCH_TOKENS = 40_000    # prompt + answer tokens across the batch, to fit a T4

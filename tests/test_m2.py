@@ -6,12 +6,13 @@ from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 import pytest
 
+import compare_models as cm
 import validate_judge as vj
 from catalog import EVAL_THEMES, JUDGE, PROFILE_PHRASES, THEMES, TRAIN_THEMES
-from conditions import profile_text
+from conditions import REMINDER, build_context, profile_text
 from config import USER_SEEDS, user_config
 from data_gen import LEAKS, generate_user, make_profile
-from eval_gen import make_eval_items, make_train_prompts, overlaps
+from eval_gen import EVAL_RULES, make_eval_items, make_train_prompts, overlaps
 from judge import judge, parse, rule_values
 from label_page import label_page
 from llm_clients import CachedBase, CachedHelper, StubBaseModel, StubHelper, make_generator
@@ -47,18 +48,38 @@ def test_eval_items_match_the_plan(user):
             assert i.target_dims == [drifting.dim_id] and drifting.dim_id in applies
 
 
-def test_topics_for_testing_and_training_never_mix(user):
+def test_topics_for_testing_and_training_never_mix(user, monkeypatch):
     cfg, _, _, _, writer = user
+    monkeypatch.setattr("eval_gen.MAX_SHARED_WORDS", 1.0)   # stub sentences all share a template
     for s in SITUATIONS:
         assert not set(EVAL_THEMES[s]) & (set(THEMES[s]) | set(TRAIN_THEMES[s]))
         assert not any(LEAKS.search(t) for t in EVAL_THEMES[s] + TRAIN_THEMES[s])
-    assert Counter(p.situation for p in make_train_prompts(cfg, writer)) == {s: 20 for s in SITUATIONS}
+    assert Counter(p.situation for p in make_train_prompts(cfg, writer, user[3])) == {s: 20 for s in SITUATIONS}
 
 
 def test_overlap_check():
     item = EvalItem("a", "coding", "Write code that finds the longest word in a sentence.", "standard", [])
     assert overlaps([item], [("x", "Can you write code to find the longest word of a sentence?")])
     assert not overlaps([item], [("y", "I need code that parses dates from my export.")])
+
+
+def test_training_prompts_close_to_a_test_question_are_skipped(tmp_path):
+    seen = []
+
+    class Writer:
+        def complete(self, prompt, validate, **k):
+            seen.append(prompt)
+            raw = json.dumps(["For a tabletop game night, I need code that rolls any number of dice."]
+                             + [f"Please handle topic{i} subject{i} matter{i}." for i in range(25)])
+            validate(raw)
+            return raw
+    item = EvalItem("a", "coding", "For a tabletop game night, I need something that rolls dice.", "drift", [])
+    pool = make_train_prompts(user_config("dev0"), Writer(), [item])
+    assert len(pool) == 100 and not any("dice" in p.prompt for p in pool)
+
+
+def test_extra_rule_is_only_for_coding_test_questions(user):
+    assert "suggests a programming language" in EVAL_RULES["coding"] and set(EVAL_RULES) == {"coding"}
 
 
 def test_items_round_trip(user, tmp_path):
@@ -189,3 +210,48 @@ def test_answers_survive_an_interrupted_run(tmp_path):
     again = CachedBase(Counting(), tmp_path)
     assert again.generate_many(batch, 10)[:3] == first and Counting.asked == 5
     assert CachedBase(Counting(), tmp_path).generate_many(batch, 10) and Counting.asked == 5
+
+
+def test_code_that_was_cut_off_still_counts_as_code():
+    text = "Here is one:\n```rust\nfn main() {\n let mut x = 1; and more code words here"
+    assert rule_values(text, ["verbosity", "code_language"]) == {"verbosity": "concise", "code_language": "rust"}
+
+
+def test_judge_is_told_the_length_only_for_the_length_question(tmp_path):
+    seen = []
+
+    class Spy(StubHelper):
+        def call(self, prompt, *a):
+            seen.append(prompt)
+            return super().call(prompt, *a)
+    helper = CachedHelper(Spy(), tmp_path)
+    judge("Hi", "one two three", {"verbosity": "concise"}, helper)
+    judge("Hi", "one two three", {"tone": "casual"}, helper)
+    assert "3 words, not counting code" in seen[0] and "not counting code.\n" not in seen[1]
+
+
+def test_reminder_changes_only_the_request(user):
+    cfg, profile, episodes, items, _ = user
+    from types import SimpleNamespace
+    store = SimpleNamespace(episodes=episodes)
+    for condition in ("oracle_profile", "full_history"):
+        plain, extra = (build_context(c, items[0], 10, store, profile, StubBaseModel(), cfg).messages("Q")
+                        for c in (condition, condition + "_reminder"))
+        assert plain[0] == extra[0] and extra[1]["content"] == "Q" + REMINDER and plain[1]["content"] == "Q"
+
+
+def test_model_comparison_scores_each_way_against_no_memory():
+    rows = []
+    for q in range(10):
+        for condition, score in [("no_memory", 0.4), ("oracle_profile", 0.8), ("oracle_profile_reminder", 0.6)] + (
+                [("full_history", 0.6), ("full_history_reminder", 0.5)] if q < 5 else []):
+            rows.append({"model": "m", "item_id": str(q), "condition": condition, "adherence": score,
+                         "quality": 3.0, "follows_tone": score > 0.5})
+    df = pd.DataFrame(rows)
+    table = cm.verdicts(df).loc["m"]
+    assert table["gain"].to_dict() == {"oracle_profile": 0.4, "oracle_profile_reminder": 0.2,
+                                       "full_history": 0.2, "full_history_reminder": 0.1}
+    assert table["passes"].to_dict() == {"oracle_profile": True, "oracle_profile_reminder": False,
+                                         "full_history": True, "full_history_reminder": False}
+    assert table["questions"].to_dict()["full_history"] == 5
+    assert cm.preferences(df).loc[("m", "tone"), "oracle_profile"] == 1

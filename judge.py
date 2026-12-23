@@ -20,7 +20,7 @@ PROMPT = """You are describing an assistant's response to a user's request.
 <response>
 {response}
 </response>
-
+{length}
 For each property below, pick the one value that fits the response best.
 {definitions}
 {notes}
@@ -63,7 +63,10 @@ def judge(prompt: str, response: str, targets: dict[str, str], helper,
     old = (dimension, value before the change) on drift probes after the change.
     None of these are shown to the judge."""
     dims = list(targets)
-    text = PROMPT.format(prompt=prompt, response=response, definitions=definitions(dims),
+    # Models can't count words, so the judge gets the count for the length question.
+    length = (f"\nLength of the response: {word_count(response)} words, not counting code.\n"
+              if "verbosity" in dims else "")
+    text = PROMPT.format(prompt=prompt, response=response, length=length, definitions=definitions(dims),
                          notes=JUDGE_NOTES, options=json.dumps({d: list(JUDGE[d]) for d in dims}))
     raw = helper.complete(text, task="judge", max_tokens=1000, validate=lambda r: parse(r, dims))
     result = parse(raw, dims)
@@ -75,7 +78,8 @@ def judge(prompt: str, response: str, targets: dict[str, str], helper,
 
 # ------------------------------------------------- rule-based checks (also used by data_gen)
 
-_FENCE = re.compile(r"```([\w+#-]*)[^\n]*\n(.*?)```", re.S)
+# The closing fence is optional: an answer can be cut off in the middle of its code.
+_FENCE = re.compile(r"```([\w+#-]*)[^\n]*\n(.*?)(?:```|\Z)", re.S)
 _LANGUAGE_TAGS = {"python": "python", "py": "python", "javascript": "javascript",
                   "js": "javascript", "typescript": "javascript", "ts": "javascript",
                   "jsx": "javascript", "rust": "rust", "rs": "rust"}

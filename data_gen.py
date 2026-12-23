@@ -187,16 +187,22 @@ def clean_requests(raw: str) -> list[str]:
 
 
 def write_requests(cfg: Config, situation: str, n: int, writer, themes: list[str] | None = None,
-                   purpose: str = "") -> list[str]:
+                   purpose: str = "", extra_rule: str = "", skip=lambda request: False) -> list[str]:
+    """`skip` drops requests that would be unusable for this purpose."""
     themes = list(themes or THEMES[situation])
     random.Random(f"{cfg.user_id}-{cfg.seed}-{situation}{purpose}").shuffle(themes)
 
+    def usable(raw: str) -> list[str]:
+        return [r for r in clean_requests(raw) if not skip(r)]
+
     def check(raw: str) -> None:
-        if len(clean_requests(raw)) < n:
-            raise ValueError(f"only {len(clean_requests(raw))} usable {situation} requests of {n}")
+        if len(usable(raw)) < n:
+            raise ValueError(f"only {len(usable(raw))} usable {situation} requests of {n}")
     prompt = REQUESTS_PROMPT.format(brief=SITUATION_BRIEF[situation],
                                     spec=json.dumps({"situation": situation, "themes": themes}))
-    return clean_requests(writer.complete(prompt, task="requests", max_tokens=6000,
+    if extra_rule:
+        prompt = prompt.replace("\n<spec>", f"- {extra_rule}\n\n<spec>", 1)
+    return usable(writer.complete(prompt, task="requests", max_tokens=6000,
                                           sample=cfg.seed, validate=check))[:n]
 
 

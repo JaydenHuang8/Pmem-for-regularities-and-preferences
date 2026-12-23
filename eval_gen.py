@@ -24,6 +24,10 @@ STANDARD_PER_SITUATION = 8
 PER_ONE_OFF = 2
 N_DRIFT = 8
 TRAIN_PER_SITUATION = 20
+MAX_SHARED_WORDS = 0.3      # unrelated questions in dev0 reach 0.19, a real near-duplicate 0.35
+# Extra rules for test questions, on top of the usual ones.
+EVAL_RULES = {"coding": "Don't say where the code will run (no web page, form, app or server), because "
+                        "that suggests a programming language."}
 STOPWORDS = set("a an the to of for in on and or my me i i'm i'd it is are that this with can could you "
                 "help please write some how what do does so at be we our from as but if have has".split())
 
@@ -35,7 +39,8 @@ def make_eval_items(cfg: Config, profile: UserProfile, episodes: list[Episode], 
     need = Counter({s: STANDARD_PER_SITUATION for s in SITUATIONS})
     need.update(e.situation_true for e, _ in one_offs for _ in range(PER_ONE_OFF))
     need.update(drift_in)
-    prompts = {s: iter(write_requests(cfg, s, need[s], writer, EVAL_THEMES[s], "-eval"))
+    prompts = {s: iter(write_requests(cfg, s, need[s], writer, EVAL_THEMES[s], "-eval",
+                                     EVAL_RULES.get(s, "")))
                for s in SITUATIONS}
     items = []
     for s in SITUATIONS:
@@ -51,9 +56,13 @@ def make_eval_items(cfg: Config, profile: UserProfile, episodes: list[Episode], 
     return items
 
 
-def make_train_prompts(cfg: Config, writer) -> list[TrainPrompt]:
+def make_train_prompts(cfg: Config, writer, items: list[EvalItem]) -> list[TrainPrompt]:
+    """Skips anything too close to a test question."""
+    def skip(request: str) -> bool:
+        return any(similar(i.prompt, request) >= MAX_SHARED_WORDS for i in items)
     return [TrainPrompt(f"train_{s}_{i}", s, p) for s in SITUATIONS for i, p in enumerate(
-        write_requests(cfg, s, TRAIN_PER_SITUATION, writer, THEMES[s] + TRAIN_THEMES[s], "-train"))]
+        write_requests(cfg, s, TRAIN_PER_SITUATION, writer, THEMES[s] + TRAIN_THEMES[s], "-train",
+                       skip=skip))]
 
 
 def _words(text: str) -> set[str]:
@@ -66,7 +75,7 @@ def similar(a: str, b: str) -> float:
     return len(x & y) / (len(x | y) or 1)
 
 
-def overlaps(items: list[EvalItem], others: list[tuple[str, str]], limit: float = 0.5
+def overlaps(items: list[EvalItem], others: list[tuple[str, str]], limit: float = MAX_SHARED_WORDS
              ) -> list[tuple[str, str, float]]:
     """Test questions that look too much like a training text, by shared words."""
     return [(i.item_id, name, round(similar(i.prompt, text), 2)) for i in items for name, text in others
@@ -85,7 +94,10 @@ def embedding_overlaps(embedder, items, others, limit: float = 0.9) -> list[tupl
     a = np.stack([embedder.embed(i.prompt) for i in items])
     b = np.stack([embedder.embed(t) for _, t in others])
     sims = a @ b.T
-    print(f"Closest pair of test question and training text: {sims.max():.2f} (limit {limit})")
+    print(f"Closest pairs of test question and training text (limit {limit}):")
+    for flat in np.argsort(-sims, axis=None)[:3]:
+        i, j = np.unravel_index(flat, sims.shape)
+        print(f"  {sims[i, j]:.2f}  {items[i].item_id}: {items[i].prompt}\n        {others[j][0]}: {others[j][1]}")
     return [(items[i].item_id, others[j][0], round(float(sims[i, j]), 2))
             for i, j in zip(*np.where(sims > limit))]
 
@@ -135,7 +147,7 @@ def main() -> None:
     writer, _ = make_generator(cfg)
     try:
         items = make_eval_items(cfg, profile, episodes, writer)
-        pool = make_train_prompts(cfg, writer)
+        pool = make_train_prompts(cfg, writer, items)
     except RuntimeError as e:
         sys.exit(f"Stopped: {e}")
     close = overlaps(items, training_texts(episodes, pool))

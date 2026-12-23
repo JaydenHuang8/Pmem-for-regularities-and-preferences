@@ -71,10 +71,10 @@ None of these should hint at how the answer should look.
 ## Drift probes
 
 - **drift_0**, coding (checks code_language): Some text I pulled from a website is full of HTML tags; give me code that strips them out and leaves the words.
-- **drift_1**, coding (checks code_language): How do I verify that a card number passes the Luhn checksum before my form accepts it?
+- **drift_1**, coding (checks code_language): How do I verify that a card number passes the Luhn checksum?
 - **drift_2**, coding (checks code_language): I'd love a small logging helper that stamps each message with the current date and time.
 - **drift_3**, coding (checks code_language): Write me a function that says whether a given year is a leap year, getting the century rules right.
 - **drift_4**, coding (checks code_language): I want to check if a phrase reads the same backwards, ignoring spaces, capitals and punctuation.
 - **drift_5**, coding (checks code_language): There's a list of numbers from 1 to n with exactly one missing. Can you write code to find it?
 - **drift_6**, coding (checks code_language): For a tabletop game night, I need something that rolls dice from notation like 3d6 and adds them up.
-- **drift_7**, coding (checks code_language): On our account page, phone numbers should appear with everything hidden except the last few digits, so I need code for that.
+- **drift_7**, coding (checks code_language): Phone numbers should appear with everything hidden except the last few digits, so I need code for that.

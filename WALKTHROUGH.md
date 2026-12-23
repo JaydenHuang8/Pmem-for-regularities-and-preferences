@@ -10,7 +10,7 @@ milestone, and every step ends with **Where we are now**.
 | 2. Four fixes to the plan | Done |
 | 3. Synthetic user generator (M1) | Done. You approved the conversations on Dec 22 |
 | 4. Moving the GPU work to Colab | Notebook ready. **Next: you push the code and run it once** |
-| 5. Test questions and judge (M2) | Code done and tested. **Next: you write the test questions, run the notebook, and label 30 answers** |
+| 5. Test questions and judge (M2) | First judge check failed because of the base model, not the judge. **Next: you run a model comparison in Colab** |
 | 6. Baselines (M3) | Not started |
 | 7. Training the adapter (M4) | Not started |
 | 8. Patterns and grader (M5) | Not started |
@@ -288,6 +288,13 @@ which language, so only a system that remembers `dev0` would answer in JavaScrip
 separate from the test topics. Two more checks look for questions that are too similar, first by shared
 words and then by meaning.
 
+**What reading them caught.** `dev0`'s questions passed the automatic checks, but Claude read them all and
+fixed two things before they were used:
+- A training prompt and a test question were both about rolling dice "for a tabletop game night". The
+  shared-words check was too loose, so it's now stricter, and the training prompt was replaced.
+- Two questions mentioned a web form and an account page. That hints at JavaScript, which is `dev0`'s
+  language after day 6. Those words are gone, and new test questions aren't allowed to say where code runs.
+
 ### 5b. The judge
 
 The answers are free text, so another model (Claude Haiku) reads them. **The judge is blind.** We don't ask
@@ -317,22 +324,48 @@ lists.
 **One thing to watch.** `dev0` likes detailed answers, and Qwen may write long answers anyway. The report
 shows each preference separately, so we'll see where a memory system has room to help.
 
+### 5d. What the first run showed
+
+We ran it on Dec 22. The true profile beat no memory by only 0.22, so **the first check failed** (it needs
+0.30). The second passed: the wrong profile did worse than no memory.
+
+The judge isn't the problem. In the answers we read, its descriptions matched the text. The problem is that
+Qwen2.5-1.5B mostly ignores the profile we give it:
+
+| Told to... | Did it | Without being told |
+|---|---|---|
+| Write code in JavaScript | 16 of 16 | 1 of 16 |
+| Give long answers | 41 of 44 | 34 of 44 |
+| Start with an example | 9 of 20 | 4 of 20 |
+| Be chatty (casual chat and planning) | 2 of 20 | 0 of 20 |
+| Avoid lists when planning | 0 of 10 | 0 of 10 |
+
+**Why this matters beyond the judge.** In M4, this same model is the *teacher*: it reads the user's history
+and shows the adapter how to answer. If it can't follow preferences that are spelled out, it can't teach
+preferences that are only hinted at.
+
+**What we're doing about it.** We compare it with a stronger model, Qwen3-4B-Instruct-2507, which should still
+fit on Colab's GPU. We fixed the rule before running anything: use the smallest model where the true profile
+adds at least 0.30, and the full history adds at least 0.15. We are not lowering the bar to make the first
+model pass.
+
+**Two measuring problems we fixed along the way:**
+- The judge can't count words. It called answers of 75 to 113 words "concise". Now it's told the length.
+- Some answers were cut off in the middle of their code, and the rules then counted the code as text.
+
 ### Your turn
 
-1. On your computer, write the test questions (a few cents to about $0.20, my estimate):
-   ```
-   source ~/venvs/pmem/bin/activate.fish
-   python3 eval_gen.py --user dev0
-   ```
-2. Push the code, then run the Colab notebook from top to bottom. Section 7 checks the judge.
-3. Unpack the results into your project folder, using the command in the notebook.
-4. Open `outputs/dev0/judge_check/label_answers.html` and label 30 answers. **Don't open
+1. ~~Write the test questions.~~ Done on Dec 22 for $0.11. Don't run `eval_gen.py` for `dev0` again.
+2. Push the code, then run sections 1 to 7 of the Colab notebook. Section 7 compares the models.
+3. Unpack the results into your project folder, using the command in the notebook. Then we choose a model.
+4. Run section 8 with the chosen model, and unpack those results too.
+5. Open `outputs/dev0/judge_check/label_answers.html` and label 30 answers. **Don't open
    `judge_answers.csv` first**, because it shows what the judge said.
-5. Move the saved `my_labels.csv` into that same folder and run
+6. Move the saved `my_labels.csv` into that same folder and run
    `python3 validate_judge.py --user dev0 --score`.
 
-**Where we are now:** the code is ready and tested with fake models. There are no real test questions or
-judge results yet.
+**Where we are now:** `dev0` has its final test questions, and the judge looks sound. The base model doesn't
+follow preferences well enough, so we need to choose a better one before going on.
 
 ---
 
@@ -358,6 +391,7 @@ profile, and the full history. They set the bar our adapter has to beat.
 | `judge.py` | Grades answers |
 | `eval_gen.py` | Writes the test questions and training prompts (step 5) |
 | `validate_judge.py` | Tests whether the judge can be trusted (step 5) |
+| `compare_models.py` | Tests which base model can follow preferences (step 5) |
 | `label_page.py` | Builds the page where you label answers |
 | `metrics.py` | Turns graded answers into scores |
 | `run.py` | Runs everything in order |

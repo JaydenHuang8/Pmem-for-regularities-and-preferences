@@ -9,15 +9,15 @@
 {"prompt_id": "train_coding_8", "situation": "coding", "prompt": "Can you help me encrypt a text message with a password so that only someone who knows the password can read it again?"}
 {"prompt_id": "train_coding_9", "situation": "coding", "prompt": "I have a binary tree and need code that visits its nodes level by level, from the top down."}
 {"prompt_id": "train_coding_10", "situation": "coding", "prompt": "Write me a snippet that pulls the database address and API key from environment variables and tells me if either one is missing."}
-{"prompt_id": "train_coding_11", "situation": "coding", "prompt": "For a tabletop game night, I need code that rolls any number of dice with any number of sides."}
-{"prompt_id": "train_coding_12", "situation": "coding", "prompt": "I have a text file full of server names, one per line, and I need code to load them into a list while skipping blank lines."}
-{"prompt_id": "train_coding_13", "situation": "coding", "prompt": "Could you put together a little to-do manager where I can add tasks, mark them done, and see what's still left?"}
-{"prompt_id": "train_coding_14", "situation": "coding", "prompt": "My app's requests to a flaky service sometimes fail, so I'd like code that tries again a few times, waiting a bit more after each failure."}
-{"prompt_id": "train_coding_15", "situation": "coding", "prompt": "Give me some code that finds every line in a document containing a given phrase, ignoring capitalization, and reports the line numbers."}
-{"prompt_id": "train_coding_16", "situation": "coding", "prompt": "I want a task to run every night at 2 a.m. to clear out old log files; can you write the scheduling for it?"}
-{"prompt_id": "train_coding_17", "situation": "coding", "prompt": "One of my functions does the same expensive calculation over and over, so how can I make it remember previous results? Code, please."}
-{"prompt_id": "train_coding_18", "situation": "coding", "prompt": "Write something that orders a list of employees by department and then by hire date within each department."}
-{"prompt_id": "train_coding_19", "situation": "coding", "prompt": "The dates in my spreadsheet export come in a mix of styles like 03/04/2024 and 4 March 2024, and I need code that reads them all into proper date values, treating slashed ones as month first."}
+{"prompt_id": "train_coding_11", "situation": "coding", "prompt": "I have a text file full of server names, one per line, and I need code to load them into a list while skipping blank lines."}
+{"prompt_id": "train_coding_12", "situation": "coding", "prompt": "Could you put together a little to-do manager where I can add tasks, mark them done, and see what's still left?"}
+{"prompt_id": "train_coding_13", "situation": "coding", "prompt": "My app's requests to a flaky service sometimes fail, so I'd like code that tries again a few times, waiting a bit more after each failure."}
+{"prompt_id": "train_coding_14", "situation": "coding", "prompt": "Give me some code that finds every line in a document containing a given phrase, ignoring capitalization, and reports the line numbers."}
+{"prompt_id": "train_coding_15", "situation": "coding", "prompt": "I want a task to run every night at 2 a.m. to clear out old log files; can you write the scheduling for it?"}
+{"prompt_id": "train_coding_16", "situation": "coding", "prompt": "One of my functions does the same expensive calculation over and over, so how can I make it remember previous results? Code, please."}
+{"prompt_id": "train_coding_17", "situation": "coding", "prompt": "Write something that orders a list of employees by department and then by hire date within each department."}
+{"prompt_id": "train_coding_18", "situation": "coding", "prompt": "The dates in my spreadsheet export come in a mix of styles like 03/04/2024 and 4 March 2024, and I need code that reads them all into proper date values, treating slashed ones as month first."}
+{"prompt_id": "train_coding_19", "situation": "coding", "prompt": "I need a check for my signup form that rejects badly formed email addresses and passwords under eight characters. Can you write it?"}
 {"prompt_id": "train_work_email_0", "situation": "work_email", "prompt": "Can you help me write an email to our HR department asking for copies of my employment contract and last year's tax forms?"}
 {"prompt_id": "train_work_email_1", "situation": "work_email", "prompt": "I need to email finance to find out whether my train tickets and hotel from the Leeds conference can be reimbursed. Could you write it for me?"}
 {"prompt_id": "train_work_email_2", "situation": "work_email", "prompt": "Please help me ask our facilities manager for a parking spot, since I've started driving in after moving out of town."}

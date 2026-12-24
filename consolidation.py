@@ -1,42 +1,107 @@
-"""Nightly consolidation (plan section 9).
+"""Nightly consolidation (plan section 9): the model that sees the history teaches the adapter.
 
-M0 is the smallest version that exercises the wiring: teacher answers today's requests with
-history in context, the adapter 'trains' on them, episodes are flagged. The real training
-mix and training loop arrive in M4; patterns, the grader and gating in M5.
+Every night, for every adapter:
+1. Pick requests: about today's situations, about earlier ones (replay), and some that have nothing
+   to do with this user (anchors, which protect the model's normal behaviour).
+2. The teacher answers them: plain Qwen with past conversations from the same situation in its prompt.
+3. The student, Qwen with the adapter, learns to give the same answers without seeing any history.
+
+Nothing here may look at the answer key. Patterns, the grader and the other gating modes arrive in M5.
 """
 from __future__ import annotations
 
-from conditions import SYSTEM, Context, fit_history, history_text
+import random
+from collections import Counter
 
-TEACHER_BUDGET = 6000
-IMPLEMENTED_GATING = {"all"}   # "rep" and "rep_grader" arrive in M5
-
-
-def build_examples(today, store, model) -> tuple[list[dict], int]:
-    eps, _ = fit_history(store.episodes, model, TEACHER_BUDGET)
-    memory, examples, teacher_tokens = history_text(eps, model), [], 0
-    for ep in today:
-        request = ep.turns[0]["content"]
-        target = model.generate(Context(memory).messages(request), 300)   # sees the history
-        teacher_tokens += model.count_tokens(target)
-        examples.append({"messages": [{"role": "system", "content": SYSTEM},
-                                      {"role": "user", "content": request}],  # does not
-                         "target": target})
-    return examples, teacher_tokens
+from catalog import ANCHORS
+from conditions import Context, fit_history, history_text
+from config import Config
+from schemas import Episode, TrainPrompt
 
 
-def consolidate(day: int, store, model, gating_modes: list[str]) -> list[dict]:
-    today = store.buffer
-    if not today or not gating_modes:
-        return []
-    log = []
+def gating_weights(mode: str, episodes: list[Episode]) -> dict[str, float]:
+    """How likely the teacher is to see each conversation (0 to 1)."""
+    if mode == "all":
+        return {e.episode_id: 1.0 for e in episodes}
+    raise NotImplementedError(f"Gating '{mode}' arrives in M5")
+
+
+def pick_requests(day: int, store, pool: list[TrainPrompt], blocked: set[str], cfg: Config) -> list[dict]:
+    """Tonight's requests. Every adapter gets the same ones."""
+    rng = random.Random(f"{cfg.seed}-requests-{day}")
+    today, earlier = store.buffer, [e for e in store.episodes if e.consolidated]
+    n_anchor = round(cfg.anchor_share * cfg.train_examples)
+    n_replay = round(cfg.replay_share * cfg.train_examples) if earlier else 0
+    n_new = cfg.train_examples - n_anchor - n_replay
+
+    def own(episodes):      # what the user asked at the start of these conversations
+        return [{"name": e.episode_id, "situation": e.situation_pred, "prompt": e.turns[0]["content"]}
+                for e in episodes if e.episode_id not in blocked]
+    unused: dict[str, list[dict]] = {}
+    for p in pool:
+        if p.prompt_id not in blocked:
+            unused.setdefault(p.situation, []).append(
+                {"name": p.prompt_id, "situation": p.situation, "prompt": p.prompt})
+
+    def take(situations: list[str], n: int) -> list[dict]:
+        """n requests nobody used tonight, going round the situations in turn."""
+        for s in sorted(unused):
+            rng.shuffle(unused[s])
+        situations, picked = rng.sample(situations, len(situations)), []
+        while len(picked) < n and any(unused.get(s) for s in situations):
+            for s in situations:
+                if len(picked) < n and unused.get(s):
+                    picked.append(unused[s].pop())
+        return picked
+
+    new = own(today)[:n_new]
+    new += take([e.situation_pred for e in today], n_new - len(new))    # busy situations get more
+    for r in own(earlier):
+        unused.setdefault(r["situation"], []).append(r)
+    # On a day with only one or two situations, requests can run out. Replay fills the gap.
+    replay = take(sorted({e.situation_pred for e in earlier}), n_replay + n_new - len(new))
+    anchors = [{"name": f"anchor_{i}", "situation": None, "prompt": ANCHORS[i]}
+               for i in rng.sample(range(len(ANCHORS)), n_anchor)]
+    return ([{**r, "kind": "new"} for r in new] + [{**r, "kind": "replay"} for r in replay]
+            + [{**r, "kind": "anchor"} for r in anchors])
+
+
+def ask_teacher(day: int, requests: list[dict], weights: dict[str, float], store, model,
+                cfg: Config) -> list[dict]:
+    """Adds the teacher's answer to every request."""
+    prompts, seen = [], []
+    for i, r in enumerate(requests):
+        # Each conversation is included with a probability equal to its weight. The draws are the same
+        # for every adapter, so only the weights make a difference between them.
+        draw = random.Random(f"{cfg.seed}-episodes-{day}-{i}")
+        shown = [e for e in store.episodes if draw.random() < weights[e.episode_id]
+                 and e.situation_pred == r["situation"]]        # anchors have no situation: no history
+        shown, _ = fit_history(shown, model, cfg.teacher_budget)
+        seen.append([e.episode_id for e in shown])
+        prompts.append(Context(history_text(shown, model)).messages(r["prompt"]))
+    answers = model.sample_many(prompts, cfg.teacher_max_tokens, cfg.teacher_temperature, cfg.seed)
+    return [{"day": day, **r, "teacher_saw": s, "target": text, "finished": finished}
+            for r, s, (text, finished) in zip(requests, seen, answers)]
+
+
+def consolidate(day: int, store, model, gating_modes: list[str], pool: list[TrainPrompt], blocked: set[str],
+                cfg: Config) -> tuple[list[dict], list[dict]]:
+    """Trains every adapter on today. Returns (log rows, training examples)."""
+    if not store.buffer or not gating_modes:
+        return [], []
+    log, everything = [], []
+    requests = pick_requests(day, store, pool, blocked, cfg)
     for mode in gating_modes:
-        if mode not in IMPLEMENTED_GATING:
-            raise NotImplementedError(f"Gating '{mode}' arrives in M5")
-        examples, teacher_tokens = build_examples(today, store, model)
-        stats = model.train_adapter(mode, examples)
+        examples = ask_teacher(day, requests, gating_weights(mode, store.episodes), store, model, cfg)
+        stats = model.train_adapter(
+            mode, [(Context().messages(e["prompt"]), e["target"], e["finished"]) for e in examples],
+            cfg, seed=cfg.seed * 1000 + day)
+        kinds = Counter(e["kind"] for e in examples)
         log.append({"day": day, "gating": mode, "n_examples": len(examples),
-                    "teacher_tokens": teacher_tokens, **stats})
-    for ep in today:
-        ep.consolidated = True   # copied into the weights, never deleted (R4)
-    return log
+                    **{f"n_{k}": kinds[k] for k in ("new", "replay", "anchor")},
+                    "teacher_tokens": sum(model.count_tokens(e["target"]) for e in examples),
+                    "answers_cut_off": sum(not e["finished"] for e in examples) / len(examples), **stats})
+        everything += [{"gating": mode, **e} for e in examples]
+    for ep in store.buffer:
+        ep.consolidated = True      # copied into the weights, never deleted (R4)
+    return log, everything

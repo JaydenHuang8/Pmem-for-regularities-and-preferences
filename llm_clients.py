@@ -4,9 +4,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import random
 import re
 import threading
 import time
+from contextlib import nullcontext
 from pathlib import Path
 from typing import Callable
 
@@ -185,6 +187,9 @@ class StubBaseModel:
                       adapter: str | None = None) -> list[str]:
         return [self.generate(m, max_new_tokens, adapter) for m in batch]
 
+    def sample_many(self, batch, max_new_tokens, temperature, seed) -> list[tuple[str, bool]]:
+        return [(a, True) for a in self.generate_many(batch, max_new_tokens)]
+
     def count_tokens(self, text: str) -> int:
         return len(text.split())
 
@@ -194,13 +199,20 @@ class StubBaseModel:
     def truncate(self, text: str, n: int) -> str:
         return " ".join(text.split()[:n]) if self.count_tokens(text) > n else text
 
-    def train_adapter(self, adapter: str, examples: list[dict]) -> dict:
+    def train_adapter(self, adapter: str, examples: list[tuple], cfg: Config, seed: int) -> dict:
         self.adapters[adapter] = self.adapters.get(adapter, 0) + 1
-        return {"steps": 0, "loss": None, "gpu_seconds": 0.0}
+        return {"steps": 0, "loss_first": None, "loss_last": None, "gpu_seconds": 0.0, "n_parameters": 0}
+
+    def save_adapter(self, adapter: str, folder: Path) -> None:
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{adapter}.json").write_text(json.dumps(self.adapters[adapter]))
+
+    def load_adapter(self, adapter: str, folder: Path) -> None:
+        self.adapters[adapter] = json.loads((folder / f"{adapter}.json").read_text())
 
 
 class HFBaseModel:
-    """Qwen on the local GPU. Adapter training and adapter answers arrive in M4."""
+    """Qwen on the local GPU, with any number of LoRA adapters on top. Qwen itself never changes."""
 
     def __init__(self, name: str, device: str = "cuda"):
         import torch
@@ -216,6 +228,8 @@ class HFBaseModel:
         self.tok = AutoTokenizer.from_pretrained(name, padding_side="left")
         self.model = AutoModelForCausalLM.from_pretrained(
             name, dtype=self.dtype).to(device).eval()
+        self.peft = None            # holds the adapters, once there is one
+        self.micro = 4              # training examples on the GPU at once; halved when they don't fit
         if device == "cuda":    # bigger models leave less room for long prompts
             c = self.model.config
             head = getattr(c, "head_dim", None) or c.hidden_size // c.num_attention_heads
@@ -235,8 +249,29 @@ class HFBaseModel:
     def generate_many(self, batch: list[list[dict]], max_new_tokens: int,
                       adapter: str | None = None) -> list[str]:
         """Answers several prompts at once, which is much faster than one by one."""
-        if adapter:
-            raise NotImplementedError("Adapters arrive in M4")
+        with self._use(adapter):
+            return [text for text, _ in self._answer(batch, max_new_tokens)]
+
+    def sample_many(self, batch: list[list[dict]], max_new_tokens: int, temperature: float,
+                    seed: int) -> list[tuple[str, bool]]:
+        """The teacher's answers: varied instead of always the likeliest words, and never with an adapter.
+        Also says whether each answer finished, or was cut off at the limit."""
+        with self._use(None):
+            return self._answer(batch, max_new_tokens, temperature, seed)
+
+    def _use(self, adapter: str | None):
+        """Switches to this adapter, or to plain Qwen."""
+        if adapter and (self.peft is None or adapter not in self.peft.peft_config):
+            raise ValueError(f"Adapter '{adapter}' has not been trained yet")
+        if self.peft is None:
+            return nullcontext()
+        if adapter is None:
+            return self.peft.disable_adapter()
+        self.peft.set_adapter(adapter)
+        return nullcontext()
+
+    def _answer(self, batch, max_new_tokens: int, temperature: float = 0.0, seed: int = 0
+                ) -> list[tuple[str, bool]]:
         prompts = [self._render(m) for m in batch]
         length = [self.count_tokens(p) + max_new_tokens for p in prompts]
         order = sorted(range(len(prompts)), key=lambda i: length[i])   # similar lengths together
@@ -247,35 +282,41 @@ class HFBaseModel:
                 groups[-1].append(i)
             else:
                 groups.append([i])
-        answers = [""] * len(prompts)
+        answers = [("", False)] * len(prompts)
         for g in groups:
-            for i, a in zip(g, self._generate_group([prompts[i] for i in g], max_new_tokens)):
+            for i, a in zip(g, self._generate_group([prompts[i] for i in g], max_new_tokens, temperature, seed)):
                 answers[i] = a
         return answers
 
-    def _generate_group(self, prompts: list[str], max_new_tokens: int) -> list[str]:
+    def _generate_group(self, prompts: list[str], *settings) -> list[tuple[str, bool]]:
         import torch
         try:
-            return self._run(prompts, max_new_tokens)
+            return self._run(prompts, *settings)
         except torch.cuda.OutOfMemoryError:
             if len(prompts) == 1:
                 raise
         torch.cuda.empty_cache()     # too big for the GPU: try two halves
         half = len(prompts) // 2
-        return (self._generate_group(prompts[:half], max_new_tokens)
-                + self._generate_group(prompts[half:], max_new_tokens))
+        return self._generate_group(prompts[:half], *settings) + self._generate_group(prompts[half:], *settings)
 
-    def _run(self, prompts: list[str], max_new_tokens: int) -> list[str]:
+    def _run(self, prompts: list[str], max_new_tokens: int, temperature: float, seed: int
+             ) -> list[tuple[str, bool]]:
         import torch
         inputs = self.tok(prompts, return_tensors="pt", padding=True,
                           add_special_tokens=False).to(self.device)
         # Qwen's own settings add a repetition penalty. It would penalize words from pasted
         # history, which is unfair to the retrieval conditions, so it is switched off.
+        how = dict(do_sample=False, temperature=None, top_p=None, top_k=None)
+        if temperature:
+            torch.manual_seed(seed)
+            how = dict(do_sample=True, temperature=temperature, top_p=0.8, top_k=20)    # as Qwen recommends
         with torch.no_grad():
-            out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
-                                      temperature=None, top_p=None, top_k=None,
-                                      repetition_penalty=1.0)
-        return self.tok.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+            out = self.model.generate(**inputs, max_new_tokens=max_new_tokens, repetition_penalty=1.0, **how)
+        new = out[:, inputs["input_ids"].shape[1]:]
+        end = self.model.generation_config.eos_token_id
+        end = torch.tensor(end if isinstance(end, list) else [end], device=new.device)
+        return list(zip(self.tok.batch_decode(new, skip_special_tokens=True),
+                        torch.isin(new, end).any(dim=1).tolist()))
 
     def _render(self, messages: list[dict]) -> str:
         return self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
@@ -290,25 +331,119 @@ class HFBaseModel:
         ids = self.tok(text, add_special_tokens=False)["input_ids"]
         return self.tok.decode(ids[:n]) if len(ids) > n else text
 
-    def train_adapter(self, adapter: str, examples: list[dict]) -> dict:
-        raise NotImplementedError("Adapter training arrives in M4")
+    def train_adapter(self, adapter: str, examples: list[tuple], cfg: Config, seed: int) -> dict:
+        """Continues training this adapter (or starts it) on (messages, answer, finished) examples.
+        Only the adapter's numbers change, and only the answer's words count towards the loss."""
+        import torch
+        from peft import LoraConfig, get_peft_model
+        start = time.time()
+        torch.manual_seed(seed)
+        if self.peft is None or adapter not in self.peft.peft_config:
+            lora = LoraConfig(r=cfg.lora_rank, lora_alpha=cfg.lora_alpha, lora_dropout=cfg.lora_dropout,
+                              task_type="CAUSAL_LM", target_modules=self.LORA_TARGETS)
+            if self.peft is None:
+                self.peft = get_peft_model(self.model, lora, adapter_name=adapter)
+            else:
+                self.peft.add_adapter(adapter, lora)
+        net = self.peft
+        net.set_adapter(adapter)
+        cuda = self.device == "cuda"
+        if cuda:
+            torch.cuda.empty_cache()
+            if torch.cuda.mem_get_info()[1] < 30e9:     # slower, but needs far less memory
+                net.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+                net.enable_input_require_grads()
+        weights = [p for p in net.parameters() if p.requires_grad]
+        optimizer = torch.optim.AdamW(weights, lr=cfg.learning_rate)
+        scaler = torch.amp.GradScaler(self.device, enabled=self.dtype == torch.float16)
+        rows = [self._training_row(*e) for e in examples]
+        order, rng = [], random.Random(seed)
+        while len(order) < cfg.train_steps * cfg.train_batch:       # go through all examples, reshuffled
+            order += rng.sample(range(len(rows)), len(rows))
+        losses, step = [], 0
+        net.train()
+        while step < cfg.train_steps:
+            batch = [rows[i] for i in order[step * cfg.train_batch:(step + 1) * cfg.train_batch]]
+            total, loss_sum = sum(len(answer) for _, answer in batch), 0.0
+            try:
+                for i in range(0, len(batch), self.micro):
+                    part = batch[i:i + self.micro]
+                    with torch.autocast(self.device, dtype=self.dtype, enabled=cuda):
+                        loss = net(**self._tensors(part), use_cache=False).loss
+                    share = sum(len(answer) for _, answer in part) / total      # every word counts equally
+                    scaler.scale(loss * share).backward()
+                    loss_sum += loss.item() * share
+            except torch.cuda.OutOfMemoryError:
+                optimizer.zero_grad(set_to_none=True)
+                if self.micro == 1:
+                    raise
+                self.micro //= 2
+                torch.cuda.empty_cache()
+                continue        # the same step again, in smaller pieces
+            if loss_sum != loss_sum:
+                raise RuntimeError(f"Training broke down at step {step + 1}: the loss is not a number")
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(weights, 1.0)
+            scaler.step(optimizer)
+            scaler.update()
+            optimizer.zero_grad(set_to_none=True)
+            losses.append(loss_sum)
+            step += 1
+        net.eval()
+        if cuda:
+            torch.cuda.empty_cache()
+        once = max(1, min(len(rows) // cfg.train_batch, len(losses)))   # steps to see every example once
+        return {"steps": step, "loss_first": sum(losses[:once]) / once, "loss_last": sum(losses[-once:]) / once,
+                "gpu_seconds": round(time.time() - start, 1), "n_parameters": sum(p.numel() for p in weights)}
+
+    LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+    def _training_row(self, messages: list[dict], answer: str, finished: bool) -> tuple[list[int], list[int]]:
+        """(prompt tokens, answer tokens). A cut-off answer gets no end mark, or the adapter would learn
+        to stop in the middle."""
+        def ids(text):
+            return self.tok(text, add_special_tokens=False)["input_ids"]
+        return ids(self._render(messages)), ids(answer) + ([self.tok.eos_token_id] if finished else [])
+
+    def _tensors(self, rows: list[tuple[list[int], list[int]]]) -> dict:
+        import torch
+        width = max(len(p) + len(a) for p, a in rows)
+        gap = [width - len(p) - len(a) for p, a in rows]
+        columns = {
+            "input_ids": [p + a + [self.tok.pad_token_id] * g for (p, a), g in zip(rows, gap)],
+            "attention_mask": [[1] * (width - g) + [0] * g for g in gap],
+            "labels": [[-100] * len(p) + a + [-100] * g for (p, a), g in zip(rows, gap)]}   # -100 = ignore
+        return {k: torch.tensor(v, device=self.device) for k, v in columns.items()}
+
+    def save_adapter(self, adapter: str, folder: Path) -> None:
+        """Saves to folder/<adapter>. About 130 MB for Qwen3-4B."""
+        self.peft.save_pretrained(str(folder), selected_adapters=[adapter], save_embedding_layers=False)
+
+    def load_adapter(self, adapter: str, folder: Path) -> None:
+        from peft import PeftModel
+        path = str(Path(folder) / adapter)
+        if self.peft is None:
+            self.peft = PeftModel.from_pretrained(self.model, path, adapter_name=adapter, is_trainable=True)
+        else:
+            self.peft.load_adapter(path, adapter_name=adapter, is_trainable=True)
+        self.peft.eval()
 
 
 class CachedBase:
-    """Saves answers from the plain base model, so an interrupted Colab run can continue.
-    Adapter answers are not saved here, because the adapter changes every night."""
+    """Saves answers from the plain base model (the teacher's too), so an interrupted Colab run can
+    continue. Adapter answers are not saved here, because the adapter changes every night."""
 
     CHUNK = 64                # save and report progress after this many answers...
     CHUNK_TOKENS = 40_000     # ...or this many prompt tokens, so slow long prompts report often too
 
     def __init__(self, base, cache_dir: Path):
         self.base, self.path = base, Path(cache_dir) / "generations.jsonl"
-        self.saved: dict[str, str] = {}
+        self.saved: dict[str, dict] = {}
         if self.path.exists():
             for line in self.path.read_text(encoding="utf-8").split("\n"):
                 try:
                     row = json.loads(line)
-                    self.saved[row["key"]] = row["answer"]
+                    self.saved[row["key"]] = {"answer": row["answer"], "finished": row.get("finished")}
                 except (ValueError, KeyError):
                     continue    # blank, or cut off when a session died
 
@@ -321,8 +456,7 @@ class CachedBase:
     def generate_many(self, batch, max_new_tokens, adapter=None) -> list[str]:
         if adapter:
             return self.base.generate_many(batch, max_new_tokens, adapter)
-        keys = [hashlib.sha256(json.dumps([self.base.name, m, max_new_tokens]).encode("utf-8")).hexdigest()
-                for m in batch]
+        keys = [self._key(m, max_new_tokens) for m in batch]
         todo = [i for i, k in enumerate(keys) if k not in self.saved]
         parts, size = [], 0
         for i in todo:
@@ -335,16 +469,30 @@ class CachedBase:
         done, start = 0, time.time()
         for part in parts:
             answers = self.base.generate_many([batch[i] for i in part], max_new_tokens)
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            with open(self.path, "a", encoding="utf-8") as f:
-                for i, a in zip(part, answers):
-                    self.saved[keys[i]] = a
-                    f.write("\n" + json.dumps({"key": keys[i], "answer": a}, ensure_ascii=False))
+            self._save({keys[i]: {"answer": a} for i, a in zip(part, answers)})
             done += len(part)
             minutes = (time.time() - start) / 60
             print(f"  {done} of {len(todo)} answers generated in {minutes:.1f} min, about "
                   f"{minutes / done * (len(todo) - done):.0f} min left", flush=True)
-        return [self.saved[k] for k in keys]
+        return [self.saved[k]["answer"] for k in keys]
+
+    def sample_many(self, batch, max_new_tokens, temperature, seed) -> list[tuple[str, bool]]:
+        keys = [self._key(m, max_new_tokens, temperature, seed) for m in batch]
+        todo = {k: i for i, k in enumerate(keys) if k not in self.saved}    # identical requests once
+        if todo:
+            answers = self.base.sample_many([batch[i] for i in todo.values()], max_new_tokens, temperature, seed)
+            self._save({k: {"answer": a, "finished": done} for k, (a, done) in zip(todo, answers)})
+        return [(self.saved[k]["answer"], self.saved[k]["finished"]) for k in keys]
+
+    def _key(self, messages, *settings) -> str:
+        return hashlib.sha256(json.dumps([self.base.name, messages, *settings]).encode("utf-8")).hexdigest()
+
+    def _save(self, rows: dict[str, dict]) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.path, "a", encoding="utf-8") as f:
+            for key, row in rows.items():
+                self.saved[key] = row
+                f.write("\n" + json.dumps({"key": key, **row}, ensure_ascii=False))
 
 
 def make_generator(cfg: Config) -> tuple[CachedHelper, CachedHelper]:

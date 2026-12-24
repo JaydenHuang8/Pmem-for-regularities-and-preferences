@@ -102,7 +102,7 @@ def write_report(cfg: Config, df: pd.DataFrame, extra: list[str]) -> bool:
         out += ["> Fake models were used. The numbers mean nothing.", ""]
     out += ["| Check | Result | Detail |", "|---|---|---|",
             f"| True profile beats no memory by at least {MIN_GAP:.2f} | {'pass' if ok_gap else 'FAIL'} | "
-            f"{gap:+.2f} (95% interval {lo:+.2f} to {hi:+.2f}) |",
+            f"{gap:+.3f} (95% interval {lo:+.2f} to {hi:+.2f}) |",
             f"| Wrong profile is no better than no memory | {'pass' if ok_wrong else 'FAIL'} | "
             f"{drop:+.2f} (95% interval {dlo:+.2f} to {dhi:+.2f}) |",
             f"| Judge agrees with Jayden on at least {MIN_AGREEMENT:.0%} | waiting | label the answers in "
@@ -131,7 +131,7 @@ def write_report(cfg: Config, df: pd.DataFrame, extra: list[str]) -> bool:
     if len(differ):
         print(f"{len(differ)} differences between judge and rules, listed in report.md\n")
     print("\n".join(extra))
-    print(f"\nTrue profile minus no memory: {gap:+.2f} (needs {MIN_GAP:+.2f}): {'pass' if ok_gap else 'FAIL'}")
+    print(f"\nTrue profile minus no memory: {gap:+.3f} (needs {MIN_GAP:+.2f}): {'pass' if ok_gap else 'FAIL'}")
     print(f"Wrong profile minus no memory: {drop:+.2f} (needs 0 or less): {'pass' if ok_wrong else 'FAIL'}")
     return ok_gap and ok_wrong
 

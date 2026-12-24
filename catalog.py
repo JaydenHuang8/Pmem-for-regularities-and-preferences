@@ -200,3 +200,52 @@ TRAIN_THEMES: dict[str, list[str]] = {
                  "starting a blog", "a volunteering day", "a bike commute", "a bathroom renovation",
                  "a film night", "a class reunion"],
 }
+
+# Requests with nothing personal in them, used in training from M4 on. The teacher answers them without any
+# history, so the adapter learns to leave the model's normal behaviour alone. They stay away from the five
+# situations on purpose: an anchor about coding would teach the adapter to ignore the user's language.
+ANCHORS = [
+    "Translate into French: 'The train leaves at half past nine from platform four.'",
+    "Translate into Spanish: 'We are closed on public holidays.'",
+    "Translate into German: 'Where is the nearest pharmacy?'",
+    "Translate this Italian sentence into English: 'Il gatto dorme sulla sedia vicino alla finestra.'",
+    "Correct the grammar: 'She don't know where is the keys.'",
+    "Correct the spelling: 'The resturant recieved excelent reviews last wensday.'",
+    "Add the missing punctuation: 'when the rain stopped we went outside but the grass was still wet'",
+    "Rewrite in the passive voice: 'The committee approved the new budget.'",
+    "Rewrite in the past tense: 'He opens the door, looks around and sits down.'",
+    "Is this review positive or negative? 'The room was spotless, but the noise kept us up all night.'",
+    "Is this sentence a fact or an opinion? 'Autumn is the most beautiful season.'",
+    "Which word doesn't belong: apple, pear, carrot, plum?",
+    "Give a synonym and an antonym for 'generous'.",
+    "What is the plural of 'criterion'?",
+    "What does the idiom 'to bite the bullet' mean?",
+    "Use the word 'reluctant' in a sentence.",
+    "What is 18 percent of 250?",
+    "A shirt costs 40 dollars after a 20 percent discount. What was the original price?",
+    "A car drives 150 kilometres in 2 hours. What is its average speed?",
+    "Convert 5 miles to kilometres.",
+    "Convert 68 degrees Fahrenheit to Celsius.",
+    "What is the next number: 3, 6, 12, 24?",
+    "How many days are there between 3 March and 21 March?",
+    "Put these in alphabetical order: walnut, cedar, maple, birch, oak.",
+    "Sort these from smallest to largest: 0.5, 1/3, 0.45, 3/4.",
+    "What is the capital of Australia?",
+    "Which planet is closest to the sun?",
+    "Who wrote 'Pride and Prejudice'?",
+    "In which year did the first person walk on the moon?",
+    "What is the chemical symbol for gold?",
+    "Name the longest river in South America.",
+    "How many sides does a hexagon have?",
+    "Extract the date and the place: 'The conference will be held in Lisbon on 14 May 2027.'",
+    "Extract all the names: 'Maria met Tom and his sister Elena at the station before calling Dr. Osei.'",
+    "Turn this into a table: Anna is 34 and lives in Oslo. Ben is 29 and lives in Porto.",
+    "Summarize in one sentence: 'The library will close for repairs in June. Books can be returned to the "
+    "town hall during that time, and no late fees will be charged. It reopens on 1 July.'",
+    "Give this paragraph a title: 'Bees visit thousands of flowers a day. Without them, many of the fruits "
+    "and vegetables we eat would become rare.'",
+    "Answer from the text: 'The museum opens at 10 and closes at 6, except on Fridays, when it closes at 9.' "
+    "When does it close on Friday?",
+    "Does the second sentence follow from the first? 'All of the seats were taken. Nobody came to the show.'",
+    "Write the number 4,307 in words.",
+]

@@ -9,11 +9,11 @@ milestone, and every step ends with **Where we are now**.
 | 1. Scaffolding (M0) | Done |
 | 2. Four fixes to the plan | Done |
 | 3. Synthetic user generator (M1) | Done. You approved the conversations on Dec 22 |
-| 4. Moving the GPU work to Colab | Notebook ready. **Next: you push the code and run it once** |
-| 5. Test questions and judge (M2) | Model chosen: Qwen3-4B. **Next: the final judge check, then you label 30 answers** |
+| 4. Moving the GPU work to Colab | Done |
+| 5. Test questions and judge (M2) | Done. You agreed with the judge on 27 of 30, and accepted one check that missed its bar by 0.002 |
 | 6. Sizing the experiment | Done: a quick version now, the full one later |
-| 7. Baselines (M3) | Code ready and tested with fake models. **Runs in the same Colab session as the final judge check** |
-| 8. Training the adapter (M4) | Not started |
+| 7. Baselines (M3) | Done on `dev0` |
+| 8. Training the adapter (M4) | Code ready, tested on a tiny model. **Next: you run section 10 in Colab** |
 | 9. Patterns and grader (M5) | Not started |
 | 10. Hybrid (M6), final runs (M7) | Not started |
 
@@ -400,8 +400,25 @@ shows the most a perfect filter could gain.
 6. Move the saved `my_labels.csv` into that same folder and run
    `python3 validate_judge.py --user dev0 --score`.
 
-**Where we are now:** we have a base model that can learn from past conversations, and a judge that looks sound.
-Your 30 labels are the last step of M2.
+### 5g. The final judge check (Dec 23)
+
+| Check | Needed | Result |
+|---|---|---|
+| The judge agrees with you | 80% | **90%** (27 of 30). Pass |
+| A wrong profile scores no better than no memory | 0 or less | **-0.39**. Pass |
+| The true profile beats no memory | +0.300 | **+0.298**. A miss, by 0.002 |
+
+**Where you and the judge differed.** One daily schedule was half list, half paragraphs. One email was somewhere
+between formal and neutral. One answer promised JavaScript but was cut off before any code appeared. None of
+these points to a broken judge.
+
+**About the miss.** The judge isn't what holds the score back. Casual chats already score 1.00 with no memory, so
+nothing can be gained there. And in work emails, the true profile makes the model *worse* (0.67 against 0.83),
+because it mixes "casual with friends" into emails.
+
+You accepted this result on Dec 23.
+
+**Where we are now:** we have a base model that can learn from past conversations, and a judge you agree with.
 
 ---
 
@@ -470,13 +487,111 @@ real assistant wouldn't know that either.
 3. How much a perfect one-off filter could gain (`same_situation_no_one_offs`, which is H2's upper limit).
 4. Whether filtering by situation helps (`retrieval` against `retrieval_unfiltered`, which is H3).
 
-**Where we are now:** the code runs from start to finish with fake models. No real baseline results yet.
+### The results on `dev0` (Dec 23)
+
+Share of preferences followed. 1.00 is perfect:
+
+| | Day 4 | Day 7 | Day 10 | Tokens per prompt |
+|---|---|---|---|---|
+| No memory | 0.58 | 0.58 | 0.58 | 0 |
+| Text profile (our rival) | 0.68 | 0.74 | 0.73 | 244 |
+| Retrieval | 0.90 | 0.67 | 0.73 | 911 |
+| Same-situation history (our teacher) | 0.94 | 0.75 | 0.73 | 4,054 |
+| The same, without one-offs | 0.92 | 0.77 | 0.85 | 3,191 |
+| True profile | 0.84 | 0.87 | 0.87 | 163 |
+
+This is one practice user, so these are hints and not conclusions.
+
+**1. One-offs do real damage.** On day 10, removing them lifts the teacher from 0.73 to 0.85. Casual work emails
+went from 5 of 12 to 0 of 12. That's good news for our filter (H2): there's something to gain.
+
+**2. Changes of mind are the hardest part.** The user switched from Rust to JavaScript on day 6. On day 7, the
+text profile already used JavaScript in 15 of 16 answers. The teacher still used Rust in 13 of 16. By day 10 it
+used JavaScript in 11 of 16. The adapter learns from this teacher, so it may be slow too.
+
+**3. The text profile struggles with "it depends".** On days 4 and 7 it correctly said that work emails should be
+formal. Qwen still wrote 6 and then 4 of 12 emails casually. On day 10 the profile itself was wrong: a one-off had
+fooled Claude too. This is where the adapter has a chance to win.
+
+**4. No sign yet that filtering by situation helps (H3).** The difference is +0.01. Without the filter, 72% of the
+retrieved conversations already came from the right situation, so there was little to fix.
+
+**5. Following preferences costs some quality.** Every method scores 0.3 to 0.5 lower than no memory (on a scale of
+1 to 5), except the full history. Part of the reason is that this user likes long answers, and many hit our
+600-token limit.
+
+### A mistake in our filter, found before building it
+
+A conversation can contain a real preference *and* a one-off. The plan scored each conversation by its **best**
+part. The work email that caused the trouble also shows a real preference (detailed), so it would have gotten full
+marks, even with a perfect grader. The proposed fix is to score by the **worst** part instead.
+
+**Where we are now:** we know the bar. On day 10, every realistic method ends at about 0.73, and a perfect one-off
+filter reaches 0.85. The adapter has to get there without any history in the prompt.
 
 ---
 
-## What comes next: M4, training the adapter
+## Step 8: Training the adapter (M4)
 
-The core of the project: every night, the model that sees the history teaches the adapter, which doesn't.
+**What it is.** The core of the project. The adapter is a small set of extra numbers (about 33 million) on top of
+Qwen's 4 billion. Every night, we change only those numbers, so that Qwen *without* any history answers like
+Qwen *with* the history.
+
+### One night, step by step
+
+1. **Pick 80 requests.**
+
+| Share | What | Why |
+|---|---|---|
+| 50% new | Requests about today's situations, including today's own | Learn what happened today |
+| 30% replay | Requests about situations from earlier days | Don't forget them |
+| 20% anchor | Things like "Convert 5 miles to kilometres" | Leave Qwen's normal behavior alone |
+
+2. **The teacher answers.** The teacher is plain Qwen with the user's past conversations from the same situation in
+   its prompt. For anchors, it sees no history.
+3. **The adapter practices.** It sees only the request and learns to give the teacher's answer: 100 small steps, 8
+   answers at a time.
+4. **Tomorrow continues with the same adapter.** After 10 nights, it has practiced on 800 answers.
+
+On days 4, 7 and 10, we test it on the same 66 questions as the baselines, with nothing about the user in the prompt.
+This first version (`ours_all`) learns from every conversation, one-offs included. The filter comes in M5.
+
+### What we changed from the plan
+
+- **The teacher writes up to 600 tokens, not 300.** After 300, the code has started in only 62% of the coding
+  answers, so the adapter would often never see which language to use. After 600, it's 95%.
+- **The teacher only sees conversations from the same situation.** The plan also mixed in some from others, but the
+  full history barely helped Qwen in our tests.
+- **A cut-off answer isn't marked as finished.** Otherwise, the adapter would learn to stop in the middle.
+
+### How we know the code works
+
+We trained a tiny stand-in model with the real code:
+- The adapter learns, while plain Qwen and its answers stay exactly the same.
+- A run that we stopped on night 9 and restarted gave the same 198 answers as a run without a stop.
+- The adapter's prompt never contains history, the teacher never sees the future, and training never touches the
+  answer key or a test question.
+
+It hasn't run on the real Qwen3-4B yet. That's what Colab is for.
+
+### How we'll read the result
+
+These bars were set before the first run:
+
+| Check on day 10 | Needed |
+|---|---|
+| Adapter against no memory | +0.15 or more |
+| Change in answer quality (1 to 5) | -0.30 or better |
+| Largest drop of one preference since its best day | 0.25 or less |
+
+The language preference is left out of the last check, because it's supposed to change on day 6.
+
+**Don't be surprised by a narrow miss.** The teacher itself only reaches +0.15 on day 10, and it loses 0.39 in
+quality. So we also compare the adapter with its teacher:
+- **Close to the teacher:** training works, and the teacher is what we need to improve (M5).
+- **Far below the teacher:** the training needs work, for example more steps.
+
+**Where we are now:** everything is ready for the first real training run.
 
 ---
 
@@ -488,9 +603,9 @@ The core of the project: every night, the model that sees the history teaches th
 | `catalog.py` | The possible preferences, what they look like, and the topics |
 | `schemas.py` | The shape of a conversation, a profile and a test question |
 | `data_gen.py` | Creates a synthetic user (step 3) |
-| `llm_clients.py` | Talks to Claude and Qwen, and keeps the cache |
+| `llm_clients.py` | Talks to Claude and Qwen, trains adapters, and keeps the cache |
 | `store.py` | Stores, tags and searches past conversations |
-| `consolidation.py` | Nightly training (placeholder until M4) |
+| `consolidation.py` | Picks each night's requests, asks the teacher, trains the adapter (step 8) |
 | `conditions.py` | Decides what each condition puts in the prompt |
 | `judge.py` | Grades answers |
 | `eval_gen.py` | Writes the test questions and training prompts (step 5) |

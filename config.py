@@ -46,7 +46,16 @@ class Config:
 
     # Nightly training (plan section 9; used from M4 on)
     train_examples: int = 80
+    replay_share: float = 0.3         # about situations from earlier days
+    anchor_share: float = 0.2         # unrelated to the user; the rest is about today
+    teacher_max_tokens: int = 600     # the plan said 300, but then 4 in 10 coding answers have no code yet
+    teacher_temperature: float = 0.7
     train_steps: int = 100
+    train_batch: int = 8
+    learning_rate: float = 1e-4
+    lora_rank: int = 16
+    lora_alpha: int = 32
+    lora_dropout: float = 0.05
     context_limit: int = 32768
     context_reserve: int = 1000
     retrieval_k: int = 3

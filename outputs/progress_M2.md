@@ -1,8 +1,21 @@
 # M2: Test questions and judge (started Dec 22, 2026)
 
-**Status:** code finished. `dev0`'s test questions are written ($0.11), read and frozen. The
-first judge check failed because of the base model, which is now Qwen3-4B. Still needed: a new judge check with
-it, and Jayden's 30 labels.
+**Status:** finished, with one bar missed by 0.002. `dev0`'s test questions are written ($0.11), read and frozen.
+Jayden accepted this result on Dec 23, 2026. The bar itself was not changed.
+
+**Final judge check (Dec 23, Qwen3-4B-Instruct-2507, 600 tokens, 66 questions)**
+
+| check | needed | result |
+|---|---|---|
+| oracle_profile - no_memory | >= 0.300 | **0.298 (0.19 to 0.41): MISS** |
+| wrong_profile - no_memory | <= 0 | -0.39 (-0.48 to -0.29): pass |
+| agreement with Jayden | >= 80% of 30 | 27 of 30, 90% (about 74% to 97%): pass |
+
+- Earlier runs of the first check gave +0.36 and +0.32 at 400 tokens. The bar was not changed.
+- Gain by situation: coding +0.64, learning +0.58, planning +0.30, casual_chat 0.00 (already at 1.00 without
+  memory), work_email -0.17 (the model mixes the casual rule into emails).
+- Disagreements: L10 format (half list, half prose), L13 code_language (cut off before any code, so "neither" is
+  right by the rules), L15 tone (between formal and neutral). The labels stay as they are.
 
 **Done**
 - `eval_gen.py`: 66 test questions per user (40 standard, 18 one-off, 8 drift) and 100 training prompts.

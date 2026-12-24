@@ -87,15 +87,16 @@ def training_texts(episodes: list[Episode], pool: list[TrainPrompt]) -> list[tup
             + [(t.prompt_id, t.prompt) for t in pool])
 
 
-def embedding_overlaps(embedder, items, others, limit: float = 0.9) -> list[tuple[str, str, float]]:
+def embedding_overlaps(embedder, items, others, limit: float = 0.9, quiet: bool = False) -> list[tuple[str, str, float]]:
     """The same check by meaning (R6). Anything listed must be dropped from TRAINING, never from
     the test questions."""
     import numpy as np
     a = np.stack([embedder.embed(i.prompt) for i in items])
     b = np.stack([embedder.embed(t) for _, t in others])
     sims = a @ b.T
-    print(f"Closest pairs of test question and training text (limit {limit}):")
-    for flat in np.argsort(-sims, axis=None)[:3]:
+    if not quiet:
+        print(f"Closest pairs of test question and training text (limit {limit}):")
+    for flat in np.argsort(-sims, axis=None)[:0 if quiet else 3]:
         i, j = np.unravel_index(flat, sims.shape)
         print(f"  {sims[i, j]:.2f}  {items[i].item_id}: {items[i].prompt}\n        {others[j][0]}: {others[j][1]}")
     return [(items[i].item_id, others[j][0], round(float(sims[i, j]), 2))

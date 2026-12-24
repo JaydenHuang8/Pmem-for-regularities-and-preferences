@@ -1,0 +1,100 @@
+{"prompt_id": "train_coding_0", "situation": "coding", "prompt": "Can you write me some code that resizes every photo in a folder so they're all 800 pixels wide without getting stretched?"}
+{"prompt_id": "train_coding_1", "situation": "coding", "prompt": "My API keeps getting hammered by a few clients, so I need code that caps how many requests each one can make per minute."}
+{"prompt_id": "train_coding_2", "situation": "coding", "prompt": "I need something that tells me how many times each word shows up in my essay draft."}
+{"prompt_id": "train_coding_3", "situation": "coding", "prompt": "Could you give me code to sort a list of employee records by department, then by hire date within each department?"}
+{"prompt_id": "train_coding_4", "situation": "coding", "prompt": "I'm making a tabletop game helper and want code that rolls a handful of six-sided dice for me."}
+{"prompt_id": "train_coding_5", "situation": "coding", "prompt": "There's a slow function in my app that gets called with the same inputs over and over; can you help me cache what it returns?"}
+{"prompt_id": "train_coding_6", "situation": "coding", "prompt": "How would I turn a regular whole number like 156 into its binary representation in code?"}
+{"prompt_id": "train_coding_7", "situation": "coding", "prompt": "Please write a function that squishes runs of repeated characters, so something like \"aaabccc\" becomes \"a3bc3\"."}
+{"prompt_id": "train_coding_8", "situation": "coding", "prompt": "I've got prices stored as plain numbers and need them displayed as proper US dollar amounts with commas and cents."}
+{"prompt_id": "train_coding_9", "situation": "coding", "prompt": "Help me code a converter that switches my running distances between miles and kilometers."}
+{"prompt_id": "train_coding_10", "situation": "coding", "prompt": "I have a text file of guest names, one per line, and I want my program to load them into a list."}
+{"prompt_id": "train_coding_11", "situation": "coding", "prompt": "Can you code up a way for me to scramble a secret note with a password so only someone who has that password can read it?"}
+{"prompt_id": "train_coding_12", "situation": "coding", "prompt": "I keep forgetting my chores, so I'd love a little program where I can add tasks, check them off, and see what's left."}
+{"prompt_id": "train_coding_13", "situation": "coding", "prompt": "My mailing list has the same addresses in it multiple times; what code would clean that up while keeping the original order?"}
+{"prompt_id": "train_coding_14", "situation": "coding", "prompt": "The weather service I call fails now and then, and I want my code to try again a few times before giving up."}
+{"prompt_id": "train_coding_15", "situation": "coding", "prompt": "I need to check that what people type into my signup form is a real-looking email and a sensible age."}
+{"prompt_id": "train_coding_16", "situation": "coding", "prompt": "Write me a function that flips a string backwards without relying on any built-in reverse method."}
+{"prompt_id": "train_coding_17", "situation": "coding", "prompt": "Dates in my spreadsheet export look like \"March 5, 2024\" and I need code to turn them into actual date values."}
+{"prompt_id": "train_coding_18", "situation": "coding", "prompt": "I've got two lists of customer info that share an ID field, and I'd like code to combine them into one."}
+{"prompt_id": "train_coding_19", "situation": "coding", "prompt": "Could you help me write something that grabs a web page's HTML from a URL and saves it to my computer?"}
+{"prompt_id": "train_work_email_0", "situation": "work_email", "prompt": "I need to email my team the notes from this morning's product roadmap meeting, so can you help me write it?"}
+{"prompt_id": "train_work_email_1", "situation": "work_email", "prompt": "I have to tell my manager that the quarterly inventory report is going to be late because the warehouse numbers only just arrived. Can you help me put that email together?"}
+{"prompt_id": "train_work_email_2", "situation": "work_email", "prompt": "Help me email our finance department to ask whether I can claim the taxi fares and hotel from my trip to the Denver conference."}
+{"prompt_id": "train_work_email_3", "situation": "work_email", "prompt": "I'm organizing a training session on the new CRM system next Thursday and want to invite the sales team by email. Can you draft it?"}
+{"prompt_id": "train_work_email_4", "situation": "work_email", "prompt": "Can you write an email to my supervisor, Priya, asking for the week of October 14th off so I can attend my sister's wedding?"}
+{"prompt_id": "train_work_email_5", "situation": "work_email", "prompt": "I'd like to move to a desk away from the kitchen because the noise makes it hard to concentrate. How should I put that in an email to our office manager?"}
+{"prompt_id": "train_work_email_6", "situation": "work_email", "prompt": "Marcus joins our design team on Monday, and I've been asked to introduce him to the department over email. Can you help?"}
+{"prompt_id": "train_work_email_7", "situation": "work_email", "prompt": "Our client at Harborview just renewed with us for a third year, and I want to email them a thank-you."}
+{"prompt_id": "train_work_email_8", "situation": "work_email", "prompt": "I need to ask my director for money to replace the aging cameras our marketing team uses. Help me write that email?"}
+{"prompt_id": "train_work_email_9", "situation": "work_email", "prompt": "I just got off a call with a client who wants to push their launch to March and add two features, and I need to email my team a summary. Can you help me write it?"}
+{"prompt_id": "train_work_email_10", "situation": "work_email", "prompt": "Could you help me ask my coworker Dana by email for her thoughts on the presentation I'm giving to the board next week?"}
+{"prompt_id": "train_work_email_11", "situation": "work_email", "prompt": "A vendor invited me to their annual dinner on the 22nd and I can't make it. What could I send them to say no?"}
+{"prompt_id": "train_work_email_12", "situation": "work_email", "prompt": "I'm not going to finish the grant application by Friday, so I need to email Dr. Okafor and ask for a few more days."}
+{"prompt_id": "train_work_email_13", "situation": "work_email", "prompt": "I want to nominate my colleague Sam for our annual team spirit award after all the help he gave during the office move. Can you help me write the email to the committee?"}
+{"prompt_id": "train_work_email_14", "situation": "work_email", "prompt": "Starting next month, all purchase requests have to go through the new online portal, and it's my job to email staff about it. Could you draft that for me?"}
+{"prompt_id": "train_work_email_15", "situation": "work_email", "prompt": "We have an opening for a junior data analyst on my team, and I'd like to email the wider company about it so people can refer someone."}
+{"prompt_id": "train_work_email_16", "situation": "work_email", "prompt": "An invoice we sent to Bluepine Logistics is three weeks overdue. Help me chase it by email without souring the relationship."}
+{"prompt_id": "train_work_email_17", "situation": "work_email", "prompt": "Can you help me email my boss to ask if the company would pay for me to take a project management certification course?"}
+{"prompt_id": "train_work_email_18", "situation": "work_email", "prompt": "I've started driving to work and need to ask facilities for a parking spot. Could you write the email?"}
+{"prompt_id": "train_work_email_19", "situation": "work_email", "prompt": "I lost my building access badge somewhere between the train station and the office yesterday, and I need to let security know by email. Can you help?"}
+{"prompt_id": "train_casual_chat_0", "situation": "casual_chat", "prompt": "I started watching that new mystery series last night and now I'm completely hooked after one episode. Do you ever get the appeal of a good cliffhanger?"}
+{"prompt_id": "train_casual_chat_1", "situation": "casual_chat", "prompt": "I went running this morning and my fingers didn't thaw out until about ten o'clock. Why do I keep doing this to myself?"}
+{"prompt_id": "train_casual_chat_2", "situation": "casual_chat", "prompt": "I fell asleep in the garden yesterday and now my shoulders are glowing like a tomato. Got any ideas for surviving the rest of the day in a shirt?"}
+{"prompt_id": "train_casual_chat_3", "situation": "casual_chat", "prompt": "My fridge has started humming like it's rehearsing for a choir, and I can't stop noticing it. Has it got something to tell me?"}
+{"prompt_id": "train_casual_chat_4", "situation": "casual_chat", "prompt": "There's a new person at the desk next to mine and I'd love to make them feel welcome. What's a nice way to break the ice?"}
+{"prompt_id": "train_casual_chat_5", "situation": "casual_chat", "prompt": "I tried making risotto tonight and somehow welded half of it to the bottom of the pan. Please tell me this happens to other people."}
+{"prompt_id": "train_casual_chat_6", "situation": "casual_chat", "prompt": "My phone took a dive off the kitchen counter and now there's a spiderweb across the screen. I'm still in the mourning stage."}
+{"prompt_id": "train_casual_chat_7", "situation": "casual_chat", "prompt": "I've got a haircut booked on Friday and no clue what to ask for. Any thoughts for someone with thick, wavy hair who hates styling it?"}
+{"prompt_id": "train_casual_chat_8", "situation": "casual_chat", "prompt": "We've been scrolling through films for half an hour and nobody can agree on anything. What would you put on for a tired group who likes a bit of comedy?"}
+{"prompt_id": "train_casual_chat_9", "situation": "casual_chat", "prompt": "My friend turns thirty next weekend and loves gardening and terrible puns. What could I do to make the day feel special?"}
+{"prompt_id": "train_casual_chat_10", "situation": "casual_chat", "prompt": "I ordered the hottest curry on the menu to prove a point, and my mouth is still arguing with me. Big mistake or character building?"}
+{"prompt_id": "train_casual_chat_11", "situation": "casual_chat", "prompt": "This weekend was so uneventful that reorganising the spice rack counted as the highlight. How do you shake off a dull couple of days?"}
+{"prompt_id": "train_casual_chat_12", "situation": "casual_chat", "prompt": "My basil plant has gone all droopy and yellow, and I'm taking it rather personally. Is there any saving the poor thing?"}
+{"prompt_id": "train_casual_chat_13", "situation": "casual_chat", "prompt": "It's Sunday, I'm still in my pyjamas, and I have zero ambitions. What's a nice low-effort way to enjoy it?"}
+{"prompt_id": "train_casual_chat_14", "situation": "casual_chat", "prompt": "It's been pouring since breakfast and I'm stuck indoors watching the drops race down the window. What would you do with an afternoon like this?"}
+{"prompt_id": "train_casual_chat_15", "situation": "casual_chat", "prompt": "I wandered around the history museum today and spent ages staring at a two-thousand-year-old comb. Isn't it strange how ordinary things become fascinating?"}
+{"prompt_id": "train_casual_chat_16", "situation": "casual_chat", "prompt": "My mates have talked me into karaoke on Saturday and I sing like a startled goose. Which song would be forgiving enough?"}
+{"prompt_id": "train_casual_chat_17", "situation": "casual_chat", "prompt": "The person upstairs seems to have taken up furniture moving at midnight. I'm running on about four hours of sleep and pure grumpiness."}
+{"prompt_id": "train_casual_chat_18", "situation": "casual_chat", "prompt": "I've left yet another umbrella on the bus, which makes three this year. At this point I think I'm running a charity for commuters."}
+{"prompt_id": "train_casual_chat_19", "situation": "casual_chat", "prompt": "We're driving to the coast on Saturday and the music argument has already started. Any song that everyone in a car can sing along to?"}
+{"prompt_id": "train_learning_0", "situation": "learning", "prompt": "I've been using batteries my whole life and have no idea what's actually going on inside them. Can you help me understand how they store and release electricity?"}
+{"prompt_id": "train_learning_1", "situation": "learning", "prompt": "How does my brain actually hold on to a memory? I can remember my childhood phone number but not what I had for lunch on Tuesday, and I want to understand why."}
+{"prompt_id": "train_learning_2", "situation": "learning", "prompt": "Black holes have been on my mind since I watched a documentary last night, and I still don't get what they really are. Could you explain them to me?"}
+{"prompt_id": "train_learning_3", "situation": "learning", "prompt": "My economics professor keeps saying \"opportunity cost\" as if it's obvious, but it isn't clicking for me. What does it actually mean?"}
+{"prompt_id": "train_learning_4", "situation": "learning", "prompt": "What is a microwave oven really doing to my leftovers to make them hot?"}
+{"prompt_id": "train_learning_5", "situation": "learning", "prompt": "I'd like to finally understand photosynthesis, especially how a plant can build itself mostly out of air and water."}
+{"prompt_id": "train_learning_6", "situation": "learning", "prompt": "When I send a message to a friend overseas, how does the data know which way to go across the internet?"}
+{"prompt_id": "train_learning_7", "situation": "learning", "prompt": "My daughter asked me why the sky is blue and I realized I couldn't really answer her. What's the reason?"}
+{"prompt_id": "train_learning_8", "situation": "learning", "prompt": "I drive every day but couldn't tell you how burning fuel ends up turning my wheels. Can you walk me through how an engine works?"}
+{"prompt_id": "train_learning_9", "situation": "learning", "prompt": "How does getting a shot now protect me from a disease I might run into years from now?"}
+{"prompt_id": "train_learning_10", "situation": "learning", "prompt": "I bought a jar from a local beekeeper and got curious: how do bees turn flower nectar into honey?"}
+{"prompt_id": "train_learning_11", "situation": "learning", "prompt": "Help me understand what my immune system actually does when I catch a cold."}
+{"prompt_id": "train_learning_12", "situation": "learning", "prompt": "I just checked my credit score and I'm baffled by where the number comes from. How is it worked out?"}
+{"prompt_id": "train_learning_13", "situation": "learning", "prompt": "Can you explain compound interest to me? I'm starting to save and want to know why people make such a big deal of it."}
+{"prompt_id": "train_learning_14", "situation": "learning", "prompt": "How can entire continents move around? I want to understand what plate tectonics is all about."}
+{"prompt_id": "train_learning_15", "situation": "learning", "prompt": "People talk about the scientific method all the time, but what does it really involve and why does it work?"}
+{"prompt_id": "train_learning_16", "situation": "learning", "prompt": "I'm not sure I understand natural selection properly, since I keep picturing animals choosing to adapt. What's really happening?"}
+{"prompt_id": "train_learning_17", "situation": "learning", "prompt": "What has to happen for a bill to actually become a law? I lost track somewhere after my civics class."}
+{"prompt_id": "train_learning_18", "situation": "learning", "prompt": "Why do prices go up when everyone wants the same thing? I'm trying to understand supply and demand."}
+{"prompt_id": "train_learning_19", "situation": "learning", "prompt": "We saw a double rainbow on the way home, and now I really want to know how rainbows form."}
+{"prompt_id": "train_planning_0", "situation": "planning", "prompt": "I want to turn the spare room into a home office now that I'm working remotely three days a week. Can you help me plan it out?"}
+{"prompt_id": "train_planning_1", "situation": "planning", "prompt": "My partner and I are going camping near a lake next month and we've only done it once before. Help me figure out what we need to sort out ahead of time."}
+{"prompt_id": "train_planning_2", "situation": "planning", "prompt": "I'd like to build a low bookshelf to fit under my bedroom window, and I've got a drill, a handsaw and not much else. Can you help me plan the project?"}
+{"prompt_id": "train_planning_3", "situation": "planning", "prompt": "I'm thinking of cycling to work instead of driving, about nine kilometres each way. How should I go about planning the switch?"}
+{"prompt_id": "train_planning_4", "situation": "planning", "prompt": "I've been wanting to start a blog about the odd things I cook with foraged ingredients. Where do I begin with planning it?"}
+{"prompt_id": "train_planning_5", "situation": "planning", "prompt": "Our family is getting together this August for the first time in six years, with about thirty people coming from three countries. Can you help me plan the reunion?"}
+{"prompt_id": "train_planning_6", "situation": "planning", "prompt": "I was laid off from my logistics coordinator role last week and need to get organised. Help me map out a job search."}
+{"prompt_id": "train_planning_7", "situation": "planning", "prompt": "We have a free weekend in October and want to get out of the city without spending hours on the road. Can you help us plan a trip?"}
+{"prompt_id": "train_planning_8", "situation": "planning", "prompt": "Our bathroom has cracked tiles, a leaky tap and no storage, and I finally have some savings to fix it. Help me plan the renovation."}
+{"prompt_id": "train_planning_9", "situation": "planning", "prompt": "I keep running out of money about a week before payday. Can you help me put together a monthly budget?"}
+{"prompt_id": "train_planning_10", "situation": "planning", "prompt": "I've just moved into a place with a patchy, north-facing backyard and want to grow something in it. Can you help me plan a garden?"}
+{"prompt_id": "train_planning_11", "situation": "planning", "prompt": "I want to set myself a reading challenge for next year that gets me out of my crime novel rut. Help me plan it."}
+{"prompt_id": "train_planning_12", "situation": "planning", "prompt": "I'm tired of buying lunch at work every day, so I want to start cooking ahead on Sundays. Can you help me plan a week of meals?"}
+{"prompt_id": "train_planning_13", "situation": "planning", "prompt": "My best friend turns forty in three weeks and I want to surprise her without her husband accidentally giving it away. Can you help me plan the party?"}
+{"prompt_id": "train_planning_14", "situation": "planning", "prompt": "I've invited six people over for dinner on Saturday, including one vegetarian and one person who can't eat gluten. Help me plan the evening."}
+{"prompt_id": "train_planning_15", "situation": "planning", "prompt": "Somehow I've ended up in charge of our twenty-year class reunion. Can you help me work out what needs doing and when?"}
+{"prompt_id": "train_planning_16", "situation": "planning", "prompt": "My flat has built up a winter's worth of clutter and grime, and I only have evenings and Sundays free. Can you help me plan a spring clean?"}
+{"prompt_id": "train_planning_17", "situation": "planning", "prompt": "My master's thesis on urban flooding is due in five months and I haven't written a word of it yet. Help me plan how to get it done."}
+{"prompt_id": "train_planning_18", "situation": "planning", "prompt": "I just bought a secondhand cello at age 52 and have no idea how to structure my learning. Can you help me make a plan?"}
+{"prompt_id": "train_planning_19", "situation": "planning", "prompt": "I want to start exercising at home, but my living room is tiny and my downstairs neighbours are sensitive to noise. Can you help me plan a routine?"}

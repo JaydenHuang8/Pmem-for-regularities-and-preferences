@@ -1,8 +1,8 @@
 # M2: Test questions and judge (started Dec 22, 2026)
 
 **Status:** code finished. `dev0`'s test questions are written ($0.11), read and frozen. The
-first Colab run failed one acceptance check because of the base model (below). Still needed: a model
-comparison, Jayden's choice, a new judge check, and his 30 labels.
+first judge check failed because of the base model, which is now Qwen3-4B. Still needed: a new judge check with
+it, and Jayden's 30 labels.
 
 **Done**
 - `eval_gen.py`: 66 test questions per user (40 standard, 18 one-off, 8 drift) and 100 training prompts.
@@ -12,7 +12,7 @@ comparison, Jayden's choice, a new judge check, and his 30 labels.
 - Qwen now answers in batches, splits a batch that doesn't fit in memory, and saves finished answers, so a
   stopped Colab run can continue. On a tiny stand-in model, batched answers equal one-by-one answers.
 - The cache no longer pays twice for identical requests made at the same moment.
-- 90 tests pass. The label page was tested in a real browser.
+- 99 tests pass. The label page was tested in a real browser.
 
 **Fixed in `dev0`'s questions before first use** (found by reading all 66 questions and 100 training prompts)
 - One training prompt nearly repeated `drift_6` (0.35 shared words, under the old limit of 0.5). Replaced,
@@ -53,8 +53,8 @@ the same model is the teacher in M4. Also tests a short reminder after the reque
 | full_history_reminder (20) | +0.15 | +0.08 | +0.10 |
 
 - By the rule fixed beforehand, **neither model passes both tests**.
-- Qwen3-4B with the full history: +0.25 outside work emails, -0.38 in work emails. Casual tone from other
-  situations leaks into emails. Early support for H3.
+- Qwen3-4B with the full history: +0.25 outside work emails, -0.38 in work emails. (First read as leakage from
+  other situations. **Withdrawn**, see the second run.)
 - The reminder doesn't help, and makes emails more casual (8 of 12, against 2 of 12). Don't use it.
 - **Changed after seeing this:** added `same_situation_history` (up to 6,000 tokens, 66 questions, same 0.15
   bar), because the teacher in section 9.4 mostly sees same-situation episodes. It uses true situations.
@@ -64,10 +64,36 @@ the same model is the teacher in M4. Also tests a short reminder after the reque
   At that speed, `full_history` for one user in M3 (5 checkpoints x 66) would take almost 6 hours, and the
   M4 teacher many more. **The scale in section 12 has to shrink before M3.** Agree on it with Jayden.
 
-**Speed test** (`benchmark.py`, not run yet). Jayden has Colab Pro. The benchmark times short, same-situation
-and full-history answers and a LoRA training step, then estimates the hours and compute units for the original
-plan and for a smaller one. Agree on the final scale after seeing it. Bigger GPUs now get bigger batches, and
-GPUs that support bf16 use it. Saved answers from bf16 and fp16 are kept apart.
+**Model comparison, second run (Dec 23, `dev0`, day 10). Decision: Qwen3-4B-Instruct-2507**
+
+| gain over no_memory | needed | Qwen2.5-1.5B | Qwen3-4B-2507 |
+|---|---|---|---|
+| oracle_profile (66) | +0.30 | +0.18 | **+0.32 (0.20 to 0.43)** |
+| same_situation_history (66) | +0.15 | +0.06 | **+0.21 (0.08 to 0.33)** |
+| full_history (20) | (+0.15) | +0.02 | +0.04 (-0.11 to 0.19) |
+
+- This run used a bigger GPU (peak 20.4 GB) and bf16, so all answers were new. The same condition moved by up to
+  about 0.06 between the runs (full_history, 20 questions). Treat smaller differences as noise.
+- **The teacher follows the most recent one-off.** The last email (d10e3) and the last coding conversation (d10e0)
+  are one-offs. Casual emails: 5 of 12, against 0 with no memory. Explaining first in code: 10 of 12, against 6.
+  It isn't universal: the last casual chat is a one-off for short answers, and nothing changed there.
+- So the drop in emails can't be blamed on other situations alone. H3 stays open until M3.
+- Added `same_situation_no_one_offs` (uses the answer key): the upper limit for H2.
+- Quality: 4.12 with no memory, 3.68 with history, 3.39 with the profile, still at 400 tokens. Check at 600.
+
+**A flaw in the plan, to fix in M4 and M5.** Section 9.4 samples episodes by weight until 6,000 tokens are full.
+All conversations of one situation are only about 3,600 to 4,700 tokens, so every one would always be included
+and the gating weights would do nothing. Instead, include each episode with probability equal to its weight.
+
+**Speed test** (`benchmark.py`, A100 40 GB, Colab Pro, Dec 23). Short answer 0.4 s, same-situation 2.5 s, full
+history 11.0 s, LoRA step 0.8 s, peak 38.8 GB. The peak is close to the limit: use a smaller micro-batch or
+checkpointing in M4. Bigger GPUs now get bigger batches, and GPUs with bf16 use it. Saved answers from bf16 and
+fp16 are kept apart.
+
+**Scale, decided by Jayden on Dec 23:** a quick run now with 3 test users, a full run later. See `SCALES` in
+`config.py`. Quick: days 4, 7, 10; adapters `all` and `rep_grader`; 80 examples and 100 steps a night;
+`full_history` on day 10 with 20 questions. `same_situation_history` became a regular condition (the teacher's
+ceiling). Answers may now be 600 tokens long, because about two thirds were cut off at 400.
 
 **Deviations from the plan**
 - *Blind judge.* The plan gave the judge the true value and asked "follows: yes/no". Now it picks the value

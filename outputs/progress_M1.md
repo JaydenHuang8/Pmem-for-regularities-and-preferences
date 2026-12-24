@@ -65,3 +65,12 @@ shell can't reach the Claude API, so everything that calls Claude runs in Jayden
 
 **To watch in M3:** formal work emails are probably the default too, so that branch of the tone
 preference may leave little room to beat `no_memory`.
+
+**Test users (generated Dec 23, 2026, $1.72 for conversations and questions). Frozen: don't regenerate.**
+- `test2` passes every check. `test1` has 3 flagged conversations (d01e1, d02e5, d10e0) and `test3` has 1
+  (d10e4). In all four, the planned cue is clear and the checker read one extra cue. In d10e0 and d10e4 the
+  extra cue matches the user's real preference anyway. Accepted as they are.
+- The agent read the follow-up message in all 180 conversations: no stated rules, no copied instructions.
+- `test3` changes to `example_first` on day 6. In coding, Qwen often shows code first by default, so half of
+  its drift probes may look right without any memory. Read them against `no_memory`.
+- Nothing may be tuned on these users. Only data quality was checked, not scores.

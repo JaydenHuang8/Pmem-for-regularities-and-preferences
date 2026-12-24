@@ -28,8 +28,8 @@ import pandas as pd
 from config import Config, user_config
 from llm_clients import make_models
 from metrics import by_dimension, paired_difference
-from run import evaluate
-from schemas import SITUATIONS, EvalItem, load_items, load_user
+from run import evaluate, first_standard
+from schemas import EvalItem, load_items, load_user
 
 CANDIDATES = ("Qwen/Qwen2.5-1.5B-Instruct", "Qwen/Qwen2.5-3B-Instruct", "Qwen/Qwen3-4B-Instruct-2507")
 SHORT = ("no_memory", "oracle_profile", "oracle_profile_reminder")
@@ -51,8 +51,7 @@ def slug(model: str) -> str:
 def run_model(cfg: Config) -> pd.DataFrame:
     profile, episodes = load_user(cfg.data_dir)
     items = load_items(cfg.data_dir / "eval_items.jsonl", EvalItem)
-    few = [i for s in SITUATIONS
-           for i in [x for x in items if x.probe_type == "standard" and x.situation == s][:LONG_PER_SITUATION]]
+    few = first_standard(items, LONG_PER_SITUATION)
     model, helper = make_models(cfg)
     store = SimpleNamespace(episodes=episodes)      # full_history needs nothing else
     day, rows, minutes = cfg.checkpoints[-1], [], {}

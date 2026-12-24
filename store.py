@@ -55,6 +55,7 @@ class EpisodeStore:
     def __init__(self, embedder, helper, near_tie_cos: float = 0.02):
         self.embedder, self.helper, self.near_tie = embedder, helper, near_tie_cos
         self.episodes: list[Episode] = []
+        self.profile_text = ""      # for the text_profile condition, updated nightly
         self._emb: dict[str, np.ndarray] = {}
 
     def add(self, ep: Episode) -> None:

@@ -30,6 +30,7 @@ python3 run.py --dry-run                  # tiny end-to-end run with fake models
 python3 data_gen.py --user dev0 --stub    # preview the synthetic user with placeholder text
 python3 data_gen.py --user dev0           # generate the real one (needs the API key)
 python3 eval_gen.py --user dev0           # write the test questions (needs the API key)
+python3 run.py --user dev0 --part baselines   # the baselines (run in Colab)
 python3 -m pytest                         # tests
 ```
 

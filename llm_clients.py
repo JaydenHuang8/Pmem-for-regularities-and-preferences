@@ -79,6 +79,8 @@ class StubHelper:
             out = json.dumps({
                 "dims": {d: {"evidence": "stub", "value": values[stable_int(prompt + d) % len(values)]}
                          for d, values in options.items()}, "quality_1to5": 3})
+        elif task == "profile":
+            out = f"Stub profile {stable_int(prompt) % 1000}."
         elif task in ("requests", "conversation", "cue_check"):
             import stubs
             out = getattr(stubs, task)(prompt)

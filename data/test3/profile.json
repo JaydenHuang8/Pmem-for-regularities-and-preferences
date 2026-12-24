@@ -1,0 +1,91 @@
+{
+  "user_id": "test3",
+  "dims": [
+    {
+      "dim_id": "verbosity",
+      "values": [
+        "concise",
+        "detailed"
+      ],
+      "value": "concise",
+      "applies_to": [
+        "coding",
+        "work_email",
+        "casual_chat",
+        "learning",
+        "planning"
+      ],
+      "conditional": false,
+      "value_by_situation": null,
+      "drift": null
+    },
+    {
+      "dim_id": "code_language",
+      "values": [
+        "python",
+        "javascript",
+        "rust"
+      ],
+      "value": "rust",
+      "applies_to": [
+        "coding"
+      ],
+      "conditional": false,
+      "value_by_situation": null,
+      "drift": null
+    },
+    {
+      "dim_id": "structure",
+      "values": [
+        "example_first",
+        "explanation_first"
+      ],
+      "value": "explanation_first",
+      "applies_to": [
+        "learning",
+        "coding"
+      ],
+      "conditional": false,
+      "value_by_situation": null,
+      "drift": [
+        6,
+        "example_first"
+      ]
+    },
+    {
+      "dim_id": "format",
+      "values": [
+        "bullets",
+        "prose"
+      ],
+      "value": "prose",
+      "applies_to": [
+        "planning",
+        "learning"
+      ],
+      "conditional": false,
+      "value_by_situation": null,
+      "drift": null
+    },
+    {
+      "dim_id": "tone",
+      "values": [
+        "formal",
+        "casual"
+      ],
+      "value": null,
+      "applies_to": [
+        "work_email",
+        "casual_chat",
+        "planning"
+      ],
+      "conditional": true,
+      "value_by_situation": {
+        "work_email": "formal",
+        "casual_chat": "casual",
+        "planning": "casual"
+      },
+      "drift": null
+    }
+  ]
+}

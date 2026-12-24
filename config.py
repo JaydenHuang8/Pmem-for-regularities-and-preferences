@@ -16,7 +16,7 @@ class Config:
     use_stubs: bool = False  # True = fake models: free, instant, meaningless scores
 
     # Models
-    base_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    base_model: str = "Qwen/Qwen3-4B-Instruct-2507"   # chosen Dec 23, 2026 (compare_models.py)
     embed_model: str = "BAAI/bge-small-en-v1.5"
     generator_model: str = "claude-sonnet-5-6"  # writes conversations (few calls)
     judge_model: str = "claude-haiku-5-5"       # judges and tags (many calls)
@@ -24,7 +24,7 @@ class Config:
     # Data (plan section 5)
     n_days: int = 10
     episodes_per_day: int = 6
-    checkpoints: tuple[int, ...] = (2, 4, 6, 8, 10)
+    checkpoints: tuple[int, ...] = (4, 7, 10)
 
     one_off_share: float = 0.15
     max_same_one_off: int = 2         # asked for more often, it is no longer a one-off
@@ -35,12 +35,18 @@ class Config:
 
     # Inference (plan sections 8 and 10)
     conditions: tuple[str, ...] = (
-        "no_memory", "retrieval", "retrieval_unfiltered", "text_profile",
-        "full_history", "oracle_profile", "ours_all", "ours_rep",
-        "ours_rep_grader", "ours_rep_grader_pre", "ours_rep_grader_hybrid",
-        "ours_rep_grader_oracletag",
+        "no_memory", "oracle_profile", "text_profile", "retrieval", "retrieval_unfiltered",
+        "same_situation_history", "same_situation_no_one_offs", "full_history",
+        "ours_all", "ours_rep_grader", "ours_rep_grader_pre", "ours_rep_grader_hybrid",
     )
-    max_new_tokens: int = 400
+    max_new_tokens: int = 600         # at 400, most Qwen3-4B answers were cut off
+    full_history_days: tuple[int, ...] = (10,)    # slow, so only here...
+    full_history_per_situation: int | None = 4    # ...and only this many standard questions (None = all)
+    profile_max_words: int = 150      # for text_profile
+
+    # Nightly training (plan section 9; used from M4 on)
+    train_examples: int = 80
+    train_steps: int = 100
     context_limit: int = 32768
     context_reserve: int = 1000
     retrieval_k: int = 3
@@ -75,7 +81,8 @@ def dry_run_config(**overrides) -> Config:
     """1 day, 2 episodes, 3 eval items, stub models."""
     values = dict(
         run_name="dry_run", user_id="dry0", use_stubs=True,
-        n_days=1, episodes_per_day=2, checkpoints=(1,),
+        n_days=1, episodes_per_day=2, checkpoints=(1,), full_history_days=(1,),
+        full_history_per_situation=None,
         conditions=("no_memory", "retrieval", "retrieval_unfiltered",
                     "full_history", "oracle_profile", "ours_all"),
     )
@@ -84,8 +91,18 @@ def dry_run_config(**overrides) -> Config:
 
 USER_SEEDS = {"dev0": 0, "test1": 1, "test2": 2, "test3": 3, "test4": 4}
 
+# "quick" is what we run now (Jayden, Dec 23, 2026). "full" is the original plan, for later.
+SCALES: dict[str, dict] = {
+    "quick": {},        # the defaults above
+    "full": dict(
+        checkpoints=(2, 4, 6, 8, 10), train_examples=200, train_steps=150,
+        full_history_days=(2, 4, 6, 8, 10), full_history_per_situation=None,
+        conditions=Config.conditions + ("ours_rep", "ours_rep_grader_oracletag")),
+}
+TEST_USERS = {"quick": ("test1", "test2", "test3"), "full": ("test1", "test2", "test3", "test4")}
 
-def user_config(user_id: str, **overrides) -> Config:
+
+def user_config(user_id: str, scale: str = "quick", **overrides) -> Config:
     """Settings for a real user. Each user has its own seed."""
     return Config(**{"run_name": user_id, "user_id": user_id, "seed": USER_SEEDS[user_id],
-                     **overrides})
+                     **SCALES[scale], **overrides})

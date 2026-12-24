@@ -28,5 +28,5 @@ def test_tables(tmp_path):
         (bm.folder(cfg) / f"{gpu}.json").write_text(json.dumps({"gpu": gpu, "speed": speed}))
     speeds, plans = bm.tables(cfg)
     assert list(speeds.index) == ["T4", "A100 40GB"]
-    assert plans.loc[("smaller plan", "T4"), "total (h)"] > 5 * plans.loc[("smaller plan", "A100 40GB"), "total (h)"]
-    assert (plans.loc["original plan", "total (h)"] > plans.loc["smaller plan", "total (h)"]).all()
+    assert plans.loc[("quick plan", "T4"), "total (h)"] > 5 * plans.loc[("quick plan", "A100 40GB"), "total (h)"]
+    assert (plans.loc["original plan", "total (h)"] > plans.loc["quick plan", "total (h)"]).all()

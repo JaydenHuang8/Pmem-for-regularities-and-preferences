@@ -10,11 +10,12 @@ milestone, and every step ends with **Where we are now**.
 | 2. Four fixes to the plan | Done |
 | 3. Synthetic user generator (M1) | Done. You approved the conversations on Dec 22 |
 | 4. Moving the GPU work to Colab | Notebook ready. **Next: you push the code and run it once** |
-| 5. Test questions and judge (M2) | Judge looks sound. Qwen3-4B follows preferences much better than Qwen2.5-1.5B. **Next: one more short Colab run to settle the model** |
-| 6. Baselines (M3) | Not started |
-| 7. Training the adapter (M4) | Not started |
-| 8. Patterns and grader (M5) | Not started |
-| 9. Hybrid (M6), final runs (M7) | Not started |
+| 5. Test questions and judge (M2) | Model chosen: Qwen3-4B. **Next: the final judge check, then you label 30 answers** |
+| 6. Sizing the experiment | Done: a quick version now, the full one later |
+| 7. Baselines (M3) | Code ready and tested with fake models. **Runs in the same Colab session as the final judge check** |
+| 8. Training the adapter (M4) | Not started |
+| 9. Patterns and grader (M5) | Not started |
+| 10. Hybrid (M6), final runs (M7) | Not started |
 
 ## The idea in one minute
 
@@ -23,7 +24,7 @@ which costs tokens each time. Or it can be trained a little, so that your prefer
 model itself.
 
 This project tests the second way. A small add-on (a **LoRA adapter**) is attached to a frozen
-model (Qwen2.5-1.5B-Instruct) and trained a bit every "night" on that day's conversations. We then
+model (Qwen3-4B-Instruct-2507) and trained a bit every "night" on that day's conversations. We then
 check whether it follows the user's preferences without being shown any history.
 
 The preferences are the hard kind:
@@ -37,7 +38,7 @@ The preferences are the hard kind:
 
 | Choice | What we picked | Why |
 |---|---|---|
-| Model we test | Qwen2.5-1.5B-Instruct | Small enough to train on one GPU |
+| Model we test | Qwen3-4B-Instruct-2507 (we started with Qwen2.5-1.5B, see step 5) | Follows instructions well, and still trains on one GPU |
 | Helper model | Claude, through the API | Writes the fake conversations and grades answers. It has to be stronger than the model being tested. |
 | Search model | bge-small | Turns text into numbers, so similar conversations can be found |
 | Where it runs | Your computer for everything that only needs Claude, Colab for everything that needs a GPU | Your laptop GPU has 4 GB of memory, which is very tight for this (see step 4) |
@@ -223,7 +224,8 @@ This review matters. If the hints are too vague, no memory system could learn th
 later result would be low for the wrong reason.
 
 **Where we are now:** we have a practice user with 60 conversations and a known answer key. Claude has
-read all of them, and you approved the 10 samples. M1 is finished.
+read all of them, and you approved the 10 samples. M1 is finished. On Dec 23 you also generated the three test
+users the same way, so all the conversations and test questions for the quick run exist.
 
 ---
 
@@ -351,31 +353,37 @@ model pass.
 
 ### 5e. The model comparison
 
-We ran both models on Dec 23. Each number is how much the score rose compared with no memory:
+We ran both models twice on Dec 23. These are the final results. Each number is how much the score rose
+compared with no memory:
 
 | What the model was given | Needed | Qwen2.5-1.5B | Qwen3-4B |
 |---|---|---|---|
-| The true profile | +0.30 | +0.16 | **+0.36** |
-| The full history, all situations mixed | +0.15 | +0.10 | +0.12 |
+| The true profile | +0.30 | +0.18 | **+0.32** |
+| Past conversations from the same situation | +0.15 | +0.06 | **+0.21** |
+| The full history, all situations mixed | (+0.15) | +0.02 | +0.04 |
 
-Qwen3-4B passes the first test and narrowly misses the second. The reason is the interesting part:
+**Qwen3-4B passes both tests, so we switched to it.** The second test was first defined with the full history,
+and neither model passed that version. We changed it to same-situation history after the first run, because
+that's closer to what the teacher sees.
 
-| Qwen3-4B, by situation | No memory | Full history |
-|---|---|---|
-| Planning | 0.33 | 0.83 |
-| Coding | 0.42 | 0.67 |
-| Learning | 0.42 | 0.67 |
-| Casual chat | 1.00 | 1.00 |
-| Work email | **1.00** | **0.62** |
+### 5f. What fools the teacher: the most recent one-off
 
-It did learn from the history. But it learned "this user is chatty" from casual chats, and then wrote chatty
-*work emails*, where this user wants formal ones. This is v1's main lesson again: context from the wrong place
-overrides the right behavior. It's also early support for H3, that filtering by situation matters.
+With past conversations in the prompt, Qwen3-4B got better almost everywhere, except in two places:
 
-**What we changed, and why that's fair to question.** The second test used the full history, but in our plan
-the teacher mostly sees conversations from the *same* situation. So we added that version, with the same +0.15
-bar and more questions (66 instead of 20). We made this change after seeing the results, so it's written down
-here. The full-history numbers stay in the table.
+| | No memory | With past conversations | The last conversation in that situation |
+|---|---|---|---|
+| Work emails that came out casual (wrong) | 0 of 12 | 5 of 12 | A one-off: "make it sound relaxed" |
+| Coding answers that explain first (wrong) | 6 of 12 | 10 of 12 | A one-off: "just this once, talk me through the idea first" |
+
+The model seems to copy whatever happened last, even if the user said "just this once". This is the problem our
+filter (H2) is meant to solve.
+
+**A correction.** After the first run, we thought casual emails came from casual chats leaking in from other
+situations. That can't be the whole story, because it also happens when the model sees only emails. Whether
+filtering by situation helps (H3) is still open, and M3 tests it properly.
+
+**What we added.** A new condition, `same_situation_no_one_offs`, removes the one-offs using the answer key. It
+shows the most a perfect filter could gain.
 
 **Two measuring problems we fixed along the way:**
 - The judge can't count words. It called answers of 75 to 113 words "concise". Now it's told the length.
@@ -384,23 +392,91 @@ here. The full-history numbers stay in the table.
 ### Your turn
 
 1. ~~Write the test questions.~~ Done on Dec 22 for $0.11. Don't run `eval_gen.py` for `dev0` again.
-2. Push the code, then run sections 1 to 7 of the Colab notebook. Section 7 compares the models.
-3. Unpack the results into your project folder, using the command in the notebook. Then we choose a model.
-4. Run section 8 with the chosen model, and unpack those results too.
+2. ~~Choose the base model.~~ Done on Dec 23.
+3. Push the code, then open the Colab notebook on an A100 and press **Run all**.
+4. Unpack both sets of results into your project folder, using the commands in the notebook.
 5. Open `outputs/dev0/judge_check/label_answers.html` and label 30 answers. **Don't open
    `judge_answers.csv` first**, because it shows what the judge said.
 6. Move the saved `my_labels.csv` into that same folder and run
    `python3 validate_judge.py --user dev0 --score`.
 
-**Where we are now:** `dev0` has its final test questions, and the judge looks sound. Qwen3-4B is the likely
-new base model. One more test decides it: can it learn from conversations of the same situation?
+**Where we are now:** we have a base model that can learn from past conversations, and a judge that looks sound.
+Your 30 labels are the last step of M2.
 
 ---
 
-## What comes next: M3, the baselines
+## Step 6: Sizing the experiment
 
-Once the judge is trusted, we test the systems that don't need training: no memory, retrieval, a written
-profile, and the full history. They set the bar our adapter has to beat.
+**The problem.** Qwen3-4B is slower than the first model. With the original plan, we estimated more than 200
+hours on Colab's free T4.
+
+**What we measured.** With Colab Pro, we timed the A100 on real prompts (Dec 23):
+
+| Work | Time on the A100 |
+|---|---|
+| One short answer | 0.4 s |
+| One answer with same-situation history | 2.5 s |
+| One answer with the full history | 11 s |
+| One training step | 0.8 s |
+
+At those speeds, the original plan would take about 37 hours and 197 compute units. Colab Pro includes about
+100 units a month.
+
+**What you decided.** A quick version now, and the full version later:
+
+| | Quick (now) | Full (later) |
+|---|---|---|
+| Users | `dev0` + 3 test users | `dev0` + 4 test users |
+| Test days | 4, 7, 10 | 2, 4, 6, 8, 10 |
+| Adapters trained per user | 2: with and without the one-off filter | 4 |
+| Training per night | 80 examples, 100 steps | 200 examples, 150 steps |
+| Full history | Day 10, 20 questions | Every test day, all questions |
+
+The quick version should take roughly 8 to 10 hours, or 45 to 55 units, plus tuning on `dev0`. All 60
+conversations and all 66 test questions per user stay. Both sizes are settings in `config.py`.
+
+**What we give up.** With 3 test users, the final averages are less certain. We also can't say how much of the
+filter's effect comes from counting repeats and how much from the grader.
+
+**One more change.** Answers can now be 600 tokens long instead of 400. About two thirds of Qwen3-4B's answers
+were being cut off, which lowered their quality scores.
+
+**Where we are now:** we know what we're running and what it should cost.
+
+---
+
+## Step 7: The baselines (M3)
+
+**What it is.** The ways of remembering that need no training. They set the bar our adapter has to beat:
+
+| Condition | What goes into the prompt |
+|---|---|
+| `no_memory` | Nothing |
+| `oracle_profile` | The true preferences (the best case) |
+| `text_profile` | A short profile that Claude rewrites every night. **Our main rival.** |
+| `retrieval` | The 3 most similar past conversations from the same situation |
+| `retrieval_unfiltered` | The 3 most similar, from any situation |
+| `same_situation_history` | Up to 6,000 tokens of conversations from the same situation. Close to what our teacher sees |
+| `same_situation_no_one_offs` | The same, without the one-offs. What a perfect filter could achieve |
+| `full_history` | Everything |
+
+**Keeping the rival fair.** The text profile is written by a strong Claude model. It's told to watch for
+situations, one-time requests and changes over time. It isn't told which kinds of preferences exist, because a
+real assistant wouldn't know that either.
+
+**What we'll learn before training anything:**
+1. How much room there is for memory to help (`oracle_profile` against `no_memory`).
+2. How good our teacher is (`same_situation_history`). The adapter can't do much better than its teacher.
+3. How much a perfect one-off filter could gain (`same_situation_no_one_offs`, which is H2's upper limit).
+4. Whether filtering by situation helps (`retrieval` against `retrieval_unfiltered`, which is H3).
+
+**Where we are now:** the code runs from start to finish with fake models. No real baseline results yet.
+
+---
+
+## What comes next: M4, training the adapter
+
+The core of the project: every night, the model that sees the history teaches the adapter, which doesn't.
 
 ---
 
@@ -423,6 +499,8 @@ profile, and the full history. They set the bar our adapter has to beat.
 | `label_page.py` | Builds the page where you label answers |
 | `metrics.py` | Turns graded answers into scores |
 | `run.py` | Runs everything in order |
+| `text_profile.py` | Writes the nightly text profile (step 7) |
+| `report.py` | Result tables for the notebook |
 | `stubs.py` | Canned text for free testing |
 | `setup.sh` | One-time setup on your computer |
 | `check_setup.py` | Checks the GPU, packages, API key and models |

@@ -27,7 +27,7 @@ WARMUP_STEPS, TIMED_STEPS, BATCH = 2, 6, 8
 PLANS = {
     "original plan": dict(users=5, adapters=4, nights=10, teacher=160, steps=150, checkpoints=5,
                           short_conditions=6, history_conditions=3, full_items=66, full_checkpoints=5),
-    "smaller plan": dict(users=4, adapters=2, nights=10, teacher=64, steps=60, checkpoints=3,
+    "quick plan": dict(users=4, adapters=2, nights=10, teacher=64, steps=100, checkpoints=3,
                          short_conditions=4, history_conditions=4, full_items=20, full_checkpoints=1),
 }
 

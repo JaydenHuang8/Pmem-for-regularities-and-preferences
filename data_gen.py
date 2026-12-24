@@ -22,7 +22,7 @@ from config import USER_SEEDS, Config, user_config
 from judge import code_language, n_list_lines, word_count
 from llm_clients import InvalidReply, make_generator
 from schemas import (SITUATIONS, Episode, EvalItem, PrefDimension, Signal, UserProfile,
-                     save_user)
+                     save_review, save_user)
 
 # User turns that state a rule would make the preference explicit. Never allowed.
 RULE_PHRASES = re.compile(
@@ -520,7 +520,7 @@ def write_reports(cfg: Config, profile: UserProfile, written: list[Written], cos
               f"New API cost of this run: ${cost:.2f}.", ""]
     for w in written:
         report += [f"- {w.episode.episode_id}: {p}" for p in w.problems]
-    (cfg.data_dir / "qc_report.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    save_review(cfg.data_dir, "quality", "\n".join(report))
 
     out = [f"# Sample conversations: {cfg.user_id}", "", *fake,
            "The hidden profile (the models under test never see it):", "", *profile_lines(profile), "",
@@ -540,7 +540,7 @@ def write_reports(cfg: Config, profile: UserProfile, written: list[Written], cos
                 kind = "one-off, " + ("marked" if s.marked else "unmarked")
             out.append(f"- {s.dim_id} = {s.value} ({kind})")
         out += ["", "**Your notes:**", ""]
-    (cfg.data_dir / "sample_episodes.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    save_review(cfg.data_dir, "conversations", "\n".join(out))
     return passed
 
 
@@ -610,7 +610,7 @@ def main() -> None:
             print(f"  FAILED: {name}: {detail}")
     print(f"Calls: {writer.misses + checker.misses} new, {writer.hits + checker.hits} from cache. "
           f"Cost: ${cost:.2f}")
-    print(f"Read next: {cfg.data_dir / 'sample_episodes.md'}")
+    print(f"Read next: {cfg.data_dir / 'review.md'}")
 
 
 if __name__ == "__main__":

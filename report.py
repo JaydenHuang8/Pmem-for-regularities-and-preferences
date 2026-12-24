@@ -240,7 +240,7 @@ def _markdown(table: pd.DataFrame) -> str:
 
 
 def pattern_review(cfg: Config) -> str:
-    """Everything about one user's patterns, for data/<user>/patterns_review.md."""
+    """Everything about one user's patterns, for data/<user>/review.md."""
     table = weights(cfg=cfg)
     return "\n\n".join([
         f"# Patterns: {cfg.user_id}", "`score`: 1 = lasting habit, 0 = one-time request. `really` is from the answer key.",

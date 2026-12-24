@@ -3,11 +3,10 @@
 .env.*
 !.env.example
 
-# Generated data, caches, adapters (progress notes and the report are kept)
+# Generated data, caches, adapters (the report and the notes are kept)
 outputs/*
-!outputs/progress_*.md
+!outputs/technical_notes.md
 !outputs/report.md
-!outputs/conclusions.md
 !outputs/report_examples.md
 !outputs/figures/
 data/*_stub/

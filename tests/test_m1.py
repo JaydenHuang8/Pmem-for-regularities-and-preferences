@@ -10,7 +10,7 @@ from data_gen import (ECHO_REPLY, ECHO_USER, LEAKS, ONE_TIME, RULE_PHRASES, Plan
                       schedule_problems, write_reports, write_requests)
 from judge import code_language, n_list_lines, word_count
 from llm_clients import InvalidReply, make_generator
-from schemas import load_user, save_user
+from schemas import load_user, save_review, save_user
 
 
 @pytest.fixture(scope="module")
@@ -193,3 +193,11 @@ def test_unclear_conversations_are_retried_then_reported(dev, tmp_path):
     assert w.attempts == 6 and "code_language" in w.problems[0]
     checks = dict((name, ok) for name, ok, _ in quality_checks(cfg, profile, [w]))
     assert checks["Second model reads the same cues as the answer key"] is False
+
+
+def test_review_file_keeps_its_other_parts(tmp_path):
+    save_review(tmp_path, "patterns", "# Patterns\n\nfirst")
+    save_review(tmp_path, "quality", "# Quality\n\nall passed")
+    path = save_review(tmp_path, "patterns", "# Patterns\n\nsecond")
+    assert path.read_text(encoding="utf-8") == (
+        "<!-- quality -->\n# Quality\n\nall passed\n\n<!-- patterns -->\n# Patterns\n\nsecond\n")

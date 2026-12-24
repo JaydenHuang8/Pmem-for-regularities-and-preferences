@@ -120,6 +120,17 @@ def test_report_and_figures(world):
     assert (path.parent / "report_examples.md").read_text(encoding="utf-8").count("**Request:**") == 5
 
 
+def test_hand_written_conclusions_survive_a_new_report(world):
+    pytest.importorskip("matplotlib")
+    path = final.write(world)
+    assert "## Conclusions" not in path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace("## The three hypotheses", "## Conclusions\n\nIt works.\n\n### Limits\n\nThree users.\n\n"
+                                 "## The three hypotheses", 1), encoding="utf-8")
+    once = path.read_text(encoding="utf-8")
+    assert final.write(world).read_text(encoding="utf-8") == once and once.count("### Limits") == 1
+
+
 def test_finished_parts_are_skipped_and_never_replaced_silently(world):
     cfg = replace(world[0], conditions=PARTS["ours_all"])
     assert already_there(cfg, "ours_all") == "already finished"

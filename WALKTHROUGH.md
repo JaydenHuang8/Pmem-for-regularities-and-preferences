@@ -216,8 +216,8 @@ python3 data_gen.py --user dev0
 ```
 
 This part doesn't need a GPU, so it runs on your computer. Open these files in `data/dev0/`:
-- `qc_report.md`: every check should say **pass**.
-- `sample_episodes.md`: 10 conversations with their answer keys. For each one, ask: is the
+- `data/dev0/review.md`, "Quality report": every check should say **pass**.
+- The same file, "Sample conversations": 10 conversations with their answer keys. For each one, ask: is the
   preference clear enough? Is it still unstated? Does it sound like a real person?
 
 This review matters. If the hints are too vague, no memory system could learn them, and every
@@ -792,8 +792,7 @@ the real conversations.
 **What `dev0` taught us.** There, the filter looked clearly helpful on day 10 (+0.10). On three new users, that was gone.
 Without separate test users, we would have reported something that isn't true.
 
-The full conclusions, with limits and ideas for later, are in `outputs/conclusions.md`. The report with all tables and
-figures is `outputs/report.md`.
+The full conclusions with their limits, all tables and all figures are in `outputs/report.md`.
 
 **Where we are now:** the quick version of v2 is finished.
 

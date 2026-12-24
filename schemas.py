@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Literal, get_args
@@ -144,3 +145,17 @@ def load_user(folder: Path) -> tuple[UserProfile, list[Episode]]:
             e = json.loads(line)
             episodes.append(Episode(**{**e, "signals": [Signal(**s) for s in e["signals"]]}))
     return UserProfile(raw["user_id"], dims), episodes
+
+
+REVIEW_PARTS = ("quality", "conversations", "questions", "patterns")
+
+
+def save_review(folder: Path, part: str, text: str) -> Path:
+    """Puts one part into <folder>/review.md, the readable overview of one user, and keeps the others."""
+    path = folder / "review.md"
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    parts = dict(re.findall(r"^<!-- (\w+) -->\n(.*?)(?=^<!-- \w+ -->\n|\Z)", old, re.S | re.M))
+    parts[part] = text.strip() + "\n\n"
+    path.write_text("".join(f"<!-- {p} -->\n{parts[p]}" for p in REVIEW_PARTS if p in parts).rstrip("\n") + "\n",
+                    encoding="utf-8")
+    return path

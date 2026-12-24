@@ -18,7 +18,7 @@ from config import USER_SEEDS, Config, user_config
 from data_gen import write_requests
 from llm_clients import make_generator
 from schemas import (SITUATIONS, Episode, EvalItem, TrainPrompt, UserProfile, load_items, load_user,
-                     save_items)
+                     save_items, save_review)
 
 STANDARD_PER_SITUATION = 8
 PER_ONE_OFF = 2
@@ -114,7 +114,7 @@ def write_review(cfg: Config, items: list[EvalItem], problems: list[str]) -> Non
                 f", after one-off {i.one_off_ref})" if i.one_off_ref else ")")
             out.append(f"- **{i.item_id}**, {i.situation}{about}: {i.prompt}")
         out.append("")
-    (cfg.data_dir / "eval_review.md").write_text("\n".join(out), encoding="utf-8")
+    save_review(cfg.data_dir, "questions", "\n".join(out))
 
 
 def main() -> None:
@@ -163,7 +163,7 @@ def main() -> None:
           f"{len(pool)} training prompts")
     print("Checks:", "all passed" if not problems else "\n  " + "\n  ".join(problems))
     print(f"Calls: {writer.misses} new, {writer.hits} from cache. Cost: ${writer.cost:.2f}")
-    print(f"Read next: {cfg.data_dir / 'eval_review.md'}")
+    print(f"Read next: {cfg.data_dir / 'review.md'}")
 
 
 if __name__ == "__main__":

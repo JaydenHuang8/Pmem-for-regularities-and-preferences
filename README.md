@@ -45,4 +45,5 @@ situation did help.
 
 - `outputs/report.md`: conclusions, tables and figures
 - `WALKTHROUGH.md`: every step in plain language
-- `outputs/progress_M*.md`: technical notes
+- `outputs/technical_notes.md`: what was built in each milestone, key numbers, deviations from the plan
+- `data/<user>/review.md`: one synthetic user at a glance (quality checks, sample conversations, questions, patterns)

@@ -21,12 +21,11 @@ import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
-from pathlib import Path
 
 from catalog import WANTS
 from config import USER_SEEDS, Config, user_config
 from llm_clients import make_generator
-from schemas import SITUATIONS, Episode, Pattern, UserProfile, load_user
+from schemas import SITUATIONS, Episode, Pattern, UserProfile, load_user, save_review
 
 FIND = """You keep track of what one user asks an AI assistant to change, so that habits can later be told
 apart from one-time requests.
@@ -299,7 +298,7 @@ def run(cfg: Config) -> None:
     (cfg.data_dir / "patterns_labels.json").write_text(json.dumps(labels, indent=1), encoding="utf-8")
     import report
     text = report.pattern_review(cfg)
-    Path(cfg.data_dir / "patterns_review.md").write_text(text, encoding="utf-8")
+    save_review(cfg.data_dir, "patterns", text)
     print("\n" + text)
     print(f"Cost: ${writer.cost + checker.cost:.2f}. Saved in {cfg.data_dir / 'patterns.json'}")
 

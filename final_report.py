@@ -15,6 +15,7 @@ differences between users: with three users, look at each one.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import numpy as np
@@ -333,6 +334,14 @@ def examples(df: pd.DataFrame, limit: int = 1200) -> str:
     return "\n\n".join(out) + "\n"
 
 
+def conclusions(path: Path) -> list[str]:
+    """The conclusions were written by hand after reading the results. They are taken over from the existing
+    report, so that running this script again never loses them."""
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    found = re.search(r"^## Conclusions\n.*?(?=^## The three hypotheses\n)", old, re.S | re.M)
+    return [found[0].strip()] if found else []
+
+
 def write(cfgs: list[Config] | None = None) -> Path:
     import matplotlib
     matplotlib.use("Agg")
@@ -346,8 +355,7 @@ def write(cfgs: list[Config] | None = None) -> Path:
     sections = [
         f"# Results: {len(cfgs)} test users",
         "Made by `final_report.py`. The settings were tuned on `dev0` only and frozen before these users ran.",
-        # Written by hand after reading the results, kept in its own file so that this script never replaces it
-        *([(root / "conclusions.md").read_text(encoding="utf-8").strip()] if (root / "conclusions.md").exists() else []),
+        *conclusions(root / "report.md"),
         "## The three hypotheses", _markdown(hypotheses(df)), "![](figures/hypotheses.png)",
         "**The rules, fixed beforehand:**\n\n```text\n" + rules + "\n```",
         "## Scores", "Share of preferences followed, mean ± standard deviation across users. Quality is from day 10.",

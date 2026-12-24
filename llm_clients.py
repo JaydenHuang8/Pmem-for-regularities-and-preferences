@@ -32,6 +32,14 @@ def get_api_key() -> str:
 
 # ---------------------------------------------------------------- helper LLM
 
+class StoppedEarly(RuntimeError):
+    """The reply is incomplete, usually because it ran into max_tokens."""
+
+    def __init__(self, message: str, text: str = "", usage: dict | None = None):
+        super().__init__(message)
+        self.text, self.usage = text, usage or {}
+
+
 class ClaudeHelper:
     """One Claude model. These models reject temperature, so it is never sent."""
 
@@ -56,11 +64,11 @@ class ClaudeHelper:
         r = self._client.messages.create(
             model=self.model, messages=[{"role": "user", "content": prompt}],
             **self.params(max_tokens))
-        if r.stop_reason != "end_turn":
-            raise RuntimeError(f"{self.model} stopped early on '{task}': {r.stop_reason}")
         text = "".join(b.text for b in r.content if b.type == "text")
-        return text, {"input_tokens": r.usage.input_tokens,
-                      "output_tokens": r.usage.output_tokens}
+        usage = {"input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens}
+        if r.stop_reason != "end_turn":
+            raise StoppedEarly(f"{self.model} stopped early on '{task}': {r.stop_reason}", text, usage)
+        return text, usage
 
 
 class StubHelper:
@@ -123,7 +131,8 @@ class CachedHelper:
 
     def complete(self, prompt: str, task: str, max_tokens: int = 1000, sample: int = 0,
                  validate: Callable[[str], object] | None = None, tries: int = 3) -> str:
-        """`validate` raises ValueError on a bad reply. Bad replies are never cached."""
+        """`validate` raises ValueError on a bad reply. Bad and incomplete replies are asked for again,
+        and never cached."""
         request = {"model": self.backend.model, "params": self.backend.params(max_tokens),
                    "prompt": prompt, "sample": sample}
         key = hashlib.sha256(json.dumps(request, sort_keys=True).encode("utf-8")).hexdigest()
@@ -139,17 +148,23 @@ class CachedHelper:
                 self.hits += 1
             return json.loads(path.read_text(encoding="utf-8"))["response"]
 
-        error: ValueError | None = None
+        error: Exception | None = None
         for _ in range(tries):
-            text, usage = self.backend.call(prompt, task, max_tokens)
+            early = None
+            try:
+                text, usage = self.backend.call(prompt, task, max_tokens)
+            except StoppedEarly as e:
+                early, text, usage = e, e.text, e.usage
             with self._lock:
                 self.misses += 1
                 self.tokens[0] += usage.get("input_tokens", 0)
                 self.tokens[1] += usage.get("output_tokens", 0)
             try:
+                if early:
+                    raise early
                 if validate:
                     validate(text)
-            except ValueError as e:
+            except (ValueError, StoppedEarly) as e:
                 error = e
                 self._log_rejected(task, prompt, text, str(e))
                 continue

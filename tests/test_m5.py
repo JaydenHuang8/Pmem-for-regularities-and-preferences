@@ -11,7 +11,7 @@ from consolidation import gating_weights
 from data_gen import generate_user
 from eval_gen import make_eval_items
 from judge import QUALITY_PROMPT, rate_quality
-from llm_clients import CachedHelper, InvalidReply, StubHelper, make_generator
+from llm_clients import CachedHelper, InvalidReply, StoppedEarly, StubHelper, make_generator
 from metrics import auroc
 from rate_quality import add_ratings
 from run import PARTS, run_user
@@ -212,8 +212,33 @@ def test_rating_ignores_cut_offs_and_refuses_bad_numbers(tmp_path):
     class Bad(StubHelper):
         def call(self, *a):
             return '{"reason": "x", "quality_1to5": 9}', {}
+    assert rate_quality("q", "a", CachedHelper(Bad(), tmp_path)) is None
+
+
+def test_an_overlong_reply_is_asked_for_again(tmp_path):
+    """On Dec 23, one reply that ran into max_tokens stopped a whole Colab run."""
+    class Rambles(StubHelper):
+        left = 2
+
+        def call(self, prompt, task, n):
+            if self.left:
+                self.left -= 1
+                raise StoppedEarly("ran into max_tokens", '{"reason": "well', {"input_tokens": 5, "output_tokens": 9})
+            return super().call(prompt, task, n)
+    helper = CachedHelper(Rambles(), tmp_path)
+    assert rate_quality("q", "a", helper) == 3 and helper.misses == 3 and helper.tokens == [10, 18]
+    assert rate_quality("q", "a", helper) == 3 and helper.hits == 1         # only the good reply was saved
+    Rambles.left = 9
+    always = CachedHelper(Rambles(), tmp_path / "other")
+    assert rate_quality("q", "b", always) is None                           # gives up on this one, without stopping
     with pytest.raises(InvalidReply):
-        rate_quality("q", "a", CachedHelper(Bad(), tmp_path))
+        always.complete("p", task="judge")
+
+
+def test_a_missing_rating_does_not_break_the_tables(runs):
+    df = report.load("dev0", "baselines", "ours_all", cfg=runs)
+    df.loc[df.index[df.day == 10][0], report.NEW_QUALITY] = None
+    assert len(report.adapter_checks(df)) == 4 and report.scores(df).notna().all().all()
 
 
 def test_auroc():

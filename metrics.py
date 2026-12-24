@@ -34,7 +34,7 @@ def paired_difference(df: pd.DataFrame, a: str, b: str, column: str = "adherence
                       seed: int = 0) -> tuple[float, float, float]:
     """Mean of condition a minus condition b on the same questions, with a 95% bootstrap interval."""
     wide = df.pivot(index="item_id", columns="condition", values=column)
-    diff = (wide[a] - wide[b]).to_numpy(dtype=float)
+    diff = (wide[a].astype(float) - wide[b].astype(float)).dropna().to_numpy()     # a rating can be missing
     means = np.random.default_rng(seed).choice(diff, (n, len(diff))).mean(axis=1)
     return float(diff.mean()), float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
 

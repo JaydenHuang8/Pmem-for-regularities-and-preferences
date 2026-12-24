@@ -26,10 +26,12 @@ def add_ratings(cfg: Config, workers: int = 8) -> None:
             continue
         with ThreadPoolExecutor(workers) as pool:
             df[NEW_QUALITY] = list(pool.map(lambda r: rate_quality(r[0], r[1], helper), zip(df["prompt"], df["response"])))
+        df[NEW_QUALITY] = df[NEW_QUALITY].astype(float)
         tmp = path.with_suffix(".tmp")      # write, then rename: a stopped run can't damage the results
         df.to_parquet(tmp)
         os.replace(tmp, path)
-        print(f"{path.parent.name}: rated {len(df)} answers, ${helper.cost:.2f} so far", flush=True)
+        missing = df[NEW_QUALITY].isna().sum()
+        print(f"{path.parent.name}: rated {len(df) - missing} of {len(df)} answers, ${helper.cost:.2f} so far", flush=True)
     print("Done")
 
 

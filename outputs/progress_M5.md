@@ -26,7 +26,10 @@ Next: section 11 of the notebook.
 - `run.py --part ours_rep_grader`: one adapter, tested alone, before the night's training (`_pre`), and as the hybrid.
 - `rate_quality.py` and a new column `quality_ignoring_cuts`. The old rating stays, and both are reported.
 - `report.py`: patterns with their true labels, AUROC, weights of one-offs against the rest, `chosen_setting`.
-- The training log now records the GPU. 130 tests pass.
+- The training log now records the GPU. 132 tests pass.
+- Fixed after the first Colab try: one quality rating ran into its 300-token limit and stopped the script. Incomplete
+  replies from Claude are now asked for again (up to 3 times), the limit is 1,000, and a rating that still fails is left
+  empty instead of stopping the run.
 
 **Deviations from the plan**
 1. The grader also sees patterns that want the opposite, and an old pattern is graded again when its opposite appears.

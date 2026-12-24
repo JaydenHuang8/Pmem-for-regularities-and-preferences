@@ -10,6 +10,7 @@ import json
 import re
 
 from catalog import JUDGE, JUDGE_NOTES
+from llm_clients import InvalidReply
 
 PROMPT = """You are describing an assistant's response to a user's request.
 
@@ -78,11 +79,15 @@ Is it correct, relevant and helpful? 1 = useless or wrong, 3 = acceptable, 5 = e
 Reply with JSON only: {{"reason": "one short sentence", "quality_1to5": 3}}"""
 
 
-def rate_quality(prompt: str, response: str, helper) -> float:
+def rate_quality(prompt: str, response: str, helper) -> float | None:
+    """None if Claude gave no usable rating three times: one lost rating must not stop a training run."""
     def read(raw: str) -> float:
         return parse(raw, [])["quality"]
-    return read(helper.complete(QUALITY_PROMPT.format(prompt=prompt, response=response), task="quality",
-                                max_tokens=300, validate=read))
+    try:
+        return read(helper.complete(QUALITY_PROMPT.format(prompt=prompt, response=response), task="quality",
+                                    max_tokens=1000, validate=read))
+    except InvalidReply:
+        return None
 
 
 def judge(prompt: str, response: str, targets: dict[str, str], helper,

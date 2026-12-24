@@ -141,7 +141,7 @@ def adapter_checks(df: pd.DataFrame, condition: str = "ours_all") -> pd.DataFram
             ("Change in quality (1 to 5)", f"-{MAX_QUALITY_LOSS:.2f} or better", quality, quality >= -MAX_QUALITY_LOSS),
             (f"Largest drop of one preference since its best day ({drop.idxmax()})",
              f"{MAX_COLLAPSE:.2f} or less", drop.max(), drop.max() <= MAX_COLLAPSE)]
-    if NEW_QUALITY in last and last[NEW_QUALITY].notna().all():
+    if NEW_QUALITY in last and last[NEW_QUALITY].notna().mean() > 0.95:     # single ratings can be missing
         fair = paired_difference(last, condition, "no_memory", NEW_QUALITY)[0]
         rows.insert(2, ("The same, ignoring cut-offs (added after the first run)", f"-{MAX_QUALITY_LOSS:.2f} or better",
                         fair, fair >= -MAX_QUALITY_LOSS))

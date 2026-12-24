@@ -39,6 +39,7 @@ Results go to `outputs/<run name>/results.parquet`, or to Google Drive when run 
 
 ## Status
 
-M0 (scaffolding), M1 (synthetic users), M2 (test questions and judge) and M3 (baselines on `dev0`) have been run.
-M2 missed one bar by 0.002, which Jayden accepted (`outputs/progress_M2.md`). M4, training the adapter, has had its
-first run: it beats no memory, but two checks fail (`outputs/progress_M4.md`). The one-off filter (M5) is ready to run. `WALKTHROUGH.md` explains every step so far.
+M0 to M6 are finished on the practice user `dev0`. On day 10, the adapter with the one-off filter follows more
+preferences than the text profile, without any memory tokens (`outputs/progress_M5.md`). Two checks failed and were
+accepted as known limits. The settings are frozen, and the final runs on three test users (M7) come next.
+`WALKTHROUGH.md` explains every step so far.

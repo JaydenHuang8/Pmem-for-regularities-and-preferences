@@ -1,7 +1,37 @@
-# M5: Patterns, grader and gating (patterns done Dec 23, 2026)
+# M5: Patterns, grader and gating and hybrid (M6), run on dev0 Dec 24, 2026
 
-**Status:** `patterns.py` has run on `dev0` with Claude ($0.35). Reviewed and accepted without changing the prompts.
-Next: section 11 of the notebook.
+**Status:** finished on `dev0`. The filtered adapter has the lower one-off rate that the plan expected. **It still fails
+two of M4's checks (quality and structure).** Freezing the settings for M7 anyway is Jayden's decision.
+
+**Results on `dev0` (L4 GPU, 30 steps, 66 questions, one run)**
+
+| condition | day 4 | day 7 | day 10 | quality | quality, ignoring cut-offs | one-offs applied, day 10 |
+|---|---|---|---|---|---|---|
+| no_memory | 0.58 | 0.58 | 0.58 | 4.26 | 4.42 | 0.28 |
+| text_profile | 0.68 | 0.74 | 0.73 | 3.88 | 4.21 | 0.33 |
+| same_situation_history | 0.94 | 0.75 | 0.73 | 3.86 | 4.02 | 0.28 |
+| ours_all | 0.89 | 0.85 | 0.77 | 3.79 | 3.98 | 0.33 |
+| **ours_rep_grader** | **0.94** | 0.76 | **0.87** | 3.92 | 4.03 | **0.17** |
+| ours_rep_grader_pre | 0.85 | 0.71 | 0.85 | 3.82 | 3.94 | 0.17 |
+| ours_rep_grader_hybrid | 0.88 | 0.81 | 0.77 | 3.80 | 3.98 | 0.33 |
+
+| ours_rep_grader minus | day 4 | day 7 | day 10 |
+|---|---|---|---|
+| ours_all (H2) | +0.05 (-0.02 to 0.13) | **-0.09 (-0.17 to -0.02)** | **+0.10 (0.04 to 0.17)** |
+| text_profile (H1) | +0.26 (0.19 to 0.34) | +0.03 (-0.09 to 0.13) | **+0.13 (0.04 to 0.22)** |
+| same_situation_history | +0.00 | +0.02 | +0.14 (0.07 to 0.22) |
+
+- **Steps:** `ours_all` with 30 against 100 steps: -0.04 on day 10, so 30 is kept (rule: at most 0.05 worse). The final
+  loss is about 0.3 instead of 0.01. Against `ours_all` with 100 steps, the filter's gain is +0.06 (-0.02 to 0.14).
+- **H2 is a trade-off.** Tone in work emails: 12 of 12 formal, 5 of 12 without the filter. But drift is slower: JavaScript
+  in 7 of 16 answers on day 7, against 13 of 16. Mean over the three test days: +0.02. Report all days, not just day 10.
+- **Hybrid minus the same adapter without it:** +0.04, +0.10 (0.01 to 0.19), -0.08 (-0.17 to 0.02). On day 10, all 12 work
+  emails retrieved d10e3, the casual one-off, and 10 came out casual. The buffer isn't filtered. An idea for the full
+  run: also apply the pattern weights to the buffer.
+- **Quality:** cut-offs were only a small part of the drop, so the explanation in progress_M4 was too strong. The adapter
+  equals its teacher (+0.02, -0.21 to 0.24). oracle_profile loses 0.53, text_profile 0.21. The cause isn't known.
+- **Structure:** 0.85, 0.25, 0.50. Coding ends at 0.25, learning at 0.88. The teacher was already at 0.17 in coding on
+  night 5, before any structure one-off. dev0 shows this preference in coding only twice.
 
 **Patterns on `dev0`**
 - All 86 cues of the answer key were found, none missed and none invented. 13 patterns.

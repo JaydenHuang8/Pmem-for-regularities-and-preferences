@@ -241,6 +241,19 @@ def parse_settings(pairs: list[str]) -> dict:
     return out
 
 
+def already_there(cfg: Config, part: str) -> str:
+    """Finished parts are skipped, and results made with other settings are never replaced silently."""
+    folder = cfg.out_dir / part
+    if not (folder / "results.parquet").exists():
+        return ""
+    old, new = (json.loads(x) for x in ((folder / "config.json").read_text(encoding="utf-8"), json.dumps(cfg.to_dict())))
+    changed = [k for k in new if k not in ("data_root", "output_root") and old.get(k) != new[k]]
+    if not changed:
+        return "already finished"
+    return (f"NOT RUN. The folder holds results with other settings ({', '.join(changed)}). "
+            "Add --again to replace them")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the experiment for one user.")
     parser.add_argument("--dry-run", action="store_true", help="tiny run with fake models")
@@ -248,6 +261,7 @@ def main() -> None:
     parser.add_argument("--part", choices=list(PARTS), default="baselines", help="which conditions to run")
     parser.add_argument("--set", nargs="*", default=[], metavar="NAME=VALUE",
                         help="try other settings on dev0, for example train_steps=50. Saved in its own folder")
+    parser.add_argument("--again", action="store_true", help="repeat a finished part and replace its results")
     parser.add_argument("--stub", action="store_true", help="fake models: free, no GPU")
     args = parser.parse_args()
     if args.user:
@@ -257,6 +271,9 @@ def main() -> None:
         cfg = user_config(args.user, **extra, **parse_settings(args.set))
         cfg = replace(cfg, conditions=PARTS[args.part])
         part = "_".join([args.part, *(s.replace("=", "_") for s in args.set)])
+        if not args.again and (note := already_there(cfg, part)):
+            print(f"{args.user}, {part}: {note}")
+            return
         profile, episodes = load_user(cfg.data_dir)
         items = load_items(cfg.data_dir / "eval_items.jsonl", EvalItem)
         pool = load_items(cfg.data_dir / "train_prompts.jsonl", TrainPrompt)

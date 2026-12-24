@@ -7,6 +7,8 @@
 outputs/*
 !outputs/progress_*.md
 !outputs/report.md
+!outputs/report_examples.md
+!outputs/figures/
 data/*_stub/
 *.safetensors
 *.pt

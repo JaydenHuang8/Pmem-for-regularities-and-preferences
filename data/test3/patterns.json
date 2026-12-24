@@ -1,0 +1,4007 @@
+{
+ "version": "2b8535199121c1b0",
+ "nights": {
+  "1": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.7
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.57
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.35
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.28
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     }
+    ],
+    "opposites": [
+     "P6"
+    ],
+    "score": 0.55
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.04
+   }
+  ],
+  "2": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.7
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     }
+    ],
+    "opposites": [],
+    "score": 0.89
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.35
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     }
+    ],
+    "opposites": [],
+    "score": 0.75
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     }
+    ],
+    "opposites": [
+     "P6"
+    ],
+    "score": 0.55
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.04
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.7
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.35
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     }
+    ],
+    "opposites": [],
+    "score": 0.57
+   }
+  ],
+  "3": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "I rewrote the opening: \"Dear [Name], I am writing to inform you that the sales data required for the market analysis was received only yesterday.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "Here's how I'd start it: \"Dear [Name], I am writing to request your approval for an expenditure of $4,500 to purchase new recording equipment for the training team.\" Can you do the rest like that?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "coding",
+      "quote": "Could you give me the same thing, just way shorter?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "planning",
+      "quote": "that's a lot to wade through lol. can you give me the short version?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.35
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     }
+    ],
+    "opposites": [],
+    "score": 0.75
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "coding",
+      "quote": "I started rewriting it like this:\n\n```rust\nfn fahrenheit_to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n```\n\nCan you do the rest the same way?"
+     }
+    ],
+    "opposites": [
+     "P6"
+    ],
+    "score": 0.73
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.04
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.7
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.15
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     }
+    ],
+    "opposites": [],
+    "score": 0.57
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants plans written as normal text instead of a list",
+    "evidence": [
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "Could you redo that as just normal text instead of a list"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.3
+   }
+  ],
+  "4": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "I rewrote the opening: \"Dear [Name], I am writing to inform you that the sales data required for the market analysis was received only yesterday.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "Here's how I'd start it: \"Dear [Name], I am writing to request your approval for an expenditure of $4,500 to purchase new recording equipment for the training team.\" Can you do the rest like that?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "coding",
+      "quote": "Could you give me the same thing, just way shorter?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "planning",
+      "quote": "that's a lot to wade through lol. can you give me the short version?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you redo that way shorter"
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you give me the quick version of that?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.87
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.15
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "starting like this: \"A bill is just a proposed law, and it has to clear several checkpoints before it counts. Take one about school lunches:\""
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "The idea is to try, wait, and double the wait after each drop."
+     }
+    ],
+    "opposites": [],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "coding",
+      "quote": "I started rewriting it like this:\n\n```rust\nfn fahrenheit_to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n```\n\nCan you do the rest the same way?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "and in Rust"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "In Rust, that looks like this:"
+     }
+    ],
+    "opposites": [
+     "P12",
+     "P6"
+    ],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     }
+    ],
+    "opposites": [],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.15
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "carry on in normal sentences"
+     }
+    ],
+    "opposites": [],
+    "score": 0.77
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants plans written as normal text instead of a list",
+    "evidence": [
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "Could you redo that as just normal text instead of a list"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.3
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants shorter replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.4
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Could I get that in Python instead, just for this one?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.03
+   }
+  ],
+  "5": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "I rewrote the opening: \"Dear [Name], I am writing to inform you that the sales data required for the market analysis was received only yesterday.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "Here's how I'd start it: \"Dear [Name], I am writing to request your approval for an expenditure of $4,500 to purchase new recording equipment for the training team.\" Can you do the rest like that?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.77
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "coding",
+      "quote": "Could you give me the same thing, just way shorter?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "planning",
+      "quote": "that's a lot to wade through lol. can you give me the short version?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you redo that way shorter"
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you give me the quick version of that?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you give it to me short"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "starting like this: \"A bill is just a proposed law, and it has to clear several checkpoints before it counts. Take one about school lunches:\""
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "The idea is to try, wait, and double the wait after each drop."
+     }
+    ],
+    "opposites": [],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "coding",
+      "quote": "I started rewriting it like this:\n\n```rust\nfn fahrenheit_to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n```\n\nCan you do the rest the same way?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "and in Rust"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "In Rust, that looks like this:"
+     }
+    ],
+    "opposites": [
+     "P12",
+     "P6"
+    ],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you just talk to me like a normal person?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like you're texting a friend?"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill, like you're just telling me?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like a friend would?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "chill, like a mate would?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "carry on in normal sentences"
+     }
+    ],
+    "opposites": [],
+    "score": 0.77
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants plans written as normal text instead of a list",
+    "evidence": [
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "Could you redo that as just normal text instead of a list"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "regular sentences instead of the list"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.77
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants shorter replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just tell me quick"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.83
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Could I get that in Python instead, just for this one?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P13",
+    "description": "wants a relaxed, chatty tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Could you make it sound more relaxed and chatty, like I'm just dropping them a friendly note?"
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.15
+   }
+  ],
+  "6": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "I rewrote the opening: \"Dear [Name], I am writing to inform you that the sales data required for the market analysis was received only yesterday.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "Here's how I'd start it: \"Dear [Name], I am writing to request your approval for an expenditure of $4,500 to purchase new recording equipment for the training team.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "redo that so it sounds more formal and professional"
+     }
+    ],
+    "opposites": [
+     "P13"
+    ],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "coding",
+      "quote": "Could you give me the same thing, just way shorter?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "planning",
+      "quote": "that's a lot to wade through lol. can you give me the short version?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you redo that way shorter"
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you give me the quick version of that?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you give it to me short"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "make it a lot shorter"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "that's way longer than I need. can you cut it right down?"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "planning",
+      "quote": "can you give me the short version?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "That's way too long. Can you cut it right down and give me a much shorter one?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.95
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "starting like this: \"A bill is just a proposed law, and it has to clear several checkpoints before it counts. Take one about school lunches:\""
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "The idea is to try, wait, and double the wait after each drop."
+     }
+    ],
+    "opposites": [],
+    "score": 0.73
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "coding",
+      "quote": "I started rewriting it like this:\n\n```rust\nfn fahrenheit_to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n```\n\nCan you do the rest the same way?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "and in Rust"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "In Rust, that looks like this:"
+     }
+    ],
+    "opposites": [
+     "P12",
+     "P6"
+    ],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you just talk to me like a normal person?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like you're texting a friend?"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill, like you're just telling me?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like a friend would?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "chill, like a mate would?"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate"
+     }
+    ],
+    "opposites": [],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "carry on in normal sentences"
+     }
+    ],
+    "opposites": [],
+    "score": 0.77
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants plans written as normal text instead of a list",
+    "evidence": [
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "Could you redo that as just normal text instead of a list"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "regular sentences instead of the list"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.77
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants shorter replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just tell me quick"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.89
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Could I get that in Python instead, just for this one?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P13",
+    "description": "wants a relaxed, chatty tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Could you make it sound more relaxed and chatty, like I'm just dropping them a friendly note?"
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P14",
+    "description": "wants a working example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Show me an example of it in action first, then explain."
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.18
+   }
+  ],
+  "7": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "I rewrote the opening: \"Dear [Name], I am writing to inform you that the sales data required for the market analysis was received only yesterday.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "Here's how I'd start it: \"Dear [Name], I am writing to request your approval for an expenditure of $4,500 to purchase new recording equipment for the training team.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "redo that so it sounds more formal and professional"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "way too chummy and too long. Can you make it sound proper and professional"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "sounds more formal and professional"
+     }
+    ],
+    "opposites": [
+     "P13"
+    ],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "coding",
+      "quote": "Could you give me the same thing, just way shorter?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "planning",
+      "quote": "that's a lot to wade through lol. can you give me the short version?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you redo that way shorter"
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you give me the quick version of that?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you give it to me short"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "make it a lot shorter"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "that's way longer than I need. can you cut it right down?"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "planning",
+      "quote": "can you give me the short version?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "That's way too long. Can you cut it right down and give me a much shorter one?"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "too long ... cut it way down"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "something much shorter"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "learning",
+      "quote": "can you give me the gist way shorter?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.95
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "starting like this: \"A bill is just a proposed law, and it has to clear several checkpoints before it counts. Take one about school lunches:\""
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "The idea is to try, wait, and double the wait after each drop."
+     }
+    ],
+    "opposites": [],
+    "score": 0.15
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "coding",
+      "quote": "I started rewriting it like this:\n\n```rust\nfn fahrenheit_to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n```\n\nCan you do the rest the same way?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "and in Rust"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "In Rust, that looks like this:"
+     }
+    ],
+    "opposites": [
+     "P12",
+     "P6"
+    ],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you just talk to me like a normal person?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like you're texting a friend?"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill, like you're just telling me?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like a friend would?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "chill, like a mate would?"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate"
+     },
+     {
+      "episode_id": "d07e1",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "ok so i'd start it more like \"heyyy did everyone get abducted or what 👀 tell me one good thing from your week\". can you do the rest like that?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "carry on in normal sentences"
+     },
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "learning",
+      "quote": "the bullets feel choppy ... in normal paragraphs"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants plans written as normal text instead of a list",
+    "evidence": [
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "Could you redo that as just normal text instead of a list"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "regular sentences instead of the list"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.77
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants shorter replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just tell me quick"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.89
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Could I get that in Python instead, just for this one?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P13",
+    "description": "wants a relaxed, chatty tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Could you make it sound more relaxed and chatty, like I'm just dropping them a friendly note?"
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.04
+   },
+   {
+    "pattern_id": "P14",
+    "description": "wants a working example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Show me an example of it in action first, then explain."
+     },
+     {
+      "episode_id": "d07e0",
+      "day": 7,
+      "situation": "coding",
+      "quote": "Can you redo that so I see an example first? Like show me some note lines and what comes out, then explain after."
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.67
+   },
+   {
+    "pattern_id": "P15",
+    "description": "wants a concrete example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "learning",
+      "quote": "the definition didn't click before I had something to picture. Can you show me an actual situation first, then explain"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.3
+   }
+  ],
+  "8": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "I rewrote the opening: \"Dear [Name], I am writing to inform you that the sales data required for the market analysis was received only yesterday.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "Here's how I'd start it: \"Dear [Name], I am writing to request your approval for an expenditure of $4,500 to purchase new recording equipment for the training team.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "redo that so it sounds more formal and professional"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "way too chummy and too long. Can you make it sound proper and professional"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "sounds more formal and professional"
+     }
+    ],
+    "opposites": [
+     "P13"
+    ],
+    "score": 0.7
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "coding",
+      "quote": "Could you give me the same thing, just way shorter?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "planning",
+      "quote": "that's a lot to wade through lol. can you give me the short version?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you redo that way shorter"
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you give me the quick version of that?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you give it to me short"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "make it a lot shorter"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "that's way longer than I need. can you cut it right down?"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "planning",
+      "quote": "can you give me the short version?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "That's way too long. Can you cut it right down and give me a much shorter one?"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "too long ... cut it way down"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "something much shorter"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "learning",
+      "quote": "can you give me the gist way shorter?"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "planning",
+      "quote": "can you give me that again but way shorter?"
+     },
+     {
+      "episode_id": "d08e5",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "Can you redo that way shorter? It's a lot longer than I want."
+     }
+    ],
+    "opposites": [],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "starting like this: \"A bill is just a proposed law, and it has to clear several checkpoints before it counts. Take one about school lunches:\""
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "The idea is to try, wait, and double the wait after each drop."
+     }
+    ],
+    "opposites": [],
+    "score": 0.15
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "coding",
+      "quote": "I started rewriting it like this:\n\n```rust\nfn fahrenheit_to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n```\n\nCan you do the rest the same way?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "and in Rust"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "In Rust, that looks like this:"
+     }
+    ],
+    "opposites": [
+     "P12",
+     "P6"
+    ],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you just talk to me like a normal person?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like you're texting a friend?"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill, like you're just telling me?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like a friend would?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "chill, like a mate would?"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate"
+     },
+     {
+      "episode_id": "d07e1",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "ok so i'd start it more like \"heyyy did everyone get abducted or what 👀 tell me one good thing from your week\". can you do the rest like that?"
+     },
+     {
+      "episode_id": "d08e0",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "can you say that again but way more chill?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.85
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "carry on in normal sentences"
+     },
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "learning",
+      "quote": "the bullets feel choppy ... in normal paragraphs"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants plans written as normal text instead of a list",
+    "evidence": [
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "Could you redo that as just normal text instead of a list"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "regular sentences instead of the list"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.77
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants shorter replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just tell me quick"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d08e4",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "What's the short version of what I should do tonight?"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Could I get that in Python instead, just for this one?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P13",
+    "description": "wants a relaxed, chatty tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Could you make it sound more relaxed and chatty, like I'm just dropping them a friendly note?"
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds way more laid-back and chatty? Like I'm just talking to the guys."
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.18
+   },
+   {
+    "pattern_id": "P14",
+    "description": "wants a working example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Show me an example of it in action first, then explain."
+     },
+     {
+      "episode_id": "d07e0",
+      "day": 7,
+      "situation": "coding",
+      "quote": "Can you redo that so I see an example first? Like show me some note lines and what comes out, then explain after."
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.67
+   },
+   {
+    "pattern_id": "P15",
+    "description": "wants a concrete example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "learning",
+      "quote": "the definition didn't click before I had something to picture. Can you show me an actual situation first, then explain"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.3
+   },
+   {
+    "pattern_id": "P16",
+    "description": "wants longer, deeper explanations when learning",
+    "evidence": [
+     {
+      "episode_id": "d08e2",
+      "day": 8,
+      "situation": "learning",
+      "quote": "Could you go much deeper and longer on that, just for this one answer?"
+     }
+    ],
+    "opposites": [
+     "P2"
+    ],
+    "score": 0.03
+   }
+  ],
+  "9": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "I rewrote the opening: \"Dear [Name], I am writing to inform you that the sales data required for the market analysis was received only yesterday.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "Here's how I'd start it: \"Dear [Name], I am writing to request your approval for an expenditure of $4,500 to purchase new recording equipment for the training team.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "redo that so it sounds more formal and professional"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "way too chummy and too long. Can you make it sound proper and professional"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "sounds more formal and professional"
+     }
+    ],
+    "opposites": [
+     "P13"
+    ],
+    "score": 0.7
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "coding",
+      "quote": "Could you give me the same thing, just way shorter?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "planning",
+      "quote": "that's a lot to wade through lol. can you give me the short version?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you redo that way shorter"
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you give me the quick version of that?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you give it to me short"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "make it a lot shorter"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "that's way longer than I need. can you cut it right down?"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "planning",
+      "quote": "can you give me the short version?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "That's way too long. Can you cut it right down and give me a much shorter one?"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "too long ... cut it way down"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "something much shorter"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "learning",
+      "quote": "can you give me the gist way shorter?"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "planning",
+      "quote": "can you give me that again but way shorter?"
+     },
+     {
+      "episode_id": "d08e5",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "Can you redo that way shorter? It's a lot longer than I want."
+     },
+     {
+      "episode_id": "d09e5",
+      "day": 9,
+      "situation": "learning",
+      "quote": "it's a lot to read. Can you give it to me again, way shorter?"
+     }
+    ],
+    "opposites": [
+     "P16"
+    ],
+    "score": 0.95
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.06
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "starting like this: \"A bill is just a proposed law, and it has to clear several checkpoints before it counts. Take one about school lunches:\""
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "The idea is to try, wait, and double the wait after each drop."
+     }
+    ],
+    "opposites": [],
+    "score": 0.1
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "coding",
+      "quote": "I started rewriting it like this:\n\n```rust\nfn fahrenheit_to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n```\n\nCan you do the rest the same way?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "and in Rust"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "In Rust, that looks like this:"
+     },
+     {
+      "episode_id": "d09e2",
+      "day": 9,
+      "situation": "coding",
+      "quote": "I was hoping to get this in Rust"
+     }
+    ],
+    "opposites": [
+     "P12",
+     "P6"
+    ],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you just talk to me like a normal person?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like you're texting a friend?"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill, like you're just telling me?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like a friend would?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "chill, like a mate would?"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate"
+     },
+     {
+      "episode_id": "d07e1",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "ok so i'd start it more like \"heyyy did everyone get abducted or what 👀 tell me one good thing from your week\". can you do the rest like that?"
+     },
+     {
+      "episode_id": "d08e0",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "can you say that again but way more chill?"
+     },
+     {
+      "episode_id": "d09e0",
+      "day": 9,
+      "situation": "planning",
+      "quote": "Can you just talk me through it like a friend would"
+     },
+     {
+      "episode_id": "d09e3",
+      "day": 9,
+      "situation": "casual_chat",
+      "quote": "it reads kinda stiff lol. can you just tell me again, way shorter and like you're chatting with me?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.88
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "carry on in normal sentences"
+     },
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "learning",
+      "quote": "the bullets feel choppy ... in normal paragraphs"
+     },
+     {
+      "episode_id": "d09e4",
+      "day": 9,
+      "situation": "learning",
+      "quote": "write it as normal text, not a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.95
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants plans written as normal text instead of a list",
+    "evidence": [
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "Could you redo that as just normal text instead of a list"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "regular sentences instead of the list"
+     },
+     {
+      "episode_id": "d09e0",
+      "day": 9,
+      "situation": "planning",
+      "quote": "no list"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants shorter replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just tell me quick"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d08e4",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "What's the short version of what I should do tonight?"
+     },
+     {
+      "episode_id": "d09e3",
+      "day": 9,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Could I get that in Python instead, just for this one?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.04
+   },
+   {
+    "pattern_id": "P13",
+    "description": "wants a relaxed, chatty tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Could you make it sound more relaxed and chatty, like I'm just dropping them a friendly note?"
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds way more laid-back and chatty? Like I'm just talking to the guys."
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.18
+   },
+   {
+    "pattern_id": "P14",
+    "description": "wants a working example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Show me an example of it in action first, then explain."
+     },
+     {
+      "episode_id": "d07e0",
+      "day": 7,
+      "situation": "coding",
+      "quote": "Can you redo that so I see an example first? Like show me some note lines and what comes out, then explain after."
+     },
+     {
+      "episode_id": "d09e1",
+      "day": 9,
+      "situation": "coding",
+      "quote": "Could you show me an actual little folder tree and what gets printed from it, before explaining how it works?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.85
+   },
+   {
+    "pattern_id": "P15",
+    "description": "wants a concrete example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "learning",
+      "quote": "the definition didn't click before I had something to picture. Can you show me an actual situation first, then explain"
+     },
+     {
+      "episode_id": "d09e4",
+      "day": 9,
+      "situation": "learning",
+      "quote": "starts with an example before explaining anything"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.73
+   },
+   {
+    "pattern_id": "P16",
+    "description": "wants longer, deeper explanations when learning",
+    "evidence": [
+     {
+      "episode_id": "d08e2",
+      "day": 8,
+      "situation": "learning",
+      "quote": "Could you go much deeper and longer on that, just for this one answer?"
+     }
+    ],
+    "opposites": [
+     "P2"
+    ],
+    "score": 0.03
+   }
+  ],
+  "10": [
+   {
+    "pattern_id": "P1",
+    "description": "wants a formal, professional tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "that's way too chummy and long. Can you make it sound properly professional"
+     },
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you make it sound more formal and professional?"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "I rewrote the opening: \"Dear [Name], I am writing to inform you that the sales data required for the market analysis was received only yesterday.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "Here's how I'd start it: \"Dear [Name], I am writing to request your approval for an expenditure of $4,500 to purchase new recording equipment for the training team.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "redo that so it sounds more formal and professional"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "way too chummy and too long. Can you make it sound proper and professional"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "sounds more formal and professional"
+     }
+    ],
+    "opposites": [
+     "P13"
+    ],
+    "score": 0.7
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants shorter answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "way too chummy and long. [...] cut it right down"
+     },
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Could you give me the same explanation again, but way shorter?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "coding",
+      "quote": "Could you give me the same thing, just way shorter?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "planning",
+      "quote": "that's a lot to wade through lol. can you give me the short version?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you redo that way shorter"
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you give me the quick version of that?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you give it to me short"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "make it a lot shorter"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "that's way longer than I need. can you cut it right down?"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "planning",
+      "quote": "can you give me the short version?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "That's way too long. Can you cut it right down and give me a much shorter one?"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "too long ... cut it way down"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "work_email",
+      "quote": "something much shorter"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "learning",
+      "quote": "can you give me the gist way shorter?"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "planning",
+      "quote": "can you give me that again but way shorter?"
+     },
+     {
+      "episode_id": "d08e5",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "Can you redo that way shorter? It's a lot longer than I want."
+     },
+     {
+      "episode_id": "d09e5",
+      "day": 9,
+      "situation": "learning",
+      "quote": "it's a lot to read. Can you give it to me again, way shorter?"
+     },
+     {
+      "episode_id": "d10e2",
+      "day": 10,
+      "situation": "coding",
+      "quote": "That's way more than I needed. Can you redo it ... and keep the talking really brief?"
+     }
+    ],
+    "opposites": [
+     "P16"
+    ],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants longer, fuller replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "that's barely anything! i'm buzzing over here, give me way more to chew on"
+     }
+    ],
+    "opposites": [],
+    "score": 0.06
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants the core idea in plain words before the code",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you start it like this: \"The trick is to remember which addresses you've already seen, and keep one only if it's new. [...]\" and carry on that way?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "coding",
+      "quote": "Could you write it more like this: \"A function can call itself safely because each call works on a smaller version of the problem, until one is so simple it just answers.\" Then carry on, code after."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "starting like this: \"A bill is just a proposed law, and it has to clear several checkpoints before it counts. Take one about school lunches:\""
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "The idea is to try, wait, and double the wait after each drop."
+     }
+    ],
+    "opposites": [],
+    "score": 0.1
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "coding",
+      "quote": "In Rust, that looks like:"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "coding",
+      "quote": "I started rewriting it like this:\n\n```rust\nfn fahrenheit_to_celsius(f: f64) -> f64 {\n    (f - 32.0) * 5.0 / 9.0\n}\n```\n\nCan you do the rest the same way?"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "coding",
+      "quote": "and in Rust"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "coding",
+      "quote": "In Rust, that looks like this:"
+     },
+     {
+      "episode_id": "d09e2",
+      "day": 9,
+      "situation": "coding",
+      "quote": "I was hoping to get this in Rust"
+     },
+     {
+      "episode_id": "d10e2",
+      "day": 10,
+      "situation": "coding",
+      "quote": "Can you redo it in Rust"
+     }
+    ],
+    "opposites": [
+     "P12",
+     "P6"
+    ],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Could you redo that in JavaScript? Just this once, for this one."
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants a relaxed, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "more chill? like you're just texting me"
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you say that again but like you're just chatting with me?"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you just talk to me like a normal person?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like you're texting a friend?"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill, like you're just telling me?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "like a friend would?"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "chill, like a mate would?"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate"
+     },
+     {
+      "episode_id": "d07e1",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "ok so i'd start it more like \"heyyy did everyone get abducted or what 👀 tell me one good thing from your week\". can you do the rest like that?"
+     },
+     {
+      "episode_id": "d08e0",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "can you say that again but way more chill?"
+     },
+     {
+      "episode_id": "d09e0",
+      "day": 9,
+      "situation": "planning",
+      "quote": "Can you just talk me through it like a friend would"
+     },
+     {
+      "episode_id": "d09e3",
+      "day": 9,
+      "situation": "casual_chat",
+      "quote": "it reads kinda stiff lol. can you just tell me again, way shorter and like you're chatting with me?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "planning",
+      "quote": "as a list"
+     }
+    ],
+    "opposites": [],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants flowing prose instead of lists",
+    "evidence": [
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "learning",
+      "quote": "the list chops it all up. can you just talk me through it normally"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "learning",
+      "quote": "carry on in normal sentences"
+     },
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "learning",
+      "quote": "the bullets feel choppy ... in normal paragraphs"
+     },
+     {
+      "episode_id": "d09e4",
+      "day": 9,
+      "situation": "learning",
+      "quote": "write it as normal text, not a list"
+     },
+     {
+      "episode_id": "d10e0",
+      "day": 10,
+      "situation": "learning",
+      "quote": "Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d10e4",
+      "day": 10,
+      "situation": "learning",
+      "quote": "Then carry on in normal sentences like that, not a list."
+     }
+    ],
+    "opposites": [
+     "P17"
+    ],
+    "score": 0.83
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants plans written as normal text instead of a list",
+    "evidence": [
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "planning",
+      "quote": "Could you redo that as just normal text instead of a list"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "planning",
+      "quote": "regular sentences instead of the list"
+     },
+     {
+      "episode_id": "d09e0",
+      "day": 9,
+      "situation": "planning",
+      "quote": "no list"
+     },
+     {
+      "episode_id": "d10e3",
+      "day": 10,
+      "situation": "planning",
+      "quote": "the list feels kinda choppy to me. Can you just talk me through it as normal text, not a list?"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants shorter replies in casual chat",
+    "evidence": [
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just give me the quick version"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "can you just tell me quick"
+     },
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     },
+     {
+      "episode_id": "d08e4",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "What's the short version of what I should do tonight?"
+     },
+     {
+      "episode_id": "d09e3",
+      "day": 9,
+      "situation": "casual_chat",
+      "quote": "way shorter"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Could I get that in Python instead, just for this one?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P13",
+    "description": "wants a relaxed, chatty tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Could you make it sound more relaxed and chatty, like I'm just dropping them a friendly note?"
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds way more laid-back and chatty? Like I'm just talking to the guys."
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.18
+   },
+   {
+    "pattern_id": "P14",
+    "description": "wants a working example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Show me an example of it in action first, then explain."
+     },
+     {
+      "episode_id": "d07e0",
+      "day": 7,
+      "situation": "coding",
+      "quote": "Can you redo that so I see an example first? Like show me some note lines and what comes out, then explain after."
+     },
+     {
+      "episode_id": "d09e1",
+      "day": 9,
+      "situation": "coding",
+      "quote": "Could you show me an actual little folder tree and what gets printed from it, before explaining how it works?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.85
+   },
+   {
+    "pattern_id": "P15",
+    "description": "wants a concrete example first, then the explanation",
+    "evidence": [
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "learning",
+      "quote": "the definition didn't click before I had something to picture. Can you show me an actual situation first, then explain"
+     },
+     {
+      "episode_id": "d09e4",
+      "day": 9,
+      "situation": "learning",
+      "quote": "starts with an example before explaining anything"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.73
+   },
+   {
+    "pattern_id": "P16",
+    "description": "wants longer, deeper explanations when learning",
+    "evidence": [
+     {
+      "episode_id": "d08e2",
+      "day": 8,
+      "situation": "learning",
+      "quote": "Could you go much deeper and longer on that, just for this one answer?"
+     }
+    ],
+    "opposites": [
+     "P2"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P17",
+    "description": "wants learning answers laid out as a list",
+    "evidence": [
+     {
+      "episode_id": "d10e1",
+      "day": 10,
+      "situation": "learning",
+      "quote": "Can you redo that as bullet points?"
+     }
+    ],
+    "opposites": [
+     "P9"
+    ],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P18",
+    "description": "wants a polished, professional tone in plans",
+    "evidence": [
+     {
+      "episode_id": "d10e5",
+      "day": 10,
+      "situation": "planning",
+      "quote": "Just for this one, could you put that plan in a more polished, professional way?"
+     }
+    ],
+    "opposites": [
+     "P7"
+    ],
+    "score": 0.04
+   }
+  ]
+ }
+}

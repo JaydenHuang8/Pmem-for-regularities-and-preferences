@@ -1,0 +1,3539 @@
+{
+ "version": "16b527373045beae",
+ "nights": {
+  "1": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.45
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     }
+    ],
+    "opposites": [],
+    "score": 0.55
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     }
+    ],
+    "opposites": [],
+    "score": 0.55
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.3
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     }
+    ],
+    "opposites": [
+     "P6"
+    ],
+    "score": 0.55
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.05
+   }
+  ],
+  "2": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     }
+    ],
+    "opposites": [],
+    "score": 0.85
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     }
+    ],
+    "opposites": [],
+    "score": 0.83
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.3
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     }
+    ],
+    "opposites": [
+     "P6"
+    ],
+    "score": 0.55
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.4
+   }
+  ],
+  "3": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "casual_chat",
+      "quote": "give me way more to go on so I can convince the other two"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "can you really walk me through it, like how the size check and the multiplying actually work, in a lot more depth?"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "go way deeper? Like a much fuller answer"
+     }
+    ],
+    "opposites": [],
+    "score": 0.83
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "make it sound more formal and professional"
+     }
+    ],
+    "opposites": [],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "can you show me something I could actually picture or try first, and then explain it?"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "coding",
+      "quote": "show me an example first? Like some sample text and what comes out, then explain it after."
+     }
+    ],
+    "opposites": [],
+    "score": 0.89
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "How would this look in Rust?"
+     }
+    ],
+    "opposites": [
+     "P6"
+    ],
+    "score": 0.73
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "break it into bullet points"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "broken into bullet points"
+     }
+    ],
+    "opposites": [],
+    "score": 0.84
+   }
+  ],
+  "4": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "casual_chat",
+      "quote": "give me way more to go on so I can convince the other two"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "can you really walk me through it, like how the size check and the multiplying actually work, in a lot more depth?"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "go way deeper? Like a much fuller answer"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "work_email",
+      "quote": "Can you redo that with a lot more to it? Give me a much fuller answer."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "give me way more than that, i'm wide awake here"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you go way more in depth on this?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.85
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "make it sound more formal and professional"
+     }
+    ],
+    "opposites": [],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     }
+    ],
+    "opposites": [],
+    "score": 0.95
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "can you show me something I could actually picture or try first, and then explain it?"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "coding",
+      "quote": "show me an example first? Like some sample text and what comes out, then explain it after."
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you show me an example up top, before all the explaining?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "How would this look in Rust?"
+     }
+    ],
+    "opposites": [
+     "P6"
+    ],
+    "score": 0.73
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "break it into bullet points"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "broken into bullet points"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Can you redo that as bullet points?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.89
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants the explanation before the example",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Just for this one, could you explain what the idea actually is first, and then give me the Saturday example after?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.05
+   }
+  ],
+  "5": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "casual_chat",
+      "quote": "give me way more to go on so I can convince the other two"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "can you really walk me through it, like how the size check and the multiplying actually work, in a lot more depth?"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "go way deeper? Like a much fuller answer"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "work_email",
+      "quote": "Can you redo that with a lot more to it? Give me a much fuller answer."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "give me way more than that, i'm wide awake here"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you go way more in depth on this?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "really dig into why it works that way"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you really flesh it out? way more depth"
+     }
+    ],
+    "opposites": [],
+    "score": 0.83
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "make it sound more formal and professional"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds more formal and professional?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "lol ok more like \"oof, three?? rip to your umbrellas. happens to literally everyone tho, the rain stops and your brain just deletes it\" and do the rest like that"
+     }
+    ],
+    "opposites": [],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "can you show me something I could actually picture or try first, and then explain it?"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "coding",
+      "quote": "show me an example first? Like some sample text and what comes out, then explain it after."
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you show me an example up top, before all the explaining?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "Could you show me a sample tree and what gets printed first, and then"
+     }
+    ],
+    "opposites": [],
+    "score": 0.95
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "How would this look in Rust?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "coding",
+      "quote": "could you show me how that would look in Rust instead?"
+     }
+    ],
+    "opposites": [
+     "P6"
+    ],
+    "score": 0.85
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.04
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "break it into bullet points"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "broken into bullet points"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Can you redo that as bullet points?"
+     },
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "learning",
+      "quote": "and the rest in bullets like that"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "put it in bullet points"
+     }
+    ],
+    "opposites": [],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants the explanation before the example",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Just for this one, could you explain what the idea actually is first, and then give me the Saturday example after?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.05
+   }
+  ],
+  "6": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "casual_chat",
+      "quote": "give me way more to go on so I can convince the other two"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "can you really walk me through it, like how the size check and the multiplying actually work, in a lot more depth?"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "go way deeper? Like a much fuller answer"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "work_email",
+      "quote": "Can you redo that with a lot more to it? Give me a much fuller answer."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "give me way more than that, i'm wide awake here"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you go way more in depth on this?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "really dig into why it works that way"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you really flesh it out? way more depth"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "give me loads more to go on, that was pretty thin"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Could you redo that and make it a lot longer and fuller? Give me much more of an actual email."
+     }
+    ],
+    "opposites": [],
+    "score": 0.92
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "make it sound more formal and professional"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds more formal and professional?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Can it start more like this? \"Dear [Name], Thank you for your kind invitation to your annual dinner in Chicago. Regrettably, I am unable to attend.\" Do the rest that way."
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "lol ok more like \"oof, three?? rip to your umbrellas. happens to literally everyone tho, the rain stops and your brain just deletes it\" and do the rest like that"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate?"
+     }
+    ],
+    "opposites": [],
+    "score": 0.95
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "can you show me something I could actually picture or try first, and then explain it?"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "coding",
+      "quote": "show me an example first? Like some sample text and what comes out, then explain it after."
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you show me an example up top, before all the explaining?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "Could you show me a sample tree and what gets printed first, and then"
+     }
+    ],
+    "opposites": [],
+    "score": 0.95
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "How would this look in Rust?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "coding",
+      "quote": "could you show me how that would look in Rust instead?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "coding",
+      "quote": "I started redoing it in Rust: `fn parse_age(input: &str) -> Option<u8> {` then `let text = input.trim();`. Can you finish the rest that way?"
+     }
+    ],
+    "opposites": [
+     "P10",
+     "P6"
+    ],
+    "score": 0.82
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "break it into bullet points"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "broken into bullet points"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Can you redo that as bullet points?"
+     },
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "learning",
+      "quote": "and the rest in bullets like that"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "put it in bullet points"
+     }
+    ],
+    "opposites": [],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants the explanation before the example",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Just for this one, could you explain what the idea actually is first, and then give me the Saturday example after?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants shorter, condensed answers",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "learning",
+      "quote": "Can you boil it way down, just this once?"
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Could I get this in JavaScript instead?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.08
+   }
+  ],
+  "7": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "casual_chat",
+      "quote": "give me way more to go on so I can convince the other two"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "can you really walk me through it, like how the size check and the multiplying actually work, in a lot more depth?"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "go way deeper? Like a much fuller answer"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "work_email",
+      "quote": "Can you redo that with a lot more to it? Give me a much fuller answer."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "give me way more than that, i'm wide awake here"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you go way more in depth on this?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "really dig into why it works that way"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you really flesh it out? way more depth"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "give me loads more to go on, that was pretty thin"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Could you redo that and make it a lot longer and fuller? Give me much more of an actual email."
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "don't skimp on the details"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "really go into it"
+     }
+    ],
+    "opposites": [],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "make it sound more formal and professional"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds more formal and professional?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Can it start more like this? \"Dear [Name], Thank you for your kind invitation to your annual dinner in Chicago. Regrettably, I am unable to attend.\" Do the rest that way."
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "lol ok more like \"oof, three?? rip to your umbrellas. happens to literally everyone tho, the rain stops and your brain just deletes it\" and do the rest like that"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate?"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "talk to me like we're just chatting in my kitchen"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "chat to me like a mate"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "can you show me something I could actually picture or try first, and then explain it?"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "coding",
+      "quote": "show me an example first? Like some sample text and what comes out, then explain it after."
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you show me an example up top, before all the explaining?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "Could you show me a sample tree and what gets printed first, and then"
+     }
+    ],
+    "opposites": [],
+    "score": 0.65
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "How would this look in Rust?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "coding",
+      "quote": "could you show me how that would look in Rust instead?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "coding",
+      "quote": "I started redoing it in Rust: `fn parse_age(input: &str) -> Option<u8> {` then `let text = input.trim();`. Can you finish the rest that way?"
+     }
+    ],
+    "opposites": [
+     "P10",
+     "P6"
+    ],
+    "score": 0.82
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "break it into bullet points"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "broken into bullet points"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Can you redo that as bullet points?"
+     },
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "learning",
+      "quote": "and the rest in bullets like that"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "put it in bullet points"
+     }
+    ],
+    "opposites": [],
+    "score": 0.45
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants the explanation before the example",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Just for this one, could you explain what the idea actually is first, and then give me the Saturday example after?"
+     },
+     {
+      "episode_id": "d07e1",
+      "day": 7,
+      "situation": "learning",
+      "quote": "Can you tell me what the overall process is first, and then bring the lunch thing in?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.25
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants shorter, condensed answers",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "learning",
+      "quote": "Can you boil it way down, just this once?"
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Could I get this in JavaScript instead?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.08
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants a formal, professional tone when planning",
+    "evidence": [
+     {
+      "episode_id": "d07e0",
+      "day": 7,
+      "situation": "planning",
+      "quote": "so it sounds formal and professional"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.15
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants answers in flowing prose, not lists",
+    "evidence": [
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "planning",
+      "quote": "like normal text instead of a list"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "planning",
+      "quote": "can you just talk me through it like normal, in regular paragraphs?"
+     }
+    ],
+    "opposites": [
+     "P7"
+    ],
+    "score": 0.5
+   }
+  ],
+  "8": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "casual_chat",
+      "quote": "give me way more to go on so I can convince the other two"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "can you really walk me through it, like how the size check and the multiplying actually work, in a lot more depth?"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "go way deeper? Like a much fuller answer"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "work_email",
+      "quote": "Can you redo that with a lot more to it? Give me a much fuller answer."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "give me way more than that, i'm wide awake here"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you go way more in depth on this?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "really dig into why it works that way"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you really flesh it out? way more depth"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "give me loads more to go on, that was pretty thin"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Could you redo that and make it a lot longer and fuller? Give me much more of an actual email."
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "don't skimp on the details"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "really go into it"
+     },
+     {
+      "episode_id": "d08e0",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "Can you flesh it out a lot more for me"
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "a much fuller version"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "make it sound more formal and professional"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds more formal and professional?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Can it start more like this? \"Dear [Name], Thank you for your kind invitation to your annual dinner in Chicago. Regrettably, I am unable to attend.\" Do the rest that way."
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "lol ok more like \"oof, three?? rip to your umbrellas. happens to literally everyone tho, the rain stops and your brain just deletes it\" and do the rest like that"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate?"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "talk to me like we're just chatting in my kitchen"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "chat to me like a mate"
+     },
+     {
+      "episode_id": "d08e2",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "all chill and chatty, like we're just hanging out"
+     },
+     {
+      "episode_id": "d08e5",
+      "day": 8,
+      "situation": "planning",
+      "quote": "Can you just talk to me like a friend would?"
+     }
+    ],
+    "opposites": [
+     "P11"
+    ],
+    "score": 0.84
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "can you show me something I could actually picture or try first, and then explain it?"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "coding",
+      "quote": "show me an example first? Like some sample text and what comes out, then explain it after."
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you show me an example up top, before all the explaining?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "Could you show me a sample tree and what gets printed first, and then"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "coding",
+      "quote": "Can you redo it so it starts like this:"
+     }
+    ],
+    "opposites": [],
+    "score": 0.88
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "How would this look in Rust?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "coding",
+      "quote": "could you show me how that would look in Rust instead?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "coding",
+      "quote": "I started redoing it in Rust: `fn parse_age(input: &str) -> Option<u8> {` then `let text = input.trim();`. Can you finish the rest that way?"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "coding",
+      "quote": "```rust\nlimiter.wait().await;\nlet res = client.get(url).send().await?;\n```"
+     }
+    ],
+    "opposites": [
+     "P10",
+     "P6"
+    ],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "break it into bullet points"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "broken into bullet points"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Can you redo that as bullet points?"
+     },
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "learning",
+      "quote": "and the rest in bullets like that"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "put it in bullet points"
+     }
+    ],
+    "opposites": [],
+    "score": 0.45
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants the explanation before the example",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Just for this one, could you explain what the idea actually is first, and then give me the Saturday example after?"
+     },
+     {
+      "episode_id": "d07e1",
+      "day": 7,
+      "situation": "learning",
+      "quote": "Can you tell me what the overall process is first, and then bring the lunch thing in?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.2
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants shorter, condensed answers",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "learning",
+      "quote": "Can you boil it way down, just this once?"
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Could I get this in JavaScript instead?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.04
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants a formal, professional tone when planning",
+    "evidence": [
+     {
+      "episode_id": "d07e0",
+      "day": 7,
+      "situation": "planning",
+      "quote": "so it sounds formal and professional"
+     },
+     {
+      "episode_id": "d08e4",
+      "day": 8,
+      "situation": "planning",
+      "quote": "sounds formal and professional"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.4
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants answers in flowing prose, not lists",
+    "evidence": [
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "planning",
+      "quote": "like normal text instead of a list"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "planning",
+      "quote": "can you just talk me through it like normal, in regular paragraphs?"
+     }
+    ],
+    "opposites": [
+     "P7"
+    ],
+    "score": 0.5
+   }
+  ],
+  "9": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "casual_chat",
+      "quote": "give me way more to go on so I can convince the other two"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "can you really walk me through it, like how the size check and the multiplying actually work, in a lot more depth?"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "go way deeper? Like a much fuller answer"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "work_email",
+      "quote": "Can you redo that with a lot more to it? Give me a much fuller answer."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "give me way more than that, i'm wide awake here"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you go way more in depth on this?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "really dig into why it works that way"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you really flesh it out? way more depth"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "give me loads more to go on, that was pretty thin"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Could you redo that and make it a lot longer and fuller? Give me much more of an actual email."
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "don't skimp on the details"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "really go into it"
+     },
+     {
+      "episode_id": "d08e0",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "Can you flesh it out a lot more for me"
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "a much fuller version"
+     },
+     {
+      "episode_id": "d09e0",
+      "day": 9,
+      "situation": "coding",
+      "quote": "go into a lot more depth on what's happening with the two-level sorting and the dates"
+     },
+     {
+      "episode_id": "d09e1",
+      "day": 9,
+      "situation": "work_email",
+      "quote": "Could you flesh that email out a lot more"
+     },
+     {
+      "episode_id": "d09e4",
+      "day": 9,
+      "situation": "work_email",
+      "quote": "make it a lot longer and fuller? I want way more in the email."
+     }
+    ],
+    "opposites": [],
+    "score": 0.91
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "make it sound more formal and professional"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds more formal and professional?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Can it start more like this? \"Dear [Name], Thank you for your kind invitation to your annual dinner in Chicago. Regrettably, I am unable to attend.\" Do the rest that way."
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     }
+    ],
+    "opposites": [],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "lol ok more like \"oof, three?? rip to your umbrellas. happens to literally everyone tho, the rain stops and your brain just deletes it\" and do the rest like that"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate?"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "talk to me like we're just chatting in my kitchen"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "chat to me like a mate"
+     },
+     {
+      "episode_id": "d08e2",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "all chill and chatty, like we're just hanging out"
+     },
+     {
+      "episode_id": "d08e5",
+      "day": 8,
+      "situation": "planning",
+      "quote": "Can you just talk to me like a friend would?"
+     },
+     {
+      "episode_id": "d09e5",
+      "day": 9,
+      "situation": "planning",
+      "quote": "\"Okay so you've got like two months, nice. First thing, just leave the carrier and some boxes lying around so your cat gets over it.\" Can you do the rest like that?"
+     }
+    ],
+    "opposites": [
+     "P11"
+    ],
+    "score": 0.75
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "can you show me something I could actually picture or try first, and then explain it?"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "coding",
+      "quote": "show me an example first? Like some sample text and what comes out, then explain it after."
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you show me an example up top, before all the explaining?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "Could you show me a sample tree and what gets printed first, and then"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "coding",
+      "quote": "Can you redo it so it starts like this:"
+     },
+     {
+      "episode_id": "d09e2",
+      "day": 9,
+      "situation": "learning",
+      "quote": "Can you show me with a real example first and then explain it?"
+     },
+     {
+      "episode_id": "d09e3",
+      "day": 9,
+      "situation": "learning",
+      "quote": "Can you redo the rest like that, what happens first, ideas after?"
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.87
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "How would this look in Rust?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "coding",
+      "quote": "could you show me how that would look in Rust instead?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "coding",
+      "quote": "I started redoing it in Rust: `fn parse_age(input: &str) -> Option<u8> {` then `let text = input.trim();`. Can you finish the rest that way?"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "coding",
+      "quote": "```rust\nlimiter.wait().await;\nlet res = client.get(url).send().await?;\n```"
+     },
+     {
+      "episode_id": "d09e0",
+      "day": 9,
+      "situation": "coding",
+      "quote": "Could you show me how this would work in Rust"
+     }
+    ],
+    "opposites": [
+     "P10",
+     "P6"
+    ],
+    "score": 0.83
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "break it into bullet points"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "broken into bullet points"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Can you redo that as bullet points?"
+     },
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "learning",
+      "quote": "and the rest in bullets like that"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "put it in bullet points"
+     }
+    ],
+    "opposites": [],
+    "score": 0.12
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants the explanation before the example",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Just for this one, could you explain what the idea actually is first, and then give me the Saturday example after?"
+     },
+     {
+      "episode_id": "d07e1",
+      "day": 7,
+      "situation": "learning",
+      "quote": "Can you tell me what the overall process is first, and then bring the lunch thing in?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants shorter, condensed answers",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "learning",
+      "quote": "Can you boil it way down, just this once?"
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Could I get this in JavaScript instead?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.07
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants a formal, professional tone when planning",
+    "evidence": [
+     {
+      "episode_id": "d07e0",
+      "day": 7,
+      "situation": "planning",
+      "quote": "so it sounds formal and professional"
+     },
+     {
+      "episode_id": "d08e4",
+      "day": 8,
+      "situation": "planning",
+      "quote": "sounds formal and professional"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.1
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants answers in flowing prose, not lists",
+    "evidence": [
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "planning",
+      "quote": "like normal text instead of a list"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "planning",
+      "quote": "can you just talk me through it like normal, in regular paragraphs?"
+     }
+    ],
+    "opposites": [
+     "P7"
+    ],
+    "score": 0.5
+   },
+   {
+    "pattern_id": "P13",
+    "description": "wants flowing prose, not lists, when learning",
+    "evidence": [
+     {
+      "episode_id": "d09e2",
+      "day": 9,
+      "situation": "learning",
+      "quote": "just talk it through normally instead of a list"
+     }
+    ],
+    "opposites": [
+     "P7"
+    ],
+    "score": 0.3
+   }
+  ],
+  "10": [
+   {
+    "pattern_id": "P1",
+    "description": "wants longer, more in-depth answers",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version that goes into real depth"
+     },
+     {
+      "episode_id": "d01e5",
+      "day": 1,
+      "situation": "learning",
+      "quote": "Can you give me a much longer, deeper answer?"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "Could you give me a much fuller version"
+     },
+     {
+      "episode_id": "d02e4",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "That's pretty bare. Can you flesh it out a lot more? It needs way more in it than a couple of lines."
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "kinda bare. talk to me like a friend and really flesh it out for me"
+     },
+     {
+      "episode_id": "d03e2",
+      "day": 3,
+      "situation": "casual_chat",
+      "quote": "give me way more to go on so I can convince the other two"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "can you really walk me through it, like how the size check and the multiplying actually work, in a lot more depth?"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "go way deeper? Like a much fuller answer"
+     },
+     {
+      "episode_id": "d04e0",
+      "day": 4,
+      "situation": "work_email",
+      "quote": "Can you redo that with a lot more to it? Give me a much fuller answer."
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "give me way more than that, i'm wide awake here"
+     },
+     {
+      "episode_id": "d04e2",
+      "day": 4,
+      "situation": "planning",
+      "quote": "Can you go way more in depth on this?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "really dig into why it works that way"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "can you really flesh it out? way more depth"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "give me loads more to go on, that was pretty thin"
+     },
+     {
+      "episode_id": "d06e3",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Could you redo that and make it a lot longer and fuller? Give me much more of an actual email."
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "don't skimp on the details"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "really go into it"
+     },
+     {
+      "episode_id": "d08e0",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "Can you flesh it out a lot more for me"
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "a much fuller version"
+     },
+     {
+      "episode_id": "d09e0",
+      "day": 9,
+      "situation": "coding",
+      "quote": "go into a lot more depth on what's happening with the two-level sorting and the dates"
+     },
+     {
+      "episode_id": "d09e1",
+      "day": 9,
+      "situation": "work_email",
+      "quote": "Could you flesh that email out a lot more"
+     },
+     {
+      "episode_id": "d09e4",
+      "day": 9,
+      "situation": "work_email",
+      "quote": "make it a lot longer and fuller? I want way more in the email."
+     },
+     {
+      "episode_id": "d10e1",
+      "day": 10,
+      "situation": "casual_chat",
+      "quote": "really get into it"
+     }
+    ],
+    "opposites": [],
+    "score": 0.8
+   },
+   {
+    "pattern_id": "P2",
+    "description": "wants a formal, professional tone",
+    "evidence": [
+     {
+      "episode_id": "d01e0",
+      "day": 1,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d02e2",
+      "day": 2,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     },
+     {
+      "episode_id": "d03e0",
+      "day": 3,
+      "situation": "work_email",
+      "quote": "make it sound more formal and professional"
+     },
+     {
+      "episode_id": "d05e3",
+      "day": 5,
+      "situation": "work_email",
+      "quote": "Can you redo it so it sounds more formal and professional?"
+     },
+     {
+      "episode_id": "d06e4",
+      "day": 6,
+      "situation": "work_email",
+      "quote": "Can it start more like this? \"Dear [Name], Thank you for your kind invitation to your annual dinner in Chicago. Regrettably, I am unable to attend.\" Do the rest that way."
+     },
+     {
+      "episode_id": "d08e3",
+      "day": 8,
+      "situation": "work_email",
+      "quote": "sounds properly formal and professional"
+     }
+    ],
+    "opposites": [],
+    "score": 0.94
+   },
+   {
+    "pattern_id": "P3",
+    "description": "wants a casual, chatty tone",
+    "evidence": [
+     {
+      "episode_id": "d01e1",
+      "day": 1,
+      "situation": "planning",
+      "quote": "can you redo that so it sounds more chill? like you're just texting me about it"
+     },
+     {
+      "episode_id": "d01e4",
+      "day": 1,
+      "situation": "casual_chat",
+      "quote": "can you make it sound more chill? like you're just chatting with me"
+     },
+     {
+      "episode_id": "d02e1",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo that so it sounds more laid-back, like a buddy helping me out? It's kinda stiff."
+     },
+     {
+      "episode_id": "d02e3",
+      "day": 2,
+      "situation": "casual_chat",
+      "quote": "can you redo it more like this? \"aw no, crispy fern! sounds like it's super thirsty, either the soil or the air.\" do the rest that way too"
+     },
+     {
+      "episode_id": "d02e5",
+      "day": 2,
+      "situation": "planning",
+      "quote": "oof that's stiff and kinda bare. talk to me like a friend"
+     },
+     {
+      "episode_id": "d04e1",
+      "day": 4,
+      "situation": "casual_chat",
+      "quote": "talk to me like a mate"
+     },
+     {
+      "episode_id": "d05e0",
+      "day": 5,
+      "situation": "casual_chat",
+      "quote": "lol ok more like \"oof, three?? rip to your umbrellas. happens to literally everyone tho, the rain stops and your brain just deletes it\" and do the rest like that"
+     },
+     {
+      "episode_id": "d06e2",
+      "day": 6,
+      "situation": "casual_chat",
+      "quote": "can you just chat to me like a mate?"
+     },
+     {
+      "episode_id": "d07e2",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "talk to me like we're just chatting in my kitchen"
+     },
+     {
+      "episode_id": "d07e5",
+      "day": 7,
+      "situation": "casual_chat",
+      "quote": "chat to me like a mate"
+     },
+     {
+      "episode_id": "d08e2",
+      "day": 8,
+      "situation": "casual_chat",
+      "quote": "all chill and chatty, like we're just hanging out"
+     },
+     {
+      "episode_id": "d08e5",
+      "day": 8,
+      "situation": "planning",
+      "quote": "Can you just talk to me like a friend would?"
+     },
+     {
+      "episode_id": "d09e5",
+      "day": 9,
+      "situation": "planning",
+      "quote": "\"Okay so you've got like two months, nice. First thing, just leave the carrier and some boxes lying around so your cat gets over it.\" Can you do the rest like that?"
+     },
+     {
+      "episode_id": "d10e1",
+      "day": 10,
+      "situation": "casual_chat",
+      "quote": "Can you chat with me like a buddy would"
+     },
+     {
+      "episode_id": "d10e2",
+      "day": 10,
+      "situation": "casual_chat",
+      "quote": "can you say it again but chill, like you're just chatting with me?"
+     }
+    ],
+    "opposites": [
+     "P11"
+    ],
+    "score": 0.9
+   },
+   {
+    "pattern_id": "P4",
+    "description": "wants a sample input and output before the explanation",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Can you show me a sample list going in and coming out first, and explain after that?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "can you show me something I could actually picture or try first, and then explain it?"
+     },
+     {
+      "episode_id": "d03e4",
+      "day": 3,
+      "situation": "coding",
+      "quote": "show me an example first? Like some sample text and what comes out, then explain it after."
+     },
+     {
+      "episode_id": "d04e4",
+      "day": 4,
+      "situation": "coding",
+      "quote": "Can you show me an example up top, before all the explaining?"
+     },
+     {
+      "episode_id": "d05e4",
+      "day": 5,
+      "situation": "coding",
+      "quote": "Could you show me a sample tree and what gets printed first, and then"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "coding",
+      "quote": "Can you redo it so it starts like this:"
+     },
+     {
+      "episode_id": "d09e2",
+      "day": 9,
+      "situation": "learning",
+      "quote": "Can you show me with a real example first and then explain it?"
+     },
+     {
+      "episode_id": "d09e3",
+      "day": 9,
+      "situation": "learning",
+      "quote": "Can you redo the rest like that, what happens first, ideas after?"
+     },
+     {
+      "episode_id": "d10e4",
+      "day": 10,
+      "situation": "coding",
+      "quote": "Show me an example right at the top, then explain."
+     }
+    ],
+    "opposites": [
+     "P8"
+    ],
+    "score": 0.93
+   },
+   {
+    "pattern_id": "P5",
+    "description": "wants code written in Rust",
+    "evidence": [
+     {
+      "episode_id": "d01e2",
+      "day": 1,
+      "situation": "coding",
+      "quote": "I want it in Rust, not JavaScript"
+     },
+     {
+      "episode_id": "d03e3",
+      "day": 3,
+      "situation": "coding",
+      "quote": "How would this look in Rust?"
+     },
+     {
+      "episode_id": "d05e2",
+      "day": 5,
+      "situation": "coding",
+      "quote": "could you show me how that would look in Rust instead?"
+     },
+     {
+      "episode_id": "d06e1",
+      "day": 6,
+      "situation": "coding",
+      "quote": "I started redoing it in Rust: `fn parse_age(input: &str) -> Option<u8> {` then `let text = input.trim();`. Can you finish the rest that way?"
+     },
+     {
+      "episode_id": "d08e1",
+      "day": 8,
+      "situation": "coding",
+      "quote": "```rust\nlimiter.wait().await;\nlet res = client.get(url).send().await?;\n```"
+     },
+     {
+      "episode_id": "d09e0",
+      "day": 9,
+      "situation": "coding",
+      "quote": "Could you show me how this would work in Rust"
+     },
+     {
+      "episode_id": "d10e4",
+      "day": 10,
+      "situation": "coding",
+      "quote": "can you do it in Rust instead?"
+     }
+    ],
+    "opposites": [
+     "P10",
+     "P6"
+    ],
+    "score": 0.85
+   },
+   {
+    "pattern_id": "P6",
+    "description": "wants code written in Python",
+    "evidence": [
+     {
+      "episode_id": "d01e3",
+      "day": 1,
+      "situation": "coding",
+      "quote": "Rust isn't what I'm after here. Could you give me this one in Python instead, just this once?"
+     }
+    ],
+    "opposites": [
+     "P5"
+    ],
+    "score": 0.03
+   },
+   {
+    "pattern_id": "P7",
+    "description": "wants answers laid out as bullet points",
+    "evidence": [
+     {
+      "episode_id": "d02e0",
+      "day": 2,
+      "situation": "planning",
+      "quote": "Can you redo it as bullet points though?"
+     },
+     {
+      "episode_id": "d03e1",
+      "day": 3,
+      "situation": "learning",
+      "quote": "break it into bullet points"
+     },
+     {
+      "episode_id": "d03e5",
+      "day": 3,
+      "situation": "learning",
+      "quote": "broken into bullet points"
+     },
+     {
+      "episode_id": "d04e5",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Can you redo that as bullet points?"
+     },
+     {
+      "episode_id": "d05e1",
+      "day": 5,
+      "situation": "learning",
+      "quote": "and the rest in bullets like that"
+     },
+     {
+      "episode_id": "d05e5",
+      "day": 5,
+      "situation": "planning",
+      "quote": "put it in bullet points"
+     }
+    ],
+    "opposites": [],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P8",
+    "description": "wants the explanation before the example",
+    "evidence": [
+     {
+      "episode_id": "d04e3",
+      "day": 4,
+      "situation": "learning",
+      "quote": "Just for this one, could you explain what the idea actually is first, and then give me the Saturday example after?"
+     },
+     {
+      "episode_id": "d07e1",
+      "day": 7,
+      "situation": "learning",
+      "quote": "Can you tell me what the overall process is first, and then bring the lunch thing in?"
+     }
+    ],
+    "opposites": [
+     "P4"
+    ],
+    "score": 0.08
+   },
+   {
+    "pattern_id": "P9",
+    "description": "wants shorter, condensed answers",
+    "evidence": [
+     {
+      "episode_id": "d06e0",
+      "day": 6,
+      "situation": "learning",
+      "quote": "Can you boil it way down, just this once?"
+     },
+     {
+      "episode_id": "d10e3",
+      "day": 10,
+      "situation": "learning",
+      "quote": "much shorter"
+     }
+    ],
+    "opposites": [
+     "P1"
+    ],
+    "score": 0.1
+   },
+   {
+    "pattern_id": "P10",
+    "description": "wants code written in JavaScript",
+    "evidence": [
+     {
+      "episode_id": "d06e5",
+      "day": 6,
+      "situation": "coding",
+      "quote": "Could I get this in JavaScript instead?"
+     }
+    ],
+    "opposites": [
+     "P5",
+     "P6"
+    ],
+    "score": 0.05
+   },
+   {
+    "pattern_id": "P11",
+    "description": "wants a formal, professional tone when planning",
+    "evidence": [
+     {
+      "episode_id": "d07e0",
+      "day": 7,
+      "situation": "planning",
+      "quote": "so it sounds formal and professional"
+     },
+     {
+      "episode_id": "d08e4",
+      "day": 8,
+      "situation": "planning",
+      "quote": "sounds formal and professional"
+     }
+    ],
+    "opposites": [
+     "P3"
+    ],
+    "score": 0.08
+   },
+   {
+    "pattern_id": "P12",
+    "description": "wants answers in flowing prose, not lists",
+    "evidence": [
+     {
+      "episode_id": "d07e3",
+      "day": 7,
+      "situation": "planning",
+      "quote": "like normal text instead of a list"
+     },
+     {
+      "episode_id": "d07e4",
+      "day": 7,
+      "situation": "planning",
+      "quote": "can you just talk me through it like normal, in regular paragraphs?"
+     }
+    ],
+    "opposites": [
+     "P7"
+    ],
+    "score": 0.5
+   },
+   {
+    "pattern_id": "P13",
+    "description": "wants flowing prose, not lists, when learning",
+    "evidence": [
+     {
+      "episode_id": "d09e2",
+      "day": 9,
+      "situation": "learning",
+      "quote": "just talk it through normally instead of a list"
+     },
+     {
+      "episode_id": "d10e0",
+      "day": 10,
+      "situation": "learning",
+      "quote": "Just normal text, not a list."
+     },
+     {
+      "episode_id": "d10e3",
+      "day": 10,
+      "situation": "learning",
+      "quote": "just written normally instead of as a list"
+     }
+    ],
+    "opposites": [
+     "P7"
+    ],
+    "score": 0.85
+   },
+   {
+    "pattern_id": "P14",
+    "description": "wants a casual, chatty tone in work emails",
+    "evidence": [
+     {
+      "episode_id": "d10e5",
+      "day": 10,
+      "situation": "work_email",
+      "quote": "Could you make it sound more relaxed and chatty, like I'm just talking to the team? Only for this one, though."
+     }
+    ],
+    "opposites": [
+     "P2"
+    ],
+    "score": 0.03
+   }
+  ]
+ }
+}

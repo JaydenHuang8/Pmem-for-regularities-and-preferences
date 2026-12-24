@@ -100,7 +100,7 @@ def test_tables(result):
 
 def test_quick_and_full_scale():
     quick, full = user_config("dev0"), user_config("dev0", scale="full")
-    assert (quick.checkpoints, quick.train_steps, TEST_USERS["quick"]) == ((4, 7, 10), 100, ("test1", "test2", "test3"))
+    assert (quick.checkpoints, quick.train_steps, TEST_USERS["quick"]) == ((4, 7, 10), 30, ("test1", "test2", "test3"))
     assert (full.checkpoints, full.train_steps, len(TEST_USERS["full"])) == ((2, 4, 6, 8, 10), 150, 4)
     assert set(full.conditions) - set(quick.conditions) == {"ours_rep", "ours_rep_grader_oracletag"}
     assert set(SCALES) == set(TEST_USERS)

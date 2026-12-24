@@ -14,8 +14,8 @@ milestone, and every step ends with **Where we are now**.
 | 6. Sizing the experiment | Done: a quick version now, the full one later |
 | 7. Baselines (M3) | Done on `dev0` |
 | 8. Training the adapter (M4) | First run done: the adapter learns, but 2 of 3 checks fail. Step 9 works on both |
-| 9. Patterns and grader (M5) | The patterns for `dev0` look right. **Next: you run section 11 in Colab** |
-| 10. Hybrid (M6), final runs (M7) | Not started |
+| 9. Patterns and grader (M5) | Done on `dev0`, with the hybrid (M6). The filter helps on day 10 |
+| 10. Final runs (M7) | Settings frozen, code ready. **Next: `patterns.py` for the test users, then one long Colab run** |
 
 ## The idea in one minute
 
@@ -620,6 +620,8 @@ problem: 4 of 12 became casual after the one-off on day 10. The filter (M5) is m
 **Why quality dropped: mostly long coding answers.** All 22 of the adapter's coding answers hit our 600-token limit
 and stop in the middle, many before the code is finished. There, quality falls by 1.14. In all other situations, it
 falls by 0.18. This user likes detailed answers, so learning that preference gets punished by our limit.
+(**Correction, Dec 24:** cut-offs explain only a small part. With a rating that ignores them, quality still falls by
+0.42. See step 9.)
 
 **We trained too hard.** Each night ends with a loss of 0.01, which means the adapter knows its 80 answers by heart.
 But at the start of each night, the new answers surprise it *more* than on day 1 (0.56, then 0.92 on day 10). Fewer
@@ -687,7 +689,85 @@ wasn't sure if they were changing their mind. That's a fair doubt, so we left th
 
 This is one user, and we built these conversations so that every hint can be found. Real chats would be harder.
 
-**Where we are now:** the filter knows what to filter. Next, we find out if that makes a better adapter.
+### The results (Dec 24, `dev0`)
+
+30 training steps were enough: 0.77 on day 10, against 0.81 with 100, which is within the limit we set (0.05). So
+everything below uses 30.
+
+| Share of preferences followed | Day 4 | Day 7 | Day 10 | Tokens per prompt |
+|---|---|---|---|---|
+| Text profile (our rival) | 0.68 | 0.74 | 0.73 | 244 |
+| Adapter without the filter | 0.89 | **0.85** | 0.77 | 0 |
+| **Adapter with the filter** | **0.94** | 0.76 | **0.87** | 0 |
+| True profile | 0.84 | 0.87 | 0.87 | 163 |
+
+**1. On day 10, the filter clearly helps:** +0.10. All 12 work emails stay formal, while without it only 5 do. And the
+adapter is now clearly ahead of the text profile (+0.13), with nothing in the prompt.
+
+**2. On day 7, the filter hurts:** -0.09. The user had just switched to JavaScript. To the filter, a sudden change looks
+like a one-off at first, so it waits for more proof: 7 of 16 answers used JavaScript, against 13 of 16 without the
+filter. By day 10, both reach 13. **Resisting one-offs and noticing real changes pull in opposite directions.** Averaged
+over the three test days, the two adapters are about equal.
+
+**3. The hybrid repeats the lesson from v1.** It adds today's conversations to the prompt. On day 7, that helps (+0.10),
+because it sees the switch to JavaScript right away. On day 10, today's only email conversation is the one-off "make it
+sound relaxed". It lands in all 12 prompts, and 10 of 12 emails come out casual, although the adapter alone gets 12 of 12
+right. What's in the prompt beats what's in the weights.
+
+**4. Two checks still fail.**
+
+| Check on day 10 | Needed | With the filter |
+|---|---|---|
+| Against no memory | +0.15 or more | **+0.29**. Pass |
+| Quality, first rating | -0.30 or better | **-0.33**. Fail |
+| Quality, ignoring cut-offs | -0.30 or better | **-0.39**. Fail |
+| Largest drop of one preference | 0.25 or less | **0.35** (example first). Fail |
+
+- *Quality:* I expected cut-off answers to explain most of the drop. They don't. But the training isn't the cause either:
+  the teacher loses 0.41, and simply telling Qwen the true preferences costs 0.53. Following this user seems to cost Qwen
+  some quality, whichever way it learns the preferences. Only the text profile loses less (0.21).
+- *Example first:* it holds when the user wants something explained (0.88), but not in coding (0.25). Even a perfect
+  one-off filter only gets the teacher to 0.50 there.
+
+**Where we are now:** on one practice user, the adapter with the filter beats every method we could really use on
+day 10. The three test users will show whether that holds.
+
+---
+
+## Step 10: The final runs (M7)
+
+**What it is.** The same comparison, on three users we never used for tuning. Only these results count.
+
+**Why three new users?** We made every choice while looking at `dev0`: the model, the filter rule, the 30 steps. So
+`dev0` could look good partly because we fitted our choices to it.
+
+### What we froze on Dec 24
+
+- **All settings and all prompts.** An automatic test now fails if one of them changes.
+- **Two failed checks, accepted as known limits:** quality drops by more than 0.3, and "example first" fell too far in
+  coding. We report both checks for every test user too.
+- **What counts as success.** We wrote this down *before* running a test user, so we can't bend it afterwards:
+
+| Question | Compared on day 10 | Supported if |
+|---|---|---|
+| **H1:** does the adapter match a written profile, without using tokens? | Adapter with filter against text profile | The 95% interval is above -0.05 ("matches") or above 0 ("beats") |
+| **H2:** does the filter stop one-offs, without losing real preferences? | Adapter with against without the filter | One-offs are applied less often (interval below 0), *and* standard questions stay above -0.05 |
+| **H3:** does filtering by situation help? | Retrieval with against without the filter | The interval is above 0 |
+
+Next to day 10, we always show the average of days 4, 7 and 10. On `dev0`, the filter looked good on day 10 but worse on
+day 7, and leaving that out would be misleading.
+
+### What the 95% interval does and doesn't say
+
+It covers luck in *which questions* we asked, not in *which users* we picked. With three users, nobody can say how well
+this works for people in general. So the report shows each user separately.
+
+### What you'll get
+
+`outputs/report.md` with all tables and four figures, plus `outputs/report_examples.md` with example answers.
+
+**Where we are now:** everything is ready. First, Claude finds the patterns of the three test users on your computer.
+Then one long Colab run does the rest.
 
 ---
 
@@ -714,6 +794,7 @@ This is one user, and we built these conversations so that every hint can be fou
 | `run.py` | Runs everything in order |
 | `text_profile.py` | Writes the nightly text profile (step 7) |
 | `report.py` | Result tables for the notebook |
+| `final_report.py` | Compares the methods across the test users and writes the report (step 10) |
 | `stubs.py` | Canned text for free testing |
 | `setup.sh` | One-time setup on your computer |
 | `check_setup.py` | Checks the GPU, packages, API key and models |

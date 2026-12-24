@@ -1,6 +1,7 @@
 """Tells habits from one-time requests (plan sections 9.1 and 9.2).
 
-    python3 patterns.py --user dev0        # needs the API key, no GPU
+    python3 patterns.py --user dev0                  # needs the API key, no GPU
+    python3 patterns.py --user test1 test2 test3     # several users, one after the other
 
 Night by night, Claude lists what the user asked to have changed and keeps a list of patterns. A fixed
 grader then scores every pattern: 1 = a lasting habit, 0 = a one-time request. The result is saved in
@@ -278,12 +279,15 @@ def label(patterns: list[Pattern], profile: UserProfile, episodes: list[Episode]
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Find and grade one user's patterns, night by night.")
-    parser.add_argument("--user", choices=list(USER_SEEDS), default="dev0")
+    parser.add_argument("--user", nargs="+", choices=list(USER_SEEDS), default=["dev0"])
     parser.add_argument("--stub", action="store_true", help="fake answers: free, meaningless")
     args = parser.parse_args()
-    cfg = user_config(args.user)
-    if args.stub:
-        cfg = user_config(args.user, use_stubs=True, run_name=f"{args.user}_stub")
+    for user in args.user:
+        print(f"\n=== {user} ===", flush=True)
+        run(user_config(user, **(dict(use_stubs=True, run_name=f"{user}_stub") if args.stub else {})))
+
+
+def run(cfg: Config) -> None:
     profile, episodes = load_user(cfg.data_dir)
     writer, checker = make_generator(cfg)
     try:

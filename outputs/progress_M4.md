@@ -24,7 +24,7 @@ run, default settings, no tuning.
   now stronger evidence for `min`.
 - Limit to expect: even without any one-offs, the teacher's day-7 coding structure is only 0.25, and 0.50 on day 10.
 
-**Why quality dropped**
+**Why quality dropped** (Dec 24: too strong. Ignoring cut-offs, the drop is still 0.42. See progress_M5.)
 - Coding: -1.14. All other situations together: -0.18 (-0.34 to -0.05).
 - All 22 coding answers are cut off at 600 tokens (6 of 22 with no memory). Questions where only the adapter's
   answer is cut: -1.12 (n = 16). Neither cut: -0.29 (n = 28). Cut-offs are estimated from how the text ends.

@@ -52,7 +52,7 @@ class Config:
     anchor_share: float = 0.2         # unrelated to the user; the rest is about today
     teacher_max_tokens: int = 600     # the plan said 300, but then 4 in 10 coding answers have no code yet
     teacher_temperature: float = 0.7
-    train_steps: int = 100
+    train_steps: int = 30             # 100 was no better on dev0 and only memorized the examples
     train_batch: int = 8
     learning_rate: float = 1e-4
     lora_rank: int = 16
@@ -102,6 +102,8 @@ def dry_run_config(**overrides) -> Config:
 
 USER_SEEDS = {"dev0": 0, "test1": 1, "test2": 2, "test3": 3, "test4": 4}
 
+# FROZEN on Dec 24, 2026 (Jayden): the quick settings above are final for the test users. tests/test_m7.py
+# fails if one of them, or a prompt, changes.
 # "quick" is what we run now (Jayden, Dec 23, 2026). "full" is the original plan, for later.
 SCALES: dict[str, dict] = {
     "quick": {},        # the defaults above

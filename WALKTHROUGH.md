@@ -15,7 +15,7 @@ milestone, and every step ends with **Where we are now**.
 | 7. Baselines (M3) | Done on `dev0` |
 | 8. Training the adapter (M4) | First run done: the adapter learns, but 2 of 3 checks fail. Step 9 works on both |
 | 9. Patterns and grader (M5) | Done on `dev0`, with the hybrid (M6). The filter helps on day 10 |
-| 10. Final runs (M7) | Settings frozen, code ready. **Next: `patterns.py` for the test users, then one long Colab run** |
+| 10. Final runs (M7) | **Done.** H1 and H3 are supported, H2 is not |
 
 ## The idea in one minute
 
@@ -766,8 +766,44 @@ this works for people in general. So the report shows each user separately.
 
 `outputs/report.md` with all tables and four figures, plus `outputs/report_examples.md` with example answers.
 
-**Where we are now:** everything is ready. First, Claude finds the patterns of the three test users on your computer.
-Then one long Colab run does the rest.
+### The results (Dec 24, three test users)
+
+| Share of preferences followed | Day 4 | Day 7 | Day 10 | Tokens per prompt |
+|---|---|---|---|---|
+| No memory | 0.51 | 0.35 | 0.35 | 0 |
+| Text profile (our rival) | 0.73 | 0.60 | 0.68 | 234 |
+| Adapter without the filter | 0.75 | 0.61 | 0.77 | 0 |
+| **Adapter with the filter** | 0.74 | 0.66 | 0.72 | 0 |
+| True profile | 0.82 | 0.81 | 0.81 | 174 |
+
+| Question | Difference on day 10 | Answer |
+|---|---|---|
+| **H1:** does the adapter match the text profile? | +0.04 (-0.02 to 0.10) | **Yes**, but it isn't shown to be better |
+| **H2:** does the filter stop one-offs without losing real preferences? | One-offs +0.04, real preferences -0.02 | **No** |
+| **H3:** does filtering by situation help retrieval? | +0.07 (0.02 to 0.11) | **Yes** |
+
+**The core idea works.** With nothing in the prompt, the adapter keeps up with a profile that Claude rewrites every
+night. It's especially good at tone, which depends on the situation: 0.86 against 0.64.
+
+**The filter didn't help, although it found every one-off.** There was little to gain, because the adapter without the
+filter rarely applied one-offs anyway (17%, against 13% with the true profile). And the filter also hid about a fifth of
+the real conversations.
+
+**What `dev0` taught us.** There, the filter looked clearly helpful on day 10 (+0.10). On three new users, that was gone.
+Without separate test users, we would have reported something that isn't true.
+
+The full conclusions, with limits and ideas for later, are in `outputs/conclusions.md`. The report with all tables and
+figures is `outputs/report.md`.
+
+**Where we are now:** the quick version of v2 is finished.
+
+### For the full run later
+
+1. **Train every adapter more than once,** so we know how much of a difference is just luck in training.
+2. **Use more users.** Three can't tell us how well this works in general.
+3. **Test the hybrid properly, with one-offs filtered from today's conversations too.** It looked good, but we hadn't
+   planned that test.
+4. **Make the filter react faster to real changes,** or drop it.
 
 ---
 

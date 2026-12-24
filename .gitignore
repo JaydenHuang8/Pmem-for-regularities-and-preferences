@@ -7,6 +7,7 @@
 outputs/*
 !outputs/progress_*.md
 !outputs/report.md
+!outputs/conclusions.md
 !outputs/report_examples.md
 !outputs/figures/
 data/*_stub/

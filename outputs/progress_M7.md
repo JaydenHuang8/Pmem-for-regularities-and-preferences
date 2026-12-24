@@ -1,6 +1,21 @@
-# M7: Final runs (code ready Dec 24, 2026)
+# M7: Final runs (finished Dec 24, 2026)
 
-**Status:** settings frozen, code finished and rehearsed with three fake users. No test user has run yet.
+**Status:** finished. All nine parts ran on an A100 with the frozen settings. Report: `outputs/report.md`, conclusions:
+`outputs/conclusions.md`.
+
+| rule | day 10 | users | average of all test days | supported |
+|---|---|---|---|---|
+| H1, not worse than text_profile | +0.04 (-0.02 to 0.10) | -0.01, 0.00, +0.12 | +0.04 (0.00 to 0.08) | yes, matches |
+| H2a, one-offs applied less often | +0.04 (-0.04 to 0.11) | +0.06, 0.00, +0.06 | -0.02 (-0.06 to 0.03) | no |
+| H2b, standard questions not worse | -0.02 (-0.06 to 0.02) | +0.04, -0.10, -0.01 | +0.01 (-0.02 to 0.03) | unclear |
+| H3, situation filter helps retrieval | +0.07 (0.02 to 0.11) | +0.08, +0.02, +0.09 | +0.04 (0.01 to 0.07) | yes |
+
+- The four tests were recalculated with separate code and gave the same numbers.
+- The filter worked as designed: one-off conversations per teacher prompt fell from about 0.9 to 0.04, and AUROC is 1.00
+  for all three users. It also cut real conversations from about 5.9 to 4.6 per prompt.
+- M4's checks for the filtered adapter: gain passes for all users (+0.27, +0.41, +0.42), largest drop passes for all
+  (at most 0.25). Quality: -0.15, -0.33, -0.33 (two fail), ignoring cut-offs -0.35, -0.41, -0.62 (all fail).
+- Every adapter was trained once, so the intervals don't include luck in training.
 
 **Frozen by Jayden on Dec 24, 2026:** 30 training steps, all other settings in `config.py`, all prompts, and the
 questions, conversations and training prompts of `test1` to `test3`. `tests/test_m7.py` fails if a setting or prompt

@@ -346,6 +346,8 @@ def write(cfgs: list[Config] | None = None) -> Path:
     sections = [
         f"# Results: {len(cfgs)} test users",
         "Made by `final_report.py`. The settings were tuned on `dev0` only and frozen before these users ran.",
+        # Written by hand after reading the results, kept in its own file so that this script never replaces it
+        *([(root / "conclusions.md").read_text(encoding="utf-8").strip()] if (root / "conclusions.md").exists() else []),
         "## The three hypotheses", _markdown(hypotheses(df)), "![](figures/hypotheses.png)",
         "**The rules, fixed beforehand:**\n\n```text\n" + rules + "\n```",
         "## Scores", "Share of preferences followed, mean ± standard deviation across users. Quality is from day 10.",

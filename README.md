@@ -39,7 +39,10 @@ Results go to `outputs/<run name>/results.parquet`, or to Google Drive when run 
 
 ## Status
 
-M0 to M6 are finished on the practice user `dev0`. On day 10, the adapter with the one-off filter follows more
-preferences than the text profile, without any memory tokens (`outputs/progress_M5.md`). Two checks failed and were
-accepted as known limits. The settings are frozen, and the final runs on three test users (M7) come next.
-`WALKTHROUGH.md` explains every step so far.
+The quick version of v2 is finished (Dec 24, 2026). On three test users, the adapter followed preferences about as well
+as a written profile, without any memory tokens. The one-off filter didn't improve it, and filtering retrieval by
+situation did help.
+
+- `outputs/report.md`: conclusions, tables and figures
+- `WALKTHROUGH.md`: every step in plain language
+- `outputs/progress_M*.md`: technical notes

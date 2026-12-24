@@ -15,9 +15,9 @@ import text_profile
 from config import TEST_USERS, user_config
 from data_gen import generate_user
 from eval_gen import make_eval_items
-from llm_clients import make_generator
+from llm_clients import CachedHelper, StubHelper, make_generator
 from run import PARTS, already_there, run_user
-from schemas import SITUATIONS, TrainPrompt, save_items, save_user
+from schemas import SITUATIONS, Episode, TrainPrompt, save_items, save_user
 
 
 def test_settings_and_prompts_are_frozen():
@@ -125,3 +125,19 @@ def test_finished_parts_are_skipped_and_never_replaced_silently(world):
     assert already_there(cfg, "ours_all") == "already finished"
     assert "train_steps" in already_there(replace(cfg, train_steps=100), "ours_all")
     assert already_there(cfg, "something_new") == ""
+
+
+def test_a_profile_that_stays_too_long_is_shortened(tmp_path):
+    """On Dec 24, a profile of 172 words, three times in a row, stopped a test user's baselines."""
+    class LongWriter(StubHelper):
+        prompts = []
+
+        def call(self, prompt, task, n):
+            self.prompts.append(prompt)
+            return ("Likes short answers." if "Shorten it" in prompt else "word " * 172), {}
+    writer = CachedHelper(LongWriter(), tmp_path)
+    episode = Episode("a", "u", 1, "coding", [{"role": "user", "content": "Write a function."}])
+    assert text_profile.update_profile("", [episode], writer) == "Likes short answers."
+    first, last = LongWriter.prompts[0], LongWriter.prompts[-1]
+    assert LongWriter.prompts == [first] * 8 + [last] and "has 172 words" in last and "word word" in last
+    assert text_profile.update_profile("", [episode], CachedHelper(StubHelper(), tmp_path / "b")).startswith("Stub profile")

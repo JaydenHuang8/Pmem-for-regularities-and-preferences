@@ -25,6 +25,13 @@ day 10 and a worse day 7. H3 +0.01, so probably no support.
   history, grader, known limits, training cost, four figures, example answers.
 - Section 12 of the notebook. 148 tests pass.
 
+**One change after the freeze (Dec 24, 2026)**
+- During the first Colab try, Claude wrote a text profile of 172 words three times in a row (limit: 150, up to 165
+  accepted). That stopped the baselines of one test user. The change was made before any test result was reviewed.
+- The prompt and the limit stay the same. Claude now gets 8 tries instead of 3. Only if all fail, it's asked to shorten its
+  last version. This only affects the text profile, our main rival.
+- The judge and the tagger also get 8 tries. Their prompts are unchanged.
+
 **Deviations from plan section 14**
 - The grader figure shows every pattern's score instead of a ROC curve. AUROC, precision and recall are in the table.
 - H3 is a row in the hypothesis figure, and the scores per preference are in a table, so there are four figures.

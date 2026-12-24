@@ -101,7 +101,7 @@ def judge(prompt: str, response: str, targets: dict[str, str], helper,
               if "verbosity" in dims else "")
     text = PROMPT.format(prompt=prompt, response=response, length=length, definitions=definitions(dims),
                          notes=JUDGE_NOTES, options=json.dumps({d: list(JUDGE[d]) for d in dims}))
-    raw = helper.complete(text, task="judge", max_tokens=1000, validate=lambda r: parse(r, dims))
+    raw = helper.complete(text, task="judge", max_tokens=1000, validate=lambda r: parse(r, dims), tries=8)
     result = parse(raw, dims)
     values = result["values"]
     return {**result, "raw": raw, "follows": {d: values[d] == targets[d] for d in dims},

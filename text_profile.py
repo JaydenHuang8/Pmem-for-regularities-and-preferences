@@ -6,6 +6,7 @@ It isn't told which kinds of preferences exist, because a real assistant wouldn'
 """
 from __future__ import annotations
 
+from llm_clients import InvalidReply
 from schemas import Episode
 
 PROMPT = """You keep a short profile of one user, so that an AI assistant can answer them the way they like.
@@ -29,6 +30,17 @@ assistant should answer.
 Write instructions the assistant can follow directly, {limit} words at most. Reply with the profile only."""
 
 
+# Only when the profile keeps coming out too long. Added on Dec 24, 2026, after that stopped a test user's run.
+SHORTEN = """This profile of a user has {words} words, but at most {limit} are allowed.
+
+<profile>
+{profile}
+</profile>
+
+Shorten it to {limit} words at most. Keep every preference, and the situations it holds in. Reply with the
+profile only."""
+
+
 def update_profile(profile: str, today: list[Episode], writer, max_words: int = 150) -> str:
     if not today:
         return profile
@@ -39,4 +51,8 @@ def update_profile(profile: str, today: list[Episode], writer, max_words: int = 
         n = len(reply.split())
         if not 0 < n <= max_words * 1.1:
             raise ValueError(f"profile has {n} words (at most {max_words})")
-    return writer.complete(prompt, task="profile", max_tokens=3000, validate=check).strip()
+    try:
+        return writer.complete(prompt, task="profile", max_tokens=3000, validate=check, tries=8).strip()
+    except InvalidReply as e:
+        prompt = SHORTEN.format(profile=e.reply, words=len(e.reply.split()), limit=max_words)
+        return writer.complete(prompt, task="profile", max_tokens=3000, validate=check, tries=8).strip()

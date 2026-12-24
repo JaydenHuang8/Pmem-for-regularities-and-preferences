@@ -102,7 +102,8 @@ class StubHelper:
 
 
 class InvalidReply(RuntimeError):
-    """The model kept answering in the wrong format."""
+    """The model kept answering in the wrong format. `reply` is its last answer."""
+    reply = ""
 
 
 # USD per million tokens (input, output), from the Claude pricing page, Dec 22, 2026
@@ -174,7 +175,9 @@ class CachedHelper:
                                        "usage": usage}, ensure_ascii=False), encoding="utf-8")
             os.replace(tmp, path)
             return text
-        raise InvalidReply(str(error))
+        failed = InvalidReply(str(error))
+        failed.reply = text
+        raise failed
 
     def _log_rejected(self, task: str, prompt: str, text: str, error: str) -> None:
         """Keeps rejected replies, so a failure can be understood afterwards."""

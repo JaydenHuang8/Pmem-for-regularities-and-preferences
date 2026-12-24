@@ -46,7 +46,7 @@ def tag_situation(text: str, helper) -> str:
         if reply.strip() not in SITUATIONS:
             raise ValueError(f"unknown situation: {reply!r}")
     prompt = TAG_PROMPT.format(options=", ".join(SITUATIONS), text=text)
-    return helper.complete(prompt, task="tag", max_tokens=20, validate=check).strip()
+    return helper.complete(prompt, task="tag", max_tokens=20, validate=check, tries=8).strip()
 
 
 class EpisodeStore:

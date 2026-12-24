@@ -40,5 +40,5 @@ Results go to `outputs/<run name>/results.parquet`, or to Google Drive when run 
 ## Status
 
 M0 (scaffolding), M1 (synthetic users), M2 (test questions and judge) and M3 (baselines on `dev0`) have been run.
-M2 missed one bar by 0.002, which Jayden accepted (`outputs/progress_M2.md`). M4, training the adapter, is ready to
-run: section 10 of the notebook. `WALKTHROUGH.md` explains every step so far.
+M2 missed one bar by 0.002, which Jayden accepted (`outputs/progress_M2.md`). M4, training the adapter, has had its
+first run: it beats no memory, but two checks fail (`outputs/progress_M4.md`). The one-off filter (M5) is ready to run. `WALKTHROUGH.md` explains every step so far.

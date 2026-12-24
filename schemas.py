@@ -74,15 +74,28 @@ class Episode:
 
 @dataclass
 class Pattern:
+    """Something the user keeps asking for (M5). Built from the conversations only, never the answer key."""
     pattern_id: str
-    description: str
-    situation: str                    # a Situation or "all"
-    episode_ids: list[str]
-    count: int
-    first_day: int
-    last_day: int
-    grader_score: float | None = None
-    gt_label: Literal["stable", "one_off", "mixed", "unmatched"] | None = None
+    description: str                  # starts with "wants"
+    evidence: list[dict] = field(default_factory=list)   # episode_id, day, situation, quote
+    opposites: list[str] = field(default_factory=list)   # patterns that want the opposite
+    score: float | None = None        # from the grader: 1 = lasting habit, 0 = one-time request
+
+    @property
+    def episode_ids(self) -> list[str]:
+        return [e["episode_id"] for e in self.evidence]
+
+    @property
+    def count(self) -> int:
+        return len(self.evidence)
+
+    @property
+    def first_day(self) -> int:
+        return min(e["day"] for e in self.evidence)
+
+    @property
+    def last_day(self) -> int:
+        return max(e["day"] for e in self.evidence)
 
 
 @dataclass

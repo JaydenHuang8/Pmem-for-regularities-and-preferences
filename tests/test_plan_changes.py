@@ -15,7 +15,7 @@ def coding_ep(eid, day, signals=()):
 
 
 def test_hybrid_is_evaluated_before_consolidation(tmp_path, monkeypatch):
-    monkeypatch.setattr(consolidation, "gating_weights", lambda mode, eps: {e.episode_id: 1.0 for e in eps})
+    monkeypatch.setattr(consolidation, "gating_weights", lambda mode, eps, *a: {e.episode_id: 1.0 for e in eps})
     cfg = dry_run_config(
         output_root=str(tmp_path), n_days=2, checkpoints=(2,),
         conditions=("ours_rep_grader", "ours_rep_grader_pre", "ours_rep_grader_hybrid"))

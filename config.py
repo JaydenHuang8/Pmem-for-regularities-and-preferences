@@ -45,6 +45,8 @@ class Config:
     profile_max_words: int = 150      # for text_profile
 
     # Nightly training (plan section 9; used from M4 on)
+    gate_full_count: int = 3          # a pattern counts fully once it was seen this often
+    gate_no_pattern: float = 0.1      # weight of a conversation that shows no pattern
     train_examples: int = 80
     replay_share: float = 0.3         # about situations from earlier days
     anchor_share: float = 0.2         # unrelated to the user; the rest is about today

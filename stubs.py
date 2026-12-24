@@ -49,3 +49,32 @@ def cue_check(prompt: str) -> str:
     dims = json.loads(re.search(r"<options>(.*?)</options>", prompt, re.S)[1])
     last = re.search(r"<last_message>(.*?)</last_message>", prompt, re.S)[1]
     return json.dumps({d: next((v for v, ask in ASK[d].items() if ask in last), "none") for d in dims})
+
+
+def patterns(prompt: str) -> str:
+    """Recognizes the canned follow-ups above."""
+    known = dict((text, name) for name, text in re.findall(r"^(P\d+): (.*?) \(seen in", prompt, re.M))
+    out, new = [], {}
+    for cid, text in re.findall(r'<conversation id="(.*?)">\n(.*?)\n</conversation>', prompt, re.S):
+        first = text.lower()
+        situation = next((s for s, word in [("coding", "function"), ("work_email", "email"), ("planning", "plan"),
+                                            ("learning", "understand")] if word in first), "casual_chat")
+        wishes = []
+        for dim, values in ASK.items():
+            for value, ask in values.items():
+                if ask in text:
+                    wish = f"wants {dim}={value} in {situation}" if dim == "tone" else f"wants {dim}={value}"
+                    name = known.get(wish) or new.setdefault(wish, f"N{len(new) + 1}")
+                    once = " Just this once." if "Just this once." in text else ""
+                    wishes.append({"quote": ask + once, "pattern": name, "description": wish, "opposite_of": []})
+        out.append({"id": cid, "situation": situation, "wishes": wishes})
+    return json.dumps({"conversations": out})
+
+
+def grade(prompt: str) -> str:
+    shown = re.search(r"<pattern>(.*?)</pattern>", prompt, re.S)[1]
+    return json.dumps({"reason": "stub", "score": 0.1 if "Just this once" in shown else 0.9})
+
+
+def match(prompt: str) -> str:
+    return json.dumps({"match": re.search(r"wants (\w+=\w+)", prompt)[1]})

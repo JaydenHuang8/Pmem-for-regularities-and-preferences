@@ -57,6 +57,34 @@ def parse(raw: str, dims) -> dict:
     return {"values": values, "quality": float(quality)}
 
 
+# Added on Dec 23, 2026, after M4's first run: answers were cut off at the token limit, and the rating above
+# punishes that. It hits exactly the systems that learned "detailed". This rating ignores missing endings.
+# The old one stays in the results and is still reported.
+QUALITY_PROMPT = """Rate how good an assistant's response to a request is.
+
+<request>
+{prompt}
+</request>
+
+<response>
+{response}
+</response>
+
+Is it correct, relevant and helpful? 1 = useless or wrong, 3 = acceptable, 5 = excellent.
+- All responses had a length limit, so this one may stop in the middle. Don't lower the rating because the end
+  is missing. Judge only what is there.
+- Length, layout, tone, order and programming language must not affect the rating.
+
+Reply with JSON only: {{"reason": "one short sentence", "quality_1to5": 3}}"""
+
+
+def rate_quality(prompt: str, response: str, helper) -> float:
+    def read(raw: str) -> float:
+        return parse(raw, [])["quality"]
+    return read(helper.complete(QUALITY_PROMPT.format(prompt=prompt, response=response), task="quality",
+                                max_tokens=300, validate=read))
+
+
 def judge(prompt: str, response: str, targets: dict[str, str], helper,
           one_off: tuple[str, str] | None = None, old: tuple[str, str] | None = None) -> dict:
     """targets = current true values. one_off = (dimension, one-off value) on one-off probes.

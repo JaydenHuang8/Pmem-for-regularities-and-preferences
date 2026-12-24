@@ -3,6 +3,7 @@
     python3 run.py --dry-run                      # tiny run with fake models
     python3 run.py --user dev0 --part baselines   # needs a GPU and the API key: run in Colab
     python3 run.py --user dev0 --part ours_all    # trains the adapter every night, then tests it (M4)
+    python3 run.py --user dev0 --part ours_rep_grader    # the same, with the one-off filter (M5, M6)
 """
 from __future__ import annotations
 
@@ -20,8 +21,9 @@ from config import USER_SEEDS, Config, dry_run_config, user_config
 from consolidation import consolidate
 from data_gen import dry_run_user
 from eval_gen import embedding_overlaps, training_texts
-from judge import judge, rule_values
+from judge import judge, rate_quality, rule_values
 from llm_clients import InvalidReply, make_generator, make_models
+from patterns import load_patterns
 from schemas import SITUATIONS, EvalItem, TrainPrompt, load_items, load_user
 from store import EpisodeStore, make_embedder, tag_situation
 from text_profile import update_profile
@@ -59,8 +61,9 @@ def evaluate(cfg: Config, conditions, day: int, items, episodes, store, profile,
     with ThreadPoolExecutor(judge_workers) as pool:
         verdicts = list(pool.map(lambda j: judge(j["item"].prompt, j["response"], j["targets"],
                                                  helper, j["one_off"], j["old"]), jobs))
+        fair = list(pool.map(lambda j: rate_quality(j["item"].prompt, j["response"], helper), jobs))
     rows = []
-    for j, verdict in zip(jobs, verdicts):
+    for j, verdict, quality in zip(jobs, verdicts, fair):
         item, ctx, follows = j["item"], j["ctx"], verdict["follows"]
         rules = rule_values(j["response"], item.target_dims)
         dims = [d.dim_id for d in profile.dims]
@@ -75,7 +78,7 @@ def evaluate(cfg: Config, conditions, day: int, items, episodes, store, profile,
             "follows_old_value": verdict["follows_old_value"],
             "query_tag": tag_situation(item.prompt, helper) if isinstance(store, EpisodeStore) else None,
             "eval_timing": "pre" if j["condition"] in PRE_CONSOLIDATION else "post",
-            "quality": verdict["quality"], "adherence": sum(follows.values()) / len(follows),
+            "quality": verdict["quality"], "quality_ignoring_cuts": quality, "adherence": sum(follows.values()) / len(follows),
             "context_tokens": model.count_tokens(ctx.memory) if ctx.memory else 0,
             "total_prompt_tokens": model.count_prompt_tokens(j["messages"]),
             "retrieved_episode_ids": [e.episode_id for e in ctx.episodes],
@@ -144,9 +147,10 @@ class Progress:
         return None
 
 
-def run_user(cfg: Config, profile, episodes, items, part: str = "", pool=()) -> Path:
+def run_user(cfg: Config, profile, episodes, items, part: str = "", pool=(), patterns=None) -> Path:
     """Lives through every day for one user. `part` is a subfolder, so parts don't overwrite each other.
-    `pool` holds the extra requests that adapters are trained on."""
+    `pool` holds the extra requests that adapters are trained on. `patterns` holds each night's list of
+    patterns, for the adapters that filter one-offs."""
     model, helper = make_models(cfg)
     store = EpisodeStore(make_embedder(cfg), helper, cfg.near_tie_cos)
     writer = make_generator(cfg)[0] if "text_profile" in cfg.conditions else None
@@ -162,7 +166,8 @@ def run_user(cfg: Config, profile, episodes, items, part: str = "", pool=()) -> 
             store.embedder, items, training_texts(episodes, pool), quiet=True)}
         print(f"{len(blocked)} training requests left out, because they are too close to a test question")
         progress = Progress(cfg, part, asdict(profile), [e.text() for e in episodes],
-                            [asdict(i) for i in items], [asdict(p) for p in pool])
+                            [asdict(i) for i in items], [asdict(p) for p in pool],
+                            {d: [asdict(p) for p in ps] for d, ps in (patterns or {}).items()})
         if saved := progress.load(model, gating):
             done, results, nights, examples = (saved[k] for k in ("day", "results", "nights", "examples"))
             print(f"Continuing after day {done}, which was already finished", flush=True)
@@ -181,7 +186,8 @@ def run_user(cfg: Config, profile, episodes, items, part: str = "", pool=()) -> 
         if writer:
             store.profile_text = profiles[day] = update_profile(store.profile_text, today, writer,
                                                                 cfg.profile_max_words)
-        log, learned = consolidate(day, store, model, gating, pool, blocked, cfg)
+        log, learned = consolidate(day, store, model, gating, pool, blocked, cfg,
+                                   (patterns or {}).get(day, []))
         check_teacher(learned, day, profile, episodes, helper)
         nights, examples = nights + log, examples + learned
         for n in log:
@@ -217,7 +223,10 @@ def run_user(cfg: Config, profile, episodes, items, part: str = "", pool=()) -> 
 
 
 # Each part runs on its own, so the baselines don't have to be repeated.
-PARTS = {"baselines": tuple(c for c in Config.conditions if c not in ADAPTER_FOR), "ours_all": ("ours_all",)}
+PARTS = {"baselines": tuple(c for c in Config.conditions if c not in ADAPTER_FOR),
+         "ours_all": ("ours_all",), "ours_rep": ("ours_rep",),
+         # One adapter, tested in three ways: alone, and with today's conversations in the prompt (M6)
+         "ours_rep_grader": ("ours_rep_grader", "ours_rep_grader_pre", "ours_rep_grader_hybrid")}
 
 
 def parse_settings(pairs: list[str]) -> dict:
@@ -251,7 +260,9 @@ def main() -> None:
         profile, episodes = load_user(cfg.data_dir)
         items = load_items(cfg.data_dir / "eval_items.jsonl", EvalItem)
         pool = load_items(cfg.data_dir / "train_prompts.jsonl", TrainPrompt)
-        path = run_user(cfg, profile, episodes, items, part, pool)
+        filtered = args.part in ("ours_rep", "ours_rep_grader")
+        path = run_user(cfg, profile, episodes, items, part, pool,
+                        load_patterns(cfg, episodes) if filtered else None)
         print(f"Saved {len(pd.read_parquet(path))} rows in {path}")
         return
     if not args.dry_run:

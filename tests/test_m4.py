@@ -130,7 +130,7 @@ def test_weights_decide_how_often_the_teacher_sees_a_conversation(user):
     assert not any(nothing) and all(a <= b for a, b in zip(some, everything))
     assert 0.2 < sum(map(len, some)) / sum(map(len, everything)) < 0.4
     assert shown(0.3) == some                                       # the same draws every time
-    assert set(gating_weights("all", store.episodes).values()) == {1.0}
+    assert set(gating_weights("all", store.episodes, [], cfg).values()) == {1.0}
 
 
 def test_blocked_requests_are_never_trained_on(user):
@@ -174,10 +174,10 @@ def test_checks_and_tables(user, result):
     fake = df.assign(condition="no_memory", adherence=df.adherence - 0.2, quality=df.quality + 0.1)
     both = pd.concat([df, fake], ignore_index=True)
     checks = report.adapter_checks(both)
-    assert list(checks.result[:2]) == ["+0.200", "-0.100"] and list(checks.passed[:2]) == ["yes", "yes"]
+    assert list(checks.result[:3]) == ["+0.200", "-0.100", "+0.000"] and list(checks.passed[:3]) == ["yes"] * 3
     worse = pd.concat([df.assign(quality=1.0), fake], ignore_index=True)
     assert report.adapter_checks(worse).passed.iloc[1] == "NO"
-    assert "code_language" not in checks.index[2]           # dev0's changing preference is left out
+    assert "code_language" not in checks.index[3]           # dev0's changing preference is left out
     assert list(report.over_time(df).columns) == ["day 4", "day 7", "day 10"]
     assert report.teacher(examples).shape == (10, 5)
 
@@ -186,7 +186,7 @@ def test_a_collapsing_preference_fails(result):
     df = result[0].copy()
     df["follows_tone"] = df["follows_tone"].where(df["follows_tone"].isna(), df["day"] < 10)
     both = pd.concat([df, df.assign(condition="no_memory")], ignore_index=True)
-    row = report.adapter_checks(both).iloc[2]
+    row = report.adapter_checks(both).iloc[3]
     assert row.passed == "NO" and "tone" in row.name
 
 

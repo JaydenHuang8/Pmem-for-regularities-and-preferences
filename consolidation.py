@@ -6,7 +6,8 @@ Every night, for every adapter:
 2. The teacher answers them: plain Qwen with past conversations from the same situation in its prompt.
 3. The student, Qwen with the adapter, learns to give the same answers without seeing any history.
 
-Nothing here may look at the answer key. Patterns, the grader and the other gating modes arrive in M5.
+The gating modes "rep" and "rep_grader" (M5) show the teacher less of what looks like a one-time request.
+Nothing here may look at the answer key.
 """
 from __future__ import annotations
 
@@ -16,14 +17,23 @@ from collections import Counter
 from catalog import ANCHORS
 from conditions import Context, fit_history, history_text
 from config import Config
-from schemas import Episode, TrainPrompt
+from schemas import Episode, Pattern, TrainPrompt
 
 
-def gating_weights(mode: str, episodes: list[Episode]) -> dict[str, float]:
-    """How likely the teacher is to see each conversation (0 to 1)."""
+def gating_weights(mode: str, episodes: list[Episode], patterns: list[Pattern], cfg: Config, rule=min
+                   ) -> dict[str, float]:
+    """How likely the teacher is to see each conversation (0 to 1).
+    all: always. rep: more often, the more often its patterns were seen. rep_grader: also times the
+    grader's score. A conversation is as good as its WORST pattern (Jayden, Dec 23, 2026): the plan's
+    "max" lets a one-time request through when it shares a conversation with a real habit."""
     if mode == "all":
         return {e.episode_id: 1.0 for e in episodes}
-    raise NotImplementedError(f"Gating '{mode}' arrives in M5")
+    if mode not in ("rep", "rep_grader"):
+        raise ValueError(f"unknown gating mode: {mode}")
+    strength = {p.pattern_id: min(1.0, p.count / cfg.gate_full_count) * (p.score if mode == "rep_grader" else 1.0)
+                for p in patterns}
+    return {e.episode_id: rule([strength[p.pattern_id] for p in patterns if e.episode_id in p.episode_ids]
+                               or [cfg.gate_no_pattern]) for e in episodes}
 
 
 def pick_requests(day: int, store, pool: list[TrainPrompt], blocked: set[str], cfg: Config) -> list[dict]:
@@ -85,20 +95,22 @@ def ask_teacher(day: int, requests: list[dict], weights: dict[str, float], store
 
 
 def consolidate(day: int, store, model, gating_modes: list[str], pool: list[TrainPrompt], blocked: set[str],
-                cfg: Config) -> tuple[list[dict], list[dict]]:
-    """Trains every adapter on today. Returns (log rows, training examples)."""
+                cfg: Config, patterns: list[Pattern] = ()) -> tuple[list[dict], list[dict]]:
+    """Trains every adapter on today. `patterns` is the list as of tonight. Returns (log rows, examples)."""
     if not store.buffer or not gating_modes:
         return [], []
     log, everything = [], []
     requests = pick_requests(day, store, pool, blocked, cfg)
     for mode in gating_modes:
-        examples = ask_teacher(day, requests, gating_weights(mode, store.episodes), store, model, cfg)
+        weights = gating_weights(mode, store.episodes, patterns, cfg)
+        examples = ask_teacher(day, requests, weights, store, model, cfg)
         stats = model.train_adapter(
             mode, [(Context().messages(e["prompt"]), e["target"], e["finished"]) for e in examples],
             cfg, seed=cfg.seed * 1000 + day)
         kinds = Counter(e["kind"] for e in examples)
         log.append({"day": day, "gating": mode, "n_examples": len(examples),
                     **{f"n_{k}": kinds[k] for k in ("new", "replay", "anchor")},
+                    "mean_weight": sum(weights.values()) / len(weights),
                     "teacher_tokens": sum(model.count_tokens(e["target"]) for e in examples),
                     "answers_cut_off": sum(not e["finished"] for e in examples) / len(examples), **stats})
         everything += [{"gating": mode, **e} for e in examples]

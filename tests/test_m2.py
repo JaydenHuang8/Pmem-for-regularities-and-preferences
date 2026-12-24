@@ -136,6 +136,8 @@ class HonestJudge(StubHelper):
         self.situation = {i.prompt: i.situation for i in items}
 
     def call(self, prompt, task, n):
+        if task == "quality":
+            return super().call(prompt, task, n)
         request = prompt.split("<request>\n")[1].split("\n</request>")[0]
         answer = prompt.split("<response>\n")[1].split("\n</response>")[0]
         from catalog import PROFILE_SITUATIONS

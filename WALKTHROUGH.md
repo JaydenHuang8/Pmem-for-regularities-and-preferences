@@ -13,8 +13,8 @@ milestone, and every step ends with **Where we are now**.
 | 5. Test questions and judge (M2) | Done. You agreed with the judge on 27 of 30, and accepted one check that missed its bar by 0.002 |
 | 6. Sizing the experiment | Done: a quick version now, the full one later |
 | 7. Baselines (M3) | Done on `dev0` |
-| 8. Training the adapter (M4) | Code ready, tested on a tiny model. **Next: you run section 10 in Colab** |
-| 9. Patterns and grader (M5) | Not started |
+| 8. Training the adapter (M4) | First run done: the adapter learns, but 2 of 3 checks fail. Step 9 works on both |
+| 9. Patterns and grader (M5) | The patterns for `dev0` look right. **Next: you run section 11 in Colab** |
 | 10. Hybrid (M6), final runs (M7) | Not started |
 
 ## The idea in one minute
@@ -591,7 +591,103 @@ quality. So we also compare the adapter with its teacher:
 - **Close to the teacher:** training works, and the teacher is what we need to improve (M5).
 - **Far below the teacher:** the training needs work, for example more steps.
 
-**Where we are now:** everything is ready for the first real training run.
+### The first run (Dec 23, `dev0`)
+
+| Check on day 10 | Needed | Result |
+|---|---|---|
+| Adapter against no memory | +0.15 or more | **+0.23**. Pass |
+| Change in answer quality | -0.30 or better | **-0.50**. Fail |
+| Largest drop of one preference | 0.25 or less | **0.50** (example first or explanation first). Fail |
+
+**The good news: it learns, with nothing in the prompt.**
+
+| | Day 4 | Day 7 | Day 10 | Tokens per prompt |
+|---|---|---|---|---|
+| No memory | 0.58 | 0.58 | 0.58 | 0 |
+| Text profile (our rival) | 0.68 | 0.74 | 0.73 | 244 |
+| Same-situation history (our teacher) | 0.94 | 0.75 | 0.73 | 4,054 |
+| **Our adapter** | **0.92** | **0.80** | **0.81** | **0** |
+
+It's ahead of the text profile on every test day, but only clearly on day 4. It also handled the switch from Rust to
+JavaScript better than its teacher: 9 of 16 answers against 2 on day 7.
+
+**Why one preference collapsed: a one-off.** On day 10, the user said "**Just this once**, could you talk me through
+the idea first". That night, the adapter learned it as a habit. All 12 coding answers then explained first, many
+starting with "Let's walk through the *idea* first". The trouble began on day 7, with an earlier one-off of the same
+kind. When the user wanted something explained, not coded, the preference stayed at 0.88. Work emails show the same
+problem: 4 of 12 became casual after the one-off on day 10. The filter (M5) is meant to stop this.
+
+**Why quality dropped: mostly long coding answers.** All 22 of the adapter's coding answers hit our 600-token limit
+and stop in the middle, many before the code is finished. There, quality falls by 1.14. In all other situations, it
+falls by 0.18. This user likes detailed answers, so learning that preference gets punished by our limit.
+
+**We trained too hard.** Each night ends with a loss of 0.01, which means the adapter knows its 80 answers by heart.
+But at the start of each night, the new answers surprise it *more* than on day 1 (0.56, then 0.92 on day 10). Fewer
+steps might work better and would be faster.
+
+**Where we are now:** the main idea works on one practice user. The two failures have likely causes, and step 9
+works on both.
+
+---
+
+## Step 9: The one-off filter (M5)
+
+**What it is.** A way to tell habits from one-time requests, *before* the adapter learns them. It works without the
+answer key, just like a real assistant would have to.
+
+### How it works, every night
+
+1. **Find patterns.** Claude reads the day's six conversations and lists what the user asked to have changed. It keeps
+   a running list, for example "wants code in Rust, seen 3 times". We don't tell it which kinds of preferences exist.
+2. **Grade them.** For each pattern seen that day, Claude gets the user's words, how often and when they came up, and
+   whether the user also asked for the opposite. It gives a score from 0 (one-time request) to 1 (lasting habit). When
+   the opposite of an older pattern shows up, the older one is graded again, because the user may have changed their mind.
+3. **Turn scores into weights.** A pattern's weight is its score, times how often it was seen (full weight from 3 times
+   on). A conversation gets the weight of its **worst** pattern.
+4. **Train as before.** The weight is the chance that the teacher sees that conversation. At 0.1, it's in 1 of 10
+   prompts.
+
+| Conversation | Its patterns | Weight |
+|---|---|---|
+| "Can you do this in Rust?" (third time) | Rust: score 0.9, seen 3 times | 0.9 |
+| "Just this once, explain the idea first" | Explain first: score 0.1, seen once | 0.03 |
+| "Give me more, and make it relaxed" (a work email) | More detail: 0.9. Relaxed email: 0.1, seen once | 0.03 |
+
+The last row is why we changed the rule. By its best pattern, that email would have gotten 0.9.
+
+### What we expect
+
+This is a calculation, not a result. If Claude found every pattern perfectly, the teacher would see normal
+conversations about 85% of the time and one-offs 3% to 12% of the time. With the plan's old rule, one-offs would be at
+21% to 29% from day 7 on. Outdated conversations, like the old Rust ones, would fade to about 10%.
+
+### Two more changes
+
+- **A second quality rating.** Our first rating punishes answers for being cut off at our own limit. The new one ignores
+  missing endings. Every method gets it, and Claude never knows which method it's rating. We added this *after* seeing
+  the first adapter fail, so we always report both.
+- **30 training steps instead of 100.** We test this on `dev0`. The rule, set in advance: we keep 30, unless the adapter
+  follows over 0.05 fewer preferences.
+
+**The hybrid comes along for free (M6).** The filtered adapter is also tested with today's conversations in its prompt.
+It's the same adapter, so this only takes a few more test questions.
+
+### The patterns Claude found (Dec 23, `dev0`, $0.35)
+
+- **It found all 86 hints in the conversations and invented none.** They became 13 patterns.
+- **The grader separated habits from one-offs perfectly:** the 6 current habits score 0.50 to 0.95, the 6 one-offs
+  0.03 to 0.15.
+- **It noticed the change of mind.** Rust fell from 0.83 on day 5 to 0.15 on day 7, while JavaScript rose from 0.25 on
+  day 6 to 0.82 on day 9.
+- **One-offs almost never reach the teacher:** their average weight is 0.05, against 0.80 for the rest. With the plan's
+  old rule, it would be 0.24.
+
+The weakest spot is formal work emails, at 0.50 on day 10. The user asked for a relaxed email that day, so Claude
+wasn't sure if they were changing their mind. That's a fair doubt, so we left the grader's instructions alone.
+
+This is one user, and we built these conversations so that every hint can be found. Real chats would be harder.
+
+**Where we are now:** the filter knows what to filter. Next, we find out if that makes a better adapter.
 
 ---
 
@@ -613,6 +709,8 @@ quality. So we also compare the adapter with its teacher:
 | `compare_models.py` | Tests which base model can follow preferences (step 5) |
 | `label_page.py` | Builds the page where you label answers |
 | `metrics.py` | Turns graded answers into scores |
+| `patterns.py` | Finds the user's patterns and grades them (step 9) |
+| `rate_quality.py` | Adds the second quality rating to older results |
 | `run.py` | Runs everything in order |
 | `text_profile.py` | Writes the nightly text profile (step 7) |
 | `report.py` | Result tables for the notebook |

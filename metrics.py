@@ -37,3 +37,10 @@ def paired_difference(df: pd.DataFrame, a: str, b: str, column: str = "adherence
     diff = (wide[a] - wide[b]).to_numpy(dtype=float)
     means = np.random.default_rng(seed).choice(diff, (n, len(diff))).mean(axis=1)
     return float(diff.mean()), float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
+
+
+def auroc(scores, positive) -> float:
+    """The chance that a random positive case scores higher than a random negative one (ties count half)."""
+    scores, positive = np.asarray(scores, dtype=float), np.asarray(positive, dtype=bool)
+    a, b = scores[positive][:, None], scores[~positive][None, :]
+    return float(((a > b) + 0.5 * (a == b)).mean()) if a.size and b.size else float("nan")

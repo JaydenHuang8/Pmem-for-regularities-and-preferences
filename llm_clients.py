@@ -83,7 +83,9 @@ class StubHelper:
                          for d, values in options.items()}, "quality_1to5": 3})
         elif task == "profile":
             out = f"Stub profile {stable_int(prompt) % 1000}."
-        elif task in ("requests", "conversation", "cue_check"):
+        elif task == "quality":
+            out = json.dumps({"reason": "stub", "quality_1to5": 3})
+        elif task in ("requests", "conversation", "cue_check", "patterns", "grade", "match"):
             import stubs
             out = getattr(stubs, task)(prompt)
         else:
@@ -393,7 +395,7 @@ class HFBaseModel:
         if cuda:
             torch.cuda.empty_cache()
         once = max(1, min(len(rows) // cfg.train_batch, len(losses)))   # steps to see every example once
-        return {"steps": step, "loss_first": sum(losses[:once]) / once, "loss_last": sum(losses[-once:]) / once,
+        return {"gpu": torch.cuda.get_device_name(0) if cuda else self.device, "steps": step, "loss_first": sum(losses[:once]) / once, "loss_last": sum(losses[-once:]) / once,
                 "gpu_seconds": round(time.time() - start, 1), "n_parameters": sum(p.numel() for p in weights)}
 
     LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
